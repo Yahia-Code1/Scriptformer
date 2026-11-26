@@ -11,47 +11,28 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7c365736-8bc8-4f2c-a178-91524a5b2a16" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Scriptformer/Data/Levels/Level_01.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Scriptformer/Data/Schemas/Level.xsd" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.props" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.targets" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.targets" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.FileListAbsolute.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.genruntimeconfig.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/apphost.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/ref/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/ref/Content.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/refint/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/refint/Content.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/project.nuget.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Data/Levels/Level_01.xml" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Data/Levels/Level_01.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.pdb" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfo.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfoInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.assets.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.AssemblyReference.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.CoreCompileInputs.cache" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.FileListAbsolute.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.genruntimeconfig.cache" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.pdb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/cache.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/apphost.exe" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/apphost.exe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/ref/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/ref/Scriptformer.dll" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/refint/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/refint/Scriptformer.dll" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.dgspec.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.g.props" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.assets.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.nuget.cache" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -67,61 +48,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000048753" />
-      <entry key="S5" value="1.0001123686574331" />
-      <entry key="S10" value="1.0149608689796081" />
-      <entry key="S30" value="1.390969150380303" />
-      <entry key="S60" value="1.8845689635430265" />
-      <entry key="M2" value="2.384115085786877" />
-      <entry key="M5" value="4.818140998771313" />
-      <entry key="M10" value="13.766371748648709" />
-      <entry key="M15" value="23.153897672639246" />
-      <entry key="M30" value="41.96224311882823" />
-      <entry key="H1" value="57.88381530749795" />
-      <entry key="H2" value="68.35633466061944" />
-      <entry key="H4" value="74.3790580772079" />
-      <entry key="D1" value="79.85237172797851" />
-      <entry key="W1" value="80.83493656192682" />
+      <entry key="MS100" value="1.4309841402140384" />
+      <entry key="MS500" value="3.7702022867631677" />
+      <entry key="S2" value="6.851650506075729" />
+      <entry key="S5" value="8.030541660609504" />
+      <entry key="S10" value="8.49448036888867" />
+      <entry key="S30" value="8.826619504155307" />
+      <entry key="S60" value="8.912684272794252" />
+      <entry key="M2" value="8.958385475316692" />
+      <entry key="M5" value="9.48164836878128" />
+      <entry key="M10" value="14.375881307662052" />
+      <entry key="M15" value="23.781723711777744" />
+      <entry key="M30" value="56.98173014483583" />
+      <entry key="H1" value="102.40757216821686" />
+      <entry key="H2" value="142.23245619436662" />
+      <entry key="H4" value="169.0413796027472" />
+      <entry key="D1" value="196.01832636694186" />
+      <entry key="W1" value="201.13260966482142" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
-      <entry key="S5" value="1.9080657649662058E-157" />
-      <entry key="S10" value="4.368141212193353E-79" />
-      <entry key="S30" value="7.58750324631293E-27" />
-      <entry key="S60" value="8.710627558513171E-14" />
-      <entry key="M2" value="2.951377230804827E-7" />
-      <entry key="M5" value="0.0024434861908277437" />
-      <entry key="M10" value="0.04943163148053827" />
-      <entry key="M15" value="0.13469039596466348" />
-      <entry key="M30" value="0.3670019018542864" />
-      <entry key="H1" value="0.6058068189235627" />
-      <entry key="H2" value="0.7783359293541322" />
-      <entry key="H4" value="0.8822334891365965" />
-      <entry key="D1" value="0.9793334532039774" />
-      <entry key="W1" value="0.9970211472531366" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="5.286077417384701E-185" />
+      <entry key="S30" value="3.752993737938137E-62" />
+      <entry key="S60" value="1.9372644987038088E-31" />
+      <entry key="M2" value="4.401436695789007E-16" />
+      <entry key="M5" value="7.201745733045072E-7" />
+      <entry key="M10" value="8.486309994953674E-4" />
+      <entry key="M15" value="0.008963533817572705" />
+      <entry key="M30" value="0.09467594107043587" />
+      <entry key="H1" value="0.307694558077383" />
+      <entry key="H2" value="0.5547022246912131" />
+      <entry key="H4" value="0.7447833407718065" />
+      <entry key="D1" value="0.9520760907665115" />
+      <entry key="W1" value="0.9930087929758735" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.8766057213160351" />
-      <entry key="MS500" value="0.974004268543241" />
-      <entry key="S2" value="0.9934367347657423" />
-      <entry key="S5" value="0.9974815285490918" />
-      <entry key="S10" value="1.0136210365897331" />
-      <entry key="S30" value="1.3903198627260096" />
-      <entry key="S60" value="1.8841102801797849" />
-      <entry key="M2" value="2.3838084551003123" />
-      <entry key="M5" value="4.820289593430259" />
-      <entry key="M10" value="13.815405922719444" />
-      <entry key="M15" value="23.28813749207335" />
-      <entry key="M30" value="42.32881211783777" />
-      <entry key="H1" value="58.48930896853516" />
-      <entry key="H2" value="69.13448045864706" />
-      <entry key="H4" value="75.26118658015915" />
-      <entry key="D1" value="80.8316861544706" />
-      <entry key="W1" value="81.83195495150214" />
+      <entry key="MS100" value="1.3908942019961021" />
+      <entry key="MS500" value="3.743370910221829" />
+      <entry key="S2" value="6.840756666361296" />
+      <entry key="S5" value="8.025602056929161" />
+      <entry key="S10" value="8.491898283551706" />
+      <entry key="S30" value="8.825732225665213" />
+      <entry key="S60" value="8.912237202612289" />
+      <entry key="M2" value="8.958161024538272" />
+      <entry key="M5" value="9.481550085752376" />
+      <entry key="M10" value="14.376561243706611" />
+      <entry key="M15" value="23.790366126275796" />
+      <entry key="M30" value="57.07582914534092" />
+      <entry key="H1" value="102.71467917960155" />
+      <entry key="H2" value="142.7867309539043" />
+      <entry key="H4" value="169.78590376918973" />
+      <entry key="D1" value="196.97035159251567" />
+      <entry key="W1" value="202.1256109829258" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{

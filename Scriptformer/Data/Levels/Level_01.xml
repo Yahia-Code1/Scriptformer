@@ -1,12 +1,12 @@
 ﻿
 <?xml version="1.0" encoding="utf-8"?>
-<level id="level-01" name="Un Test NIVEAU">
+<level id="level-00" name="Un Test NIVEAU">
     <grid columns="20" rows="15" CellSize="32"/>
 
     <playerStart x="1" y="12"/>
 
     <platforms>
-        <platform id="ground"
+        <platform 
                   x="0" y="14"
                   width="20" height="1"/>
     </platforms>
