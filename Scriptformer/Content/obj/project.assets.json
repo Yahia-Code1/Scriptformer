@@ -1141,11 +1141,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Content\\Content.csproj",
+      "projectUniqueName": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Content\\Content.csproj",
       "projectName": "Content",
-      "projectPath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Content\\Content.csproj",
+      "projectPath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Content\\Content.csproj",
       "packagesPath": "C:\\Users\\yahia\\.nuget\\packages\\",
-      "outputPath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Content\\obj\\",
+      "outputPath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Content\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\yahia\\AppData\\Roaming\\NuGet\\NuGet.Config"

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "kWD9D7Nv518=",
+  "dgSpecHash": "mMzLO3qgLLM=",
   "success": true,
-  "projectFilePath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Content\\Content.csproj",
+  "projectFilePath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Content\\Content.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\yahia\\.nuget\\packages\\assimpnetter\\6.0.5\\assimpnetter.6.0.5.nupkg.sha512",
     "C:\\Users\\yahia\\.nuget\\packages\\bcnencoder.net\\2.1.0\\bcnencoder.net.2.1.0.nupkg.sha512",

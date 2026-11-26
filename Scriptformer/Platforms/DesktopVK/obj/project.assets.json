@@ -123,11 +123,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
+      "projectUniqueName": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
       "projectName": "Scriptformer",
-      "projectPath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
+      "projectPath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
       "packagesPath": "C:\\Users\\yahia\\.nuget\\packages\\",
-      "outputPath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Platforms\\DesktopVK\\obj\\",
+      "outputPath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Platforms\\DesktopVK\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\yahia\\AppData\\Roaming\\NuGet\\NuGet.Config"

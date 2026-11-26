@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "YCj7J+PM0AI=",
+  "dgSpecHash": "oZpU4C3EJRA=",
   "success": true,
-  "projectFilePath": "D:\\Univ Notes\\scriptformer\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
+  "projectFilePath": "D:\\Univ Notes\\Scriptformer_Projet\\Scriptformer\\Platforms\\DesktopVK\\Scriptformer.DesktopVK.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\yahia\\.nuget\\packages\\monogame.framework.native\\3.8.6.1\\monogame.framework.native.3.8.6.1.nupkg.sha512",
     "C:\\Users\\yahia\\.nuget\\packages\\monogame.runtime.linux.vulkan\\3.8.6.1\\monogame.runtime.linux.vulkan.3.8.6.1.nupkg.sha512",

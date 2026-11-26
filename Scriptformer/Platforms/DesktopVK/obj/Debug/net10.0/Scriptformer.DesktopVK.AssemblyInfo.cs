@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Scriptformer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cbdf82a04d067146657b6142a6a03967e25b02fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a640652bba2265fa5a4d6a4d52fbe161ed5a99f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("Scriptformer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Scriptformer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
