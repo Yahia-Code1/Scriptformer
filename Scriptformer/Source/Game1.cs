@@ -8,10 +8,16 @@ namespace Scriptformer;
 public class Game1 : Microsoft.Xna.Framework.Game
 {
     private const float stickmanSpeed = 400f;
+    private const float gravity = 1000f;
+    private const float jumpForce = -500f;
+   
     private GraphicsDeviceManager _graphics;
     private SpriteBatch _spriteBatch;
     private Texture2D stickmanTexture;
     private Vector2 stickmanPosition;
+    private Vector2 stickmanVelocity;
+    private bool grounded;
+    
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -41,32 +47,49 @@ public class Game1 : Microsoft.Xna.Framework.Game
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
             Exit();
 #endif
-
+        Rectangle screen = GraphicsDevice.Viewport.Bounds;
         KeyboardState keyboard = Keyboard.GetState();
         float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        Rectangle screen = GraphicsDevice.Viewport.Bounds;
-         
+       
+        
+        stickmanVelocity.Y += gravity * elapsed;
+        stickmanVelocity.X = 0f;
+        //mouvement à droite
         if (keyboard.IsKeyDown(Keys.Right))
         {
-            stickmanPosition.X += 1 * stickmanSpeed * elapsed;
+            stickmanVelocity.X = stickmanSpeed;
         }
+        //mouvement à gauche
         if (keyboard.IsKeyDown(Keys.Left))
         {
-            stickmanPosition.X -= 1 * stickmanSpeed * elapsed;
+            stickmanVelocity.X = -stickmanSpeed;
         }
-
-        if (keyboard.IsKeyDown(Keys.Up))
+        //jump
+        if (keyboard.IsKeyDown(Keys.Up) && grounded)
         {
-            stickmanPosition.Y -= 1 * stickmanSpeed * elapsed;
+            stickmanVelocity.Y = jumpForce;
         }
-
+        //down
         if (keyboard.IsKeyDown(Keys.Down))
         {
             stickmanPosition.Y += 1 * stickmanSpeed * elapsed;
         }
-        stickmanPosition.Y = MathHelper.Clamp(stickmanPosition.Y, 0, screen.Height - stickmanTexture.Height);
+        stickmanPosition.X += stickmanVelocity.X * elapsed;
         stickmanPosition.X = MathHelper.Clamp(stickmanPosition.X,-(stickmanTexture.Width / 3f) , screen.Width -(stickmanTexture.Width/1.6f));
+        
+        stickmanPosition.Y += stickmanVelocity.Y * elapsed;
+        stickmanPosition.Y = MathHelper.Clamp(stickmanPosition.Y, 0, screen.Height - stickmanTexture.Height);
+        grounded = false;
+        VerticalCollision();
         base.Update(gameTime);
+    }
+
+    private void VerticalCollision()
+    {
+        if (stickmanPosition.Y >= GraphicsDevice.Viewport.Height - stickmanTexture.Height)
+        {
+            grounded = true;
+        }
     }
     protected override void Draw(GameTime gameTime)
     {
