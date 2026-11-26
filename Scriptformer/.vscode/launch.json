@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Scriptformer (DesktopVK)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/Platforms/DesktopVK/Scriptformer.DesktopVK.csproj",
+            "preLaunchTask": "Build: DesktopVK"
+        }
+    ]
+}
