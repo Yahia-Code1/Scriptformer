@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeSettings">
+    <configurations />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="7c365736-8bc8-4f2c-a178-91524a5b2a16" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Scriptformer/Data/Levels/Level_01.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Scriptformer/Data/Schemas/Level.xsd" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.deps.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.deps.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/bin/Debug/Content.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.dgspec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.props" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.targets" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Content.csproj.nuget.g.targets" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.genruntimeconfig.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/Content.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/ref/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/ref/Content.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/refint/Content.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/Debug/refint/Content.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/project.assets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Content/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Content/obj/project.nuget.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/bin/Debug/net10.0/Scriptformer.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfo.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfo.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfoInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.AssemblyInfoInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.GeneratedMSBuildEditorConfig.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.GeneratedMSBuildEditorConfig.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.assets.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.assets.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.AssemblyReference.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.AssemblyReference.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.CoreCompileInputs.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.CoreCompileInputs.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.FileListAbsolute.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.csproj.FileListAbsolute.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.genruntimeconfig.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.genruntimeconfig.cache" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.pdb" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.pdb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/cache.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/ref/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/ref/Scriptformer.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/refint/Scriptformer.dll" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/refint/Scriptformer.dll" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.dgspec.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.dgspec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.g.props" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/Scriptformer.DesktopVK.csproj.nuget.g.props" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.assets.json" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.assets.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.nuget.cache" beforeDir="false" afterPath="$PROJECT_DIR$/Scriptformer/Platforms/DesktopVK/obj/project.nuget.cache" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000000048753" />
+      <entry key="S5" value="1.0001123686574331" />
+      <entry key="S10" value="1.0149608689796081" />
+      <entry key="S30" value="1.390969150380303" />
+      <entry key="S60" value="1.8845689635430265" />
+      <entry key="M2" value="2.384115085786877" />
+      <entry key="M5" value="4.818140998771313" />
+      <entry key="M10" value="13.766371748648709" />
+      <entry key="M15" value="23.153897672639246" />
+      <entry key="M30" value="41.96224311882823" />
+      <entry key="H1" value="57.88381530749795" />
+      <entry key="H2" value="68.35633466061944" />
+      <entry key="H4" value="74.3790580772079" />
+      <entry key="D1" value="79.85237172797851" />
+      <entry key="W1" value="80.83493656192682" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="1.9080657649662058E-157" />
+      <entry key="S10" value="4.368141212193353E-79" />
+      <entry key="S30" value="7.58750324631293E-27" />
+      <entry key="S60" value="8.710627558513171E-14" />
+      <entry key="M2" value="2.951377230804827E-7" />
+      <entry key="M5" value="0.0024434861908277437" />
+      <entry key="M10" value="0.04943163148053827" />
+      <entry key="M15" value="0.13469039596466348" />
+      <entry key="M30" value="0.3670019018542864" />
+      <entry key="H1" value="0.6058068189235627" />
+      <entry key="H2" value="0.7783359293541322" />
+      <entry key="H4" value="0.8822334891365965" />
+      <entry key="D1" value="0.9793334532039774" />
+      <entry key="W1" value="0.9970211472531366" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8766057213160351" />
+      <entry key="MS500" value="0.974004268543241" />
+      <entry key="S2" value="0.9934367347657423" />
+      <entry key="S5" value="0.9974815285490918" />
+      <entry key="S10" value="1.0136210365897331" />
+      <entry key="S30" value="1.3903198627260096" />
+      <entry key="S60" value="1.8841102801797849" />
+      <entry key="M2" value="2.3838084551003123" />
+      <entry key="M5" value="4.820289593430259" />
+      <entry key="M10" value="13.815405922719444" />
+      <entry key="M15" value="23.28813749207335" />
+      <entry key="M30" value="42.32881211783777" />
+      <entry key="H1" value="58.48930896853516" />
+      <entry key="H2" value="69.13448045864706" />
+      <entry key="H4" value="75.26118658015915" />
+      <entry key="D1" value="80.8316861544706" />
+      <entry key="W1" value="81.83195495150214" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Me6olXVnaJKN5WqzVOd8DMEvsG" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  }
+}</component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="7c365736-8bc8-4f2c-a178-91524a5b2a16" name="Changes" comment="" />
+      <created>1795698865003</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1795698865003</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
+  <component name="VcsManagerConfiguration">
+    <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

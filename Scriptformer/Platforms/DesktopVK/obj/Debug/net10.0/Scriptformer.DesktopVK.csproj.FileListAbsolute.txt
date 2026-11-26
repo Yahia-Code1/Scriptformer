@@ -20,3 +20,25 @@
 /home/blekkek/Desktop/Monogame/scriptformer/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.pdb
 /home/blekkek/Desktop/Monogame/scriptformer/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/Scriptformer.DesktopVK.genruntimeconfig.cache
 /home/blekkek/Desktop/Monogame/scriptformer/Scriptformer/Platforms/DesktopVK/obj/Debug/net10.0/ref/Scriptformer.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\Scriptformer.exe
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\Scriptformer.deps.json
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\Scriptformer.runtimeconfig.json
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\Scriptformer.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\Scriptformer.pdb
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\MonoGame.Framework.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\runtimes\linux-arm64\native\libmgruntime.so
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\runtimes\linux-x64\native\libmgruntime.so
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\runtimes\osx\native\libmgruntime.dylib
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\runtimes\win-arm64\native\mgruntime.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\bin\Debug\net10.0\runtimes\win-x64\native\mgruntime.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.csproj.AssemblyReference.cache
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.GeneratedMSBuildEditorConfig.editorconfig
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.AssemblyInfoInputs.cache
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.AssemblyInfo.cs
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.csproj.CoreCompileInputs.cache
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptfo.B54D219D.Up2Date
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\refint\Scriptformer.dll
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.pdb
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\Scriptformer.DesktopVK.genruntimeconfig.cache
+D:\Univ Notes\scriptformer\Scriptformer\Platforms\DesktopVK\obj\Debug\net10.0\ref\Scriptformer.dll

@@ -1,12 +1,12 @@
 {
   "runtimeTarget": {
-    "name": ".NETCoreApp,Version=v10.0/linux-x64",
+    "name": ".NETCoreApp,Version=v10.0/win-x64",
     "signature": ""
   },
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
-    ".NETCoreApp,Version=v10.0/linux-x64": {
+    ".NETCoreApp,Version=v10.0/win-x64": {
       "Content/1.0.0": {
         "dependencies": {
           "AssimpNetter": "6.0.5",
@@ -85,7 +85,7 @@
           }
         },
         "native": {
-          "runtimes/linux-x64/native/libmgpipeline.so": {
+          "runtimes/win-x64/native/mgpipeline.dll": {
             "fileVersion": "0.0.0.0"
           }
         }
@@ -100,21 +100,21 @@
       },
       "MonoGame.Library.Assimp/6.0.5.1": {
         "native": {
-          "runtimes/linux-x64/native/libassimp.so": {
-            "fileVersion": "0.0.0.0"
+          "runtimes/win-x64/native/assimp.dll": {
+            "fileVersion": "6.0.5.0"
           }
         }
       },
       "MonoGame.Library.FreeType/2.13.2.5": {
         "native": {
-          "runtimes/linux-x64/native/libfreetype.so": {
-            "fileVersion": "0.0.0.0"
+          "runtimes/win-x64/native/freetype.dll": {
+            "fileVersion": "2.13.3.0"
           }
         }
       },
       "MonoGame.Library.MojoShader/1.0.0.7": {
         "native": {
-          "runtimes/linux-x64/native/libmojoshader.so": {
+          "runtimes/win-x64/native/mojoshader.dll": {
             "fileVersion": "0.0.0.0"
           }
         }
