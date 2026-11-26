@@ -1,1 +1,20 @@
-{}
+Content/Stickman.xnb:
+  contentRoot: Content
+  shouldBuild: true
+  importer: !Microsoft.Xna.Framework.Content.Pipeline.TextureImporter
+    version: 3.8.6.1
+  processor: !Microsoft.Xna.Framework.Content.Pipeline.Processors.TextureProcessor
+    colorKeyColor: 255,0,255,255
+    colorKeyEnabled: true
+    generateMipmaps: false
+    premultiplyAlpha: true
+    resizeToPowerOfTwo: false
+    makeSquare: false
+    textureFormat: Color
+    version: 3.8.6.1
+  compressContent: false
+  graphicsProfile: HiDef
+  dependencies:
+    Stickman.png: 2026-11-26T12:24:52.0000000Z
+  outputs:
+    Content/Stickman.xnb: 2026-11-26T12:30:45.9873756Z
