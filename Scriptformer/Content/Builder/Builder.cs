@@ -67,7 +67,7 @@ public class Builder : ContentBuilder
         //        Scale = 100.0f
         //    }
         // );
-
+        content.Include("Stickman.png");
         return content;
     }
 }
