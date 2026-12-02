@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Valeurs autorisées pour le type de collision. -->
+    <xs:simpleType name="CollisionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="none"/>
+            <xs:enumeration value="solid"/>
+            <xs:enumeration value="lethal"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Définition d'une tuile. -->
+    <xs:complexType name="TileType">
+        <xs:attribute name="id" type="xs:nonNegativeInteger" use="required"/>
+        <xs:attribute name="name" type="xs:string" use="required"/>
+        <xs:attribute name="collision" type="CollisionType" use="required"/>
+    </xs:complexType>
+
+    <!-- Document principal du tileset. -->
+    <xs:element name="tileset">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="tile"
+                            type="TileType"
+                            minOccurs="1"
+                            maxOccurs="unbounded"/>
+            </xs:sequence>
+            <xs:attribute name="id" type="xs:string" use="required"/>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+            <xs:attribute name="tileSize" type="xs:positiveInteger" use="required"/>
+        </xs:complexType>
+
+        <!-- Chaque identifiant de tuile doit être unique. -->
+        <xs:key name="uniqueTileId">
+            <xs:selector xpath="tile"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+
+        <!-- Chaque nom de tuile doit être unique. -->
+        <xs:unique name="uniqueTileName">
+            <xs:selector xpath="tile"/>
+            <xs:field xpath="@name"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>

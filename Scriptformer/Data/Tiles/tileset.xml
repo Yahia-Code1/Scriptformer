@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tileset id="scriptformer-tileset" name="Scriptformer Tileset" tileSize="32">
+    <tile id="0" name="empty" collision="none"/>
+    <tile id="1" name="ground" collision="solid"/>
+    <tile id="2" name="platform" collision="solid"/>
+    <tile id="3" name="spikes" collision="lethal"/>
+    <tile id="4" name="wall" collision="solid"/>
+</tileset>

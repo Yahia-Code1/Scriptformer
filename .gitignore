@@ -1,1 +1,9 @@
-﻿.idea\
+﻿# Rider personal settings
+.idea/
+
+# Visual Studio Code settings (if not shared)
+.vscode/
+
+# User-specific files
+*.user
+*.suo
