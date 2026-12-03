@@ -3,8 +3,7 @@
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="http://www.example.org/tileset ../Schemas/tileset.xsd"
              id="main"
-             name="Scriptformer Tiles"
-             tileSize="32">
+             name="Scriptformer Tiles">
     <tile id="0" name="empty" collision="none"/>
     <tile id="1" name="ground" collision="solid"/>
     <tile id="2" name="platform" collision="solid"/>

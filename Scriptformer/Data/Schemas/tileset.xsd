@@ -31,7 +31,6 @@
             </sequence>
             <attribute name="id" type="string" use="required"/>
             <attribute name="name" type="string" use="required"/>
-            <attribute name="tileSize" type="positiveInteger" use="required"/>
         </complexType>
 
         <!-- Chaque identifiant de tuile doit être unique. -->
