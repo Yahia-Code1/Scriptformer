@@ -1,47 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:xs="http://www.example.org/tileset"
+        targetNamespace="http://www.example.org/tileset"
+        elementFormDefault="qualified">
 
-    <!-- Valeurs autorisées pour le type de collision. -->
-    <xs:simpleType name="CollisionType">
-        <xs:restriction base="xs:string">
-            <xs:enumeration value="none"/>
-            <xs:enumeration value="solid"/>
-            <xs:enumeration value="lethal"/>
-        </xs:restriction>
-    </xs:simpleType>
+    <!-- le type de collision. -->
+    <simpleType name="CollisionType">
+        <restriction base="string">
+            <enumeration value="none"/>
+            <enumeration value="solid"/>
+            <enumeration value="lethal"/>
+        </restriction>
+    </simpleType>
 
     <!-- Définition d'une tuile. -->
-    <xs:complexType name="TileType">
-        <xs:attribute name="id" type="xs:nonNegativeInteger" use="required"/>
-        <xs:attribute name="name" type="xs:string" use="required"/>
-        <xs:attribute name="collision" type="CollisionType" use="required"/>
-    </xs:complexType>
+    <complexType name="TileType">
+        <attribute name="id" type="nonNegativeInteger" use="required"/>
+        <attribute name="name" type="string" use="required"/>
+        <attribute name="collision" type="xs:CollisionType" use="required"/>
+    </complexType>
 
     <!-- Document principal du tileset. -->
-    <xs:element name="tileset">
-        <xs:complexType>
-            <xs:sequence>
-                <xs:element name="tile"
-                            type="TileType"
+    <element name="tileset">
+        <complexType>
+            <sequence>
+                <element name="tile"
+                            type="xs:TileType"
                             minOccurs="1"
                             maxOccurs="unbounded"/>
-            </xs:sequence>
-            <xs:attribute name="id" type="xs:string" use="required"/>
-            <xs:attribute name="name" type="xs:string" use="required"/>
-            <xs:attribute name="tileSize" type="xs:positiveInteger" use="required"/>
-        </xs:complexType>
+            </sequence>
+            <attribute name="id" type="string" use="required"/>
+            <attribute name="name" type="string" use="required"/>
+            <attribute name="tileSize" type="positiveInteger" use="required"/>
+        </complexType>
 
         <!-- Chaque identifiant de tuile doit être unique. -->
-        <xs:key name="uniqueTileId">
-            <xs:selector xpath="tile"/>
-            <xs:field xpath="@id"/>
-        </xs:key>
+        <key name="uniqueTileId">
+            <selector xpath="xs:tile"/>
+            <field xpath="@id"/>
+        </key>
 
         <!-- Chaque nom de tuile doit être unique. -->
-        <xs:unique name="uniqueTileName">
-            <xs:selector xpath="tile"/>
-            <xs:field xpath="@name"/>
-        </xs:unique>
-    </xs:element>
+        <unique name="uniqueTileName">
+            <selector xpath="xs:tile"/>
+            <field xpath="@name"/>
+        </unique>
+    </element>
 
-</xs:schema>
+</schema>

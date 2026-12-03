@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:xs="http://www.example.org/level"
+        targetNamespace="http://www.example.org/level"
+        elementFormDefault="qualified">
+
+    <!-- Types de base -->
+    <simpleType name="TileRowType">
+        <list itemType="nonNegativeInteger"/>
+    </simpleType>
+
+    <simpleType name="DirectionType">
+        <restriction base="string">
+            <enumeration value="left"/>
+            <enumeration value="right"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="HazardKindType">
+        <restriction base="string">
+            <enumeration value="electronic"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="SpeedType">
+        <restriction base="decimal">
+            <minExclusive value="0"/>
+        </restriction>
+    </simpleType>
+
+    <!-- Une ligne de la tile map contient une liste de codes de tuiles. -->
+    <complexType name="LayerType">
+        <sequence>
+            <element name="row" type="xs:TileRowType"
+                     minOccurs="1" maxOccurs="unbounded"/>
+        </sequence>
+        <attribute name="name" type="string" use="required"/>
+    </complexType>
+
+    <complexType name="TileMapType">
+        <sequence>
+            <element name="layer" type="xs:LayerType"
+                     minOccurs="1" maxOccurs="unbounded"/>
+        </sequence>
+        <attribute name="width" type="positiveInteger" use="required"/>
+        <attribute name="height" type="positiveInteger" use="required"/>
+        <attribute name="tileSize" type="positiveInteger" use="required"/>
+    </complexType>
+
+    <!-- Types communs aux objets positionnés dans le niveau. -->
+    <complexType name="PositionType">
+        <attribute name="x" type="nonNegativeInteger" use="required"/>
+        <attribute name="y" type="nonNegativeInteger" use="required"/>
+    </complexType>
+
+    <complexType name="IdentifiedPositionType">
+        <complexContent>
+            <extension base="xs:PositionType">
+                <attribute name="id" type="string" use="required"/>
+            </extension>
+        </complexContent>
+    </complexType>
+
+    <complexType name="SizedObjectType">
+        <complexContent>
+            <extension base="xs:IdentifiedPositionType">
+                <attribute name="width" type="positiveInteger" use="required"/>
+                <attribute name="height" type="positiveInteger" use="required"/>
+            </extension>
+        </complexContent>
+    </complexType>
+
+    <!-- Objets du niveau -->
+    <complexType name="PlayerStartType">
+        <attribute name="x" type="nonNegativeInteger" use="required"/>
+        <attribute name="y" type="nonNegativeInteger" use="required"/>
+    </complexType>
+
+    <complexType name="CreatureType">
+        <complexContent>
+            <extension base="xs:SizedObjectType">
+                <attribute name="patrolStartX" type="nonNegativeInteger" use="required"/>
+                <attribute name="patrolEndX" type="nonNegativeInteger" use="required"/>
+                <attribute name="speedCellsPerSecond" type="xs:SpeedType" use="required"/>
+                <attribute name="initialDirection" type="xs:DirectionType" use="required"/>
+            </extension>
+        </complexContent>
+    </complexType>
+
+    <complexType name="HazardObjectType">
+        <complexContent>
+            <extension base="xs:SizedObjectType">
+                <attribute name="type" type="xs:HazardKindType" use="required"/>
+            </extension>
+        </complexContent>
+    </complexType>
+
+    <complexType name="CreaturesType">
+        <sequence>
+            <element name="creature" type="xs:CreatureType"
+                     minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="HazardsType">
+        <sequence>
+            <element name="hazard" type="xs:HazardObjectType"
+                     minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="ObjectsType">
+        <sequence>
+            <element name="playerStart" type="xs:PlayerStartType"/>
+            <element name="creatures" type="xs:CreaturesType" minOccurs="0"/>
+            <element name="hazards" type="xs:HazardsType" minOccurs="0"/>
+            <element name="generator" type="xs:SizedObjectType"/>
+            <element name="exit" type="xs:SizedObjectType"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="LevelType">
+        <sequence>
+            <element name="tileMap" type="xs:TileMapType"/>
+            <element name="objects" type="xs:ObjectsType"/>
+        </sequence>
+        <attribute name="id" type="string" use="required"/>
+        <attribute name="name" type="string" use="required"/>
+        <attribute name="tileset" type="anyURI" use="required"/>
+    </complexType>
+
+    <!-- Élément racine et contraintes d'unicité. -->
+    <element name="level" type="xs:LevelType">
+        <unique name="uniqueLayerName">
+            <selector xpath="xs:tileMap/xs:layer"/>
+            <field xpath="@name"/>
+        </unique>
+        <unique name="uniqueCreatureId">
+            <selector xpath="xs:objects/xs:creatures/xs:creature"/>
+            <field xpath="@id"/>
+        </unique>
+        <unique name="uniqueHazardId">
+            <selector xpath="xs:objects/xs:hazards/xs:hazard"/>
+            <field xpath="@id"/>
+        </unique>
+    </element>
+
+</schema>

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<level id="level-01" name="Introduction" tileset="../Tiles/tileset.xml">
+
+<level     xmlns="http://www.example.org/level"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://www.example.org/level ../Schemas/Level.xsd"
+           id="level-01"
+           name="Introduction"
+           tileset="../Tiles/tileset.xml">
+    
     <tileMap width="20" height="15" tileSize="32">  
         <layer name="terrain">
             <row>4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4</row>
