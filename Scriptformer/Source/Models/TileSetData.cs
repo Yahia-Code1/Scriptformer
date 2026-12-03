@@ -8,8 +8,6 @@ public class TileSetData
 
     public string Name { get; set; } = string.Empty;
 
-    public int TileSize { get; set; }
-
     public List<TileDefinition> Tiles { get; set; } = new();
 }
 

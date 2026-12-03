@@ -33,6 +33,7 @@ classDiagram
     class TileMapData {
         +int Width
         +int Height
+        +int TileSize
         +List~TileLayerData~ Layers
     }
 
