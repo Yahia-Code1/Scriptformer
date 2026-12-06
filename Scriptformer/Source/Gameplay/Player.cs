@@ -1,0 +1,174 @@
+﻿using System;
+
+namespace Scriptformer.Gameplay;
+
+/// <summary>
+/// Le personnage contrôlé par le script.
+/// Toutes les distances sont en cases, toutes les vitesses en cases PAR FRAME
+/// (le jeu tourne à 60 frames par seconde, cf. spécification).
+/// Le Player ne sait pas QUELLE commande s'exécute : il offre des actions
+/// (marcher, sauter, se baisser...) que le moteur de script appellera.
+/// </summary>
+public class Player
+{
+    // ---------- Réglages (à valider avec l'équipe) ----------
+    public const float Width = 1f;
+    public const float StandingHeight = 2f;           // debout : 2 cases, comme la sortie et le générateur
+    public const float CrouchingHeight = 1f;          // baissé : 1 case
+    public const float WalkSpeed = 4f / 60f;          // 4 cases par seconde
+    public const float JumpHeight = 3.5f;             // hauteur du saut, en cases
+    public const int JumpRiseFrames = 30;             // durée de la montée (0,5 s)
+    public const float MaxFallSpeed = 0.5f;           // < 1 case/frame : on ne peut pas traverser une case
+
+    // Calculés à partir de la hauteur et de la durée voulues :
+    // pour monter de h en t frames avec une gravité g constante : v0 = 2h/t et g = v0/t
+    public const float JumpSpeed = 2f * JumpHeight / JumpRiseFrames;
+    public const float Gravity = JumpSpeed / JumpRiseFrames;
+
+    private const float Epsilon = 0.001f;
+
+    // ---------- État ----------
+    private readonly float _startX;
+    private readonly float _startBottom;              // le bas des pieds au départ
+
+    public float X { get; private set; }
+    public float Y { get; private set; }              // haut du personnage (Y vers le bas)
+    public float Height { get; private set; }
+    public float VelocityY { get; private set; }      // > 0 : il descend
+    public bool IsOnGround { get; private set; }
+    public bool IsCrouching { get; private set; }
+    public bool IsDead { get; private set; }
+
+    public Bounds Bounds => new(X, Y, Width, Height);
+    public bool IsInAir => !IsOnGround;
+
+    /// <summary>
+    /// startX, startY : la case de départ lue dans le niveau (playerStart).
+    /// Le personnage a les pieds en bas de cette case.
+    /// </summary>
+    public Player(int startX, int startY)
+    {
+        _startX = startX;
+        _startBottom = startY + 1;
+        Reset();
+    }
+
+    /// <summary>Remet le personnage dans son état de départ (après une mort ou un Reset).</summary>
+    public void Reset()
+    {
+        Height = StandingHeight;
+        X = _startX;
+        Y = _startBottom - Height;
+        VelocityY = 0;
+        IsOnGround = false;           // la première frame de physique le posera sur le sol
+        IsCrouching = false;
+        IsDead = false;
+    }
+
+    // ================= Actions (appelées par les commandes) =================
+
+    /// <summary>
+    /// Essaie de se déplacer horizontalement de dx cases (négatif = gauche).
+    /// S'arrête contre un mur. Renvoie la distance réellement parcourue :
+    /// si elle est plus petite que demandé, le personnage est bloqué.
+    /// </summary>
+    public float MoveHorizontally(float dx, TileGrid grid)
+    {
+        if (IsDead || dx == 0) return 0;
+
+        float oldX = X;
+        X += dx;
+
+        if (grid.OverlapsSolid(Bounds))
+        {
+            if (dx > 0)
+            {
+                // la case qui bloque est celle où se trouve notre bord droit : on se colle à sa gauche
+                int blockingColumn = (int)MathF.Floor(X + Width - Epsilon);
+                X = blockingColumn - Width;
+            }
+            else
+            {
+                // la case qui bloque est celle de notre bord gauche : on se colle à sa droite
+                int blockingColumn = (int)MathF.Floor(X + Epsilon);
+                X = blockingColumn + 1;
+            }
+        }
+        return X - oldX;
+    }
+
+    /// <summary>Lance un saut. Refusé en l'air (pas de double saut) ou baissé.</summary>
+    public bool Jump()
+    {
+        if (IsDead || !IsOnGround || IsCrouching) return false;
+        VelocityY = -JumpSpeed;
+        IsOnGround = false;
+        return true;
+    }
+
+    /// <summary>Se baisse : la zone de collision devient moins haute, les pieds ne bougent pas.</summary>
+    public void Crouch()
+    {
+        if (IsDead || IsCrouching) return;
+        ChangeHeight(CrouchingHeight);
+        IsCrouching = true;
+    }
+
+    /// <summary>
+    /// Se relève, seulement s'il y a la place au-dessus.
+    /// Renvoie false si un plafond l'en empêche (il reste alors baissé).
+    /// </summary>
+    public bool Stand(TileGrid grid)
+    {
+        if (IsDead || !IsCrouching) return true;
+
+        var standingBounds = new Bounds(X, Y + Height - StandingHeight, Width, StandingHeight);
+        if (grid.OverlapsSolid(standingBounds)) return false;
+
+        ChangeHeight(StandingHeight);
+        IsCrouching = false;
+        return true;
+    }
+
+    public void Die() => IsDead = true;
+
+    // ================= Physique (appelée une fois par frame) =================
+
+    /// <summary>Applique la gravité, gère l'atterrissage, le plafond et la chute hors du niveau.</summary>
+    public void UpdatePhysics(TileGrid grid)
+    {
+        if (IsDead) return;
+
+        VelocityY = MathF.Min(VelocityY + Gravity, MaxFallSpeed);
+        Y += VelocityY;
+        IsOnGround = false;
+
+        if (grid.OverlapsSolid(Bounds))
+        {
+            if (VelocityY > 0)
+            {
+                // on tombait : on se pose sur la case qui est sous nos pieds
+                int groundRow = (int)MathF.Floor(Y + Height - Epsilon);
+                Y = groundRow - Height;
+                IsOnGround = true;
+            }
+            else
+            {
+                // on montait : on se cogne la tête, on se colle sous la case
+                int ceilingRow = (int)MathF.Floor(Y + Epsilon);
+                Y = ceilingRow + 1;
+            }
+            VelocityY = 0;
+        }
+
+        // tomber sous le bas du niveau = mort (cf. spécification)
+        if (Y > grid.Height) Die();
+    }
+
+    // garde les pieds au même endroit quand la hauteur change
+    private void ChangeHeight(float newHeight)
+    {
+        Y += Height - newHeight;
+        Height = newHeight;
+    }
+}
