@@ -1,102 +1,198 @@
-using System.Runtime.Intrinsics.X86;
+
+using System;
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Scriptformer.Gameplay;
+using Scriptformer.Loaders;
+using Scriptformer.Models;
 
 namespace Scriptformer;
 
-public class Game1 : Microsoft.Xna.Framework.Game
+public class Game1 : Game
 {
-    private const float stickmanSpeed = 400f;
-    private const float gravity = 1000f;
-    private const float jumpForce = -500f;
-   
-    private GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-    private Texture2D stickmanTexture;
-    private Vector2 stickmanPosition;
-    private Vector2 stickmanVelocity;
-    private bool grounded;
-    
+    private readonly GraphicsDeviceManager _graphics;
+
+    private SpriteBatch _spriteBatch = null!;
+    private Texture2D _pixel = null!;
+    private Texture2D _stickmanTexture = null!;
+
+    private GameWorld _world = null!;
+
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
+
         Content.RootDirectory = "Content";
         IsMouseVisible = true;
+
+        // The gameplay classes use a 60-frame-per-second system.
+        IsFixedTimeStep = true;
+        TargetElapsedTime = TimeSpan.FromSeconds(1.0 / 60.0);
     }
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
-
         base.Initialize();
     }
 
     protected override void LoadContent()
     {
+        // 1. Locate the Data directory.
+        string dataPath = Path.Combine(AppContext.BaseDirectory, "Data");
+
+        // 2. Define the XML and XSD paths.
+        string levelPath = Path.Combine(dataPath, "Levels", "Level_01.xml");
+        string levelSchemaPath = Path.Combine(dataPath, "Schemas", "Level.xsd");
+        string tilesetSchemaPath = Path.Combine(dataPath, "Schemas", "tileset.xsd");
+
+        // 3. Load and validate the level.
+        var loader = new LevelLoader(levelSchemaPath, tilesetSchemaPath);
+        var (level, tileset) = loader.Load(levelPath);
+
+        // 4. Create the game world.
+        _world = new GameWorld(level, tileset);
+
+        // 5. Adjust the window size to match the level.
+        _graphics.PreferredBackBufferWidth =
+            _world.Grid.Width * _world.Grid.TileSize;
+
+        _graphics.PreferredBackBufferHeight =
+            _world.Grid.Height * _world.Grid.TileSize;
+
+        _graphics.ApplyChanges();
+
+        // 6. Initialize the rendering objects.
         _spriteBatch = new SpriteBatch(GraphicsDevice);
-        stickmanTexture = Content.Load<Texture2D>("Stickman");
-        stickmanPosition = Vector2.Zero;
+
+        // Load the existing Stickman image.
+        _stickmanTexture = Content.Load<Texture2D>("Stickman");
+
+        // Create a 1x1 white pixel.
+        // We can stretch it to draw rectangles of any size and color.
+        _pixel = new Texture2D(GraphicsDevice, 1, 1);
+        _pixel.SetData(new[] { Color.White });
     }
 
     protected override void Update(GameTime gameTime)
     {
-#if !__IOS__
-        // Exit the game if the Back button (GamePad) or Escape key (Keyboard) is pressed.
-        // (iOS does not allow programmatically closing an app.)
-        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+        // Exit with Escape or the GamePad Back button.
+        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
+            Keyboard.GetState().IsKeyDown(Keys.Escape))
+        {
             Exit();
-#endif
-        Rectangle screen = GraphicsDevice.Viewport.Bounds;
-        KeyboardState keyboard = Keyboard.GetState();
-        float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
-       
-        
-        stickmanVelocity.Y += gravity * elapsed;
-        stickmanVelocity.X = 0f;
-        //mouvement à droite
-        if (keyboard.IsKeyDown(Keys.Right))
-        {
-            stickmanVelocity.X = stickmanSpeed;
         }
-        //mouvement à gauche
-        if (keyboard.IsKeyDown(Keys.Left))
-        {
-            stickmanVelocity.X = -stickmanSpeed;
-        }
-        //jump
-        if (keyboard.IsKeyDown(Keys.Up) && grounded)
-        {
-            stickmanVelocity.Y = jumpForce;
-        }
-        //down
-        if (keyboard.IsKeyDown(Keys.Down))
-        {
-            stickmanPosition.Y += 1 * stickmanSpeed * elapsed;
-        }
-        stickmanPosition.X += stickmanVelocity.X * elapsed;
-        stickmanPosition.X = MathHelper.Clamp(stickmanPosition.X,-(stickmanTexture.Width / 3f) , screen.Width -(stickmanTexture.Width/1.6f));
-        
-        stickmanPosition.Y += stickmanVelocity.Y * elapsed;
-        stickmanPosition.Y = MathHelper.Clamp(stickmanPosition.Y, 0, screen.Height - stickmanTexture.Height);
-        grounded = false;
-        VerticalCollision();
+
+        // Update the actual game world.
+        _world.Update();
+
         base.Update(gameTime);
     }
 
-    private void VerticalCollision()
-    {
-        if (stickmanPosition.Y >= GraphicsDevice.Viewport.Height - stickmanTexture.Height)
-        {
-            grounded = true;
-        }
-    }
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(Color.DarkGray);
-        _spriteBatch.Begin();
-        _spriteBatch.Draw(stickmanTexture, stickmanPosition, Color.White);
+        GraphicsDevice.Clear(new Color(25, 28, 38));
+
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+
+        // 1. Draw the tile map.
+        DrawTileMap();
+
+        // 2. Draw the exit.
+        DrawBounds(_world.Exit.Bounds, Color.Cyan);
+
+        // 3. Draw the generator.
+        DrawBounds(
+            _world.Generator.Bounds,
+            _world.Generator.IsDestroyed ? Color.DimGray : Color.Gold
+        );
+
+        // 4. Draw the hazards.
+        foreach (Hazard hazard in _world.Hazards)
+        {
+            Color hazardColor = hazard.IsActive
+                ? Color.OrangeRed
+                : Color.DimGray;
+
+            DrawBounds(hazard.Bounds, hazardColor);
+        }
+
+        // 5. Draw the creatures.
+        foreach (Creature creature in _world.Creatures)
+        {
+            DrawBounds(creature.Bounds, Color.MediumPurple);
+        }
+
+        // 6. Draw the player.
+        Rectangle playerRectangle = ToScreenRectangle(_world.Player.Bounds);
+
+        Color playerColor = _world.Player.IsDead
+            ? Color.Red
+            : Color.White;
+
+        _spriteBatch.Draw(
+            _stickmanTexture,
+            playerRectangle,
+            playerColor
+        );
+
         _spriteBatch.End();
+
         base.Draw(gameTime);
+    }
+
+    // Draws solid and lethal tiles.
+    private void DrawTileMap()
+    {
+        int tileSize = _world.Grid.TileSize;
+
+        for (int y = 0; y < _world.Grid.Height; y++)
+        {
+            for (int x = 0; x < _world.Grid.Width; x++)
+            {
+                TileCollision collision = _world.Grid.GetCollision(x, y);
+
+                Color? tileColor = collision switch
+                {
+                    TileCollision.Solid => new Color(75, 85, 105),
+                    TileCollision.Lethal => Color.OrangeRed,
+                    _ => null
+                };
+
+                if (tileColor.HasValue)
+                {
+                    Rectangle rectangle = new Rectangle(
+                        x * tileSize,
+                        y * tileSize,
+                        tileSize,
+                        tileSize
+                    );
+
+                    _spriteBatch.Draw(_pixel, rectangle, tileColor.Value);
+                }
+            }
+        }
+    }
+
+    // Draws a game object using its Bounds.
+    // Remember: Bounds coordinates are measured in cells, not pixels.
+    private void DrawBounds(Bounds bounds, Color color)
+    {
+        Rectangle rectangle = ToScreenRectangle(bounds);
+        _spriteBatch.Draw(_pixel, rectangle, color);
+    }
+
+    // Converts coordinates from grid cells to screen pixels.
+    private Rectangle ToScreenRectangle(Bounds bounds)
+    {
+        int tileSize = _world.Grid.TileSize;
+
+        return new Rectangle(
+            (int)MathF.Round(bounds.X * tileSize),
+            (int)MathF.Round(bounds.Y * tileSize),
+            Math.Max(1, (int)MathF.Round(bounds.Width * tileSize)),
+            Math.Max(1, (int)MathF.Round(bounds.Height * tileSize))
+        );
     }
 }
