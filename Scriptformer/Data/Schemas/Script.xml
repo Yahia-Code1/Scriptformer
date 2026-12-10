@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<script xmlns="http://www.example.org/script"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.example.org/script ../Schemas/Script.xsd">
+    <right distance="3"/>
+    <jump/>
+    <right distance="2"/>
+    <wait frames="30"/>
+    <interact/>
+</script>

@@ -11,7 +11,7 @@ namespace Scriptformer.Gameplay;
 /// </summary>
 public class Player
 {
-    // ---------- Réglages (à valider avec l'équipe) ----------
+    // ---------- Réglages  ----------
     public const float Width = 1f;
     public const float StandingHeight = 2f;           // debout : 2 cases, comme la sortie et le générateur
     public const float CrouchingHeight = 1f;          // baissé : 1 case
@@ -60,7 +60,7 @@ public class Player
         X = _startX;
         Y = _startBottom - Height;
         VelocityY = 0;
-        IsOnGround = false;           // la première frame de physique le posera sur le sol
+        IsOnGround = false;           // GameWorld.Reset appelle ensuite DetectGround
         IsCrouching = false;
         IsDead = false;
     }
@@ -133,7 +133,16 @@ public class Player
     public void Die() => IsDead = true;
 
     // ================= Physique (appelée une fois par frame) =================
-
+    ///     /// <summary>
+    /// Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage.
+    /// Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame
+    /// et un script qui commence par &lt;jump/&gt; ne sauterait pas.
+    /// </summary>
+    public void DetectGround(TileGrid grid)
+    {
+        var justBelow = new Bounds(X, Y + 2 * Epsilon, Width, Height);   // on se décale d'un cheveu vers le bas
+        IsOnGround = !IsDead && grid.OverlapsSolid(justBelow);
+    }
     /// <summary>Applique la gravité, gère l'atterrissage, le plafond et la chute hors du niveau.</summary>
     public void UpdatePhysics(TileGrid grid)
     {

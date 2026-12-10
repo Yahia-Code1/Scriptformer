@@ -138,6 +138,7 @@ public class GameWorld
     public void Reset()
     {
         Player.Reset();
+        Player.DetectGround(Grid);      // posé au sol dès la frame 0
         foreach (Creature c in _creatures) c.Reset();
         Generator.Reset();
 
