@@ -23,15 +23,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\Source\**\*.cs" />
-    <Compile Update="..\..\Source\Scripting\CrouchCommand.cs">
-      <Link>Scripting\CrouchCommand.cs</Link>
-    </Compile>
-    <Compile Update="..\..\Source\Scripting\StandCommand.cs">
-      <Link>Scripting\StandCommand.cs</Link>
-    </Compile>
-    <Compile Update="..\..\Source\Scripting\InteractCommand.cs">
-      <Link>Scripting\InteractCommand.cs</Link>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <UpToDateCheckInput Include="..\..\Content\Assets\**\*" />
