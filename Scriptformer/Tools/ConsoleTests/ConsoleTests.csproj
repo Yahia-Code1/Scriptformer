@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Programme console SANS graphiques (exigence du prof) : il fait jouer le cœur du jeu
+       et le moteur de script, et affiche le résultat de chaque test. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Scriptformer.Tools</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- le même code que le jeu, sans la partie MonoGame (Game1) -->
+    <Compile Include="..\..\Source\Models\*.cs" />
+    <Compile Include="..\..\Source\Loaders\*.cs" />
+    <Compile Include="..\..\Source\Gameplay\*.cs" />
+    <Compile Include="..\..\Source\Scripting\*.cs" />
+    <Compile Include="..\..\Source\GameController.cs" />
+  </ItemGroup>
+</Project>
