@@ -11,3 +11,6 @@
 # User-specific files
 *.user
 *.suo
+
+# Rapports HTML générés par Tools/ReportBuilder
+Reports/

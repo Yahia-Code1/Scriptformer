@@ -1,0 +1,341 @@
+# Diagramme de classes — Scriptformer
+
+Ce document présente les classes du jeu en trois vues :
+
+1. **Vue d'ensemble** : les modules et leurs liens (une classe principale par module).
+2. **Logique du jeu** : le niveau « vivant » et la partie (`Source/Gameplay`).
+3. **Moteur de script** : les commandes, la lecture et l'exécution du script (`Source/Scripting`).
+
+Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`...) sont détaillés dans
+[`Source/Models/ClassDiagram_DataModels.md`](../Scriptformer/Source/Models/ClassDiagram_DataModels.md).
+
+Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`.
+
+## Comment lire les flèches
+
+| Flèche | Nom UML | Sens dans notre jeu |
+|---|---|---|
+| ◆── (losange plein) | **composition** | la classe *possède* l'autre et la crée : sans `GameWorld`, son `Player` n'existe pas |
+| ◇── (losange vide) | **agrégation** | la classe *utilise une liste* d'objets créés ailleurs : le `ScriptRunner` reçoit les commandes du `ScriptParser` |
+| ──▷ (triangle vide) | **héritage** | `MoveCommand` *est une* `ScriptCommand` |
+| ──> (trait plein) | **association** | la classe garde une référence vers l'autre : un `Hazard` connaît son `Generator` |
+| - - -> (pointillés) | **dépendance** | la classe se sert de l'autre ponctuellement (paramètre, valeur renvoyée) |
+
+## 1. Vue d'ensemble
+
+```mermaid
+classDiagram
+    direction LR
+
+    namespace Interface {
+        class Game1
+    }
+    namespace Controleur {
+        class GameController
+    }
+    namespace MoteurDeScript {
+        class ScriptParser
+        class ScriptRunner
+        class ScriptCommand {
+            <<abstract>>
+        }
+    }
+    namespace LogiqueDuJeu {
+        class GameSession
+        class GameWorld
+    }
+    namespace GestionDesDonnees {
+        class LevelLoader
+        class LevelData
+    }
+    namespace Rapports {
+        class ReportGenerator {
+            <<static>>
+        }
+    }
+
+    Game1 --> GameController : utilise
+    GameController *-- GameSession
+    GameController *-- GameWorld
+    GameController *-- ScriptParser
+    GameController *-- ScriptRunner
+    GameController ..> LevelLoader : charge le niveau
+    LevelLoader ..> LevelData : crée
+    GameWorld ..> LevelData : construit depuis
+    ScriptParser ..> ScriptCommand : crée
+    ScriptRunner o-- "*" ScriptCommand : exécute
+    ScriptRunner --> GameWorld : fait avancer
+    ScriptCommand ..> GameWorld : agit sur
+```
+
+`GameController` est le point d'entrée de l'interface : `Game1` ne parle qu'à lui. Il possède la partie (`GameSession`),
+le niveau (`GameWorld`) et le moteur de script (`ScriptParser`, `ScriptRunner`).
+
+## 2. Logique du jeu
+
+```mermaid
+classDiagram
+    direction TB
+
+    class GameWorld {
+        +TileGrid Grid
+        +Player Player
+        +Generator Generator
+        +Exit Exit
+        +List~Creature~ Creatures
+        +List~Hazard~ Hazards
+        +LevelState State
+        +DeathCause DeathCause
+        +int Frame
+        +GameWorld(LevelData level, TileSetData tileset)
+        +MovePlayer(float dx) float
+        +PlayerJump() bool
+        +PlayerCrouch()
+        +PlayerStand() bool
+        +PlayerInteract() bool
+        +Update()
+        +Reset()
+    }
+
+    class TileGrid {
+        +int Width
+        +int Height
+        +int TileSize
+        +GetCollision(int x, int y) TileCollision
+        +IsSolid(int x, int y) bool
+        +IsLethal(int x, int y) bool
+        +OverlapsSolid(Bounds b) bool
+        +OverlapsLethal(Bounds b) bool
+    }
+
+    class Player {
+        +float X
+        +float Y
+        +float Height
+        +float VelocityY
+        +bool IsOnGround
+        +bool IsCrouching
+        +bool IsDead
+        +Bounds Bounds
+        +MoveHorizontally(float dx, TileGrid grid) float
+        +Jump() bool
+        +Crouch()
+        +Stand(TileGrid grid) bool
+        +UpdatePhysics(TileGrid grid)
+        +DetectGround(TileGrid grid)
+        +Die()
+        +Reset()
+    }
+
+    class Creature {
+        +string Id
+        +float X
+        +float MinX
+        +float MaxX
+        +Direction Direction
+        +Bounds Bounds
+        +Update()
+        +Reset()
+    }
+
+    class Hazard {
+        +string Id
+        +HazardType Type
+        +Bounds Bounds
+        +bool IsActive
+        +Kills(Player player) bool
+    }
+
+    class Generator {
+        +string Id
+        +Bounds Bounds
+        +bool IsDestroyed
+        +IsInReach(Player player) bool
+        +TryDestroy(Player player) bool
+        +Reset()
+    }
+
+    class Exit {
+        +string Id
+        +Bounds Bounds
+        +IsReachedBy(Player player) bool
+    }
+
+    class Bounds {
+        <<struct>>
+        +float X
+        +float Y
+        +float Width
+        +float Height
+        +Intersects(Bounds other) bool
+    }
+
+    class GameSession {
+        +int CurrentLevelNumber
+        +int Score
+        +bool IsFinished
+        +GameEnding Ending
+        +CompleteCurrentLevel(bool generatorDestroyed) int
+        +Restore(int level, List~int~ generators)$ GameSession
+    }
+
+    class LevelState {
+        <<enumeration>>
+        Playing
+        Dead
+        Completed
+    }
+    class DeathCause {
+        <<enumeration>>
+        None
+        Spikes
+        Creature
+        ElectricTrap
+        Fall
+    }
+    class GameEnding {
+        <<enumeration>>
+        None
+        Good
+        Bad
+    }
+
+    GameWorld *-- "1" TileGrid
+    GameWorld *-- "1" Player
+    GameWorld *-- "0..*" Creature
+    GameWorld *-- "0..*" Hazard
+    GameWorld *-- "1" Generator
+    GameWorld *-- "1" Exit
+    Hazard --> "1" Generator : alimenté par
+    GameWorld --> LevelState
+    GameWorld --> DeathCause
+    GameSession --> GameEnding
+    Player ..> Bounds
+    Player ..> TileGrid : collisions
+```
+
+- **Composition** : `GameWorld` crée et possède la grille, le personnage, les créatures, les pièges, le générateur et la sortie.
+  Quand on recommence le niveau, c'est lui qui les remet à zéro (`Reset`).
+- **Association** : chaque `Hazard` garde une référence vers le `Generator` du niveau. Un piège électronique n'est actif
+  (`IsActive`) que tant que le générateur n'est pas détruit.
+- **Énumérations** : `LevelState` (où en est la tentative), `DeathCause` (ce qui a tué le personnage) et
+  `GameEnding` (la fin obtenue).
+- `GameSession.Restore` est **statique** (souligné) : on l'appelle sur la classe pour recréer une partie sauvegardée.
+
+## 3. Moteur de script
+
+```mermaid
+classDiagram
+    direction TB
+
+    class ScriptCommand {
+        <<abstract>>
+        +int LineNumber
+        +Step(GameWorld world)* CommandStatus
+        +Reset()
+    }
+    class MoveCommand {
+        +Direction Direction
+        +int Distance
+        +Step(GameWorld world) CommandStatus
+        +Reset()
+    }
+    class WaitCommand {
+        +int Frames
+        +Step(GameWorld world) CommandStatus
+        +Reset()
+    }
+    class JumpCommand {
+        +Step(GameWorld world) CommandStatus
+    }
+    class CrouchCommand {
+        +Step(GameWorld world) CommandStatus
+    }
+    class StandCommand {
+        +Step(GameWorld world) CommandStatus
+    }
+    class InteractCommand {
+        +Step(GameWorld world) CommandStatus
+    }
+
+    class CommandStatus {
+        <<enumeration>>
+        Running
+        Finished
+        FinishedInstantly
+    }
+
+    class ScriptParser {
+        +ScriptParser(string schemaPath)
+        +Parse(string scriptText) ScriptParseResult
+    }
+    class ScriptParseResult {
+        +List~ScriptCommand~ Commands
+        +List~ScriptError~ Errors
+        +bool IsValid
+    }
+    class ScriptError {
+        <<struct>>
+        +int Line
+        +string Message
+    }
+
+    class ScriptRunner {
+        +GameWorld World
+        +ScriptRunState State
+        +ScriptCommand CurrentCommand
+        +bool HasResult
+        +Start(List~ScriptCommand~ commands)
+        +Stop()
+        +Reset()
+        +Update()
+    }
+    class ScriptRunState {
+        <<enumeration>>
+        Ready
+        Running
+        Stopped
+        LevelCompleted
+        PlayerDied
+        ScriptEndedWithoutExit
+    }
+
+    class GameController {
+        +GameSession Session
+        +GameWorld World
+        +string Message
+        +List~ScriptError~ Errors
+        +int Attempts
+        +int Deaths
+        +Run(string scriptText)
+        +Stop()
+        +Reset()
+        +Update()
+    }
+
+    ScriptCommand <|-- MoveCommand
+    ScriptCommand <|-- WaitCommand
+    ScriptCommand <|-- JumpCommand
+    ScriptCommand <|-- CrouchCommand
+    ScriptCommand <|-- StandCommand
+    ScriptCommand <|-- InteractCommand
+    ScriptCommand ..> CommandStatus
+
+    ScriptParser ..> ScriptParseResult : renvoie
+    ScriptParseResult o-- "*" ScriptCommand
+    ScriptParseResult o-- "*" ScriptError
+    ScriptRunner o-- "*" ScriptCommand
+    ScriptRunner --> ScriptRunState
+
+    GameController *-- ScriptParser
+    GameController *-- ScriptRunner
+```
+
+- **Héritage** : `ScriptCommand` est **abstraite**. Elle déclare `Step(GameWorld)` sans la coder (en italique) ;
+  chacune des 7 commandes du jeu la redéfinit à sa façon. Le `ScriptRunner` appelle `Step` sans savoir de quelle
+  commande il s'agit : c'est le **polymorphisme**.
+- Le même héritage existe dans `Script.xsd` : les types `MoveCommand` et `WaitCommand` étendent le type `Command`
+  (`complexContent / extension`).
+- `ScriptParser` lit le texte du joueur (XSD, puis DOM + XPath) et renvoie un `ScriptParseResult` :
+  soit la liste des commandes, soit la liste des erreurs (`ScriptError`, avec le numéro de ligne).
+- `ScriptRunner` exécute les commandes une par une, à chaque frame, et indique le résultat dans `ScriptRunState`.

@@ -1,0 +1,369 @@
+# Documentation technique — classes et méthodes
+
+Partie réalisée par Wilkens Colin : contrôleur, logique du jeu, moteur de script et rapports.
+Ce document est produit à partir des commentaires `///` du code source : il décrit chaque classe
+publique et ses membres publics (propriétés, constructeurs, méthodes).
+
+Les modèles de données et le chargement des niveaux (`Source/Models`, `Source/Loaders`) sont décrits
+dans `Source/Models/ClassDiagram_DataModels.md`. Les liens entre les classes sont dessinés dans
+`docs/ClassDiagram_Gameplay_Scripting.md`.
+
+## Contrôleur
+
+### GameController  (classe, `GameController.cs`)
+
+Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la partie. L'interface (Game1) n'a besoin que de lui : - bouton Run -> Run(texte de l'éditeur) - bouton Stop -> Stop() - bouton Reset -> Reset() - à chaque frame -> Update(), puis afficher World et Message
+
+| Membre | Rôle |
+|---|---|
+| `GameSession Session` | La partie en cours : niveau, score et fin obtenue. |
+| `GameWorld World` | Le niveau « vivant », que l'interface dessine. |
+| `string Message` | Le texte à afficher au joueur (erreur, mort, réussite...). |
+| `List<ScriptError> Errors` | Les erreurs du dernier script refusé (vide si le script était correct). |
+| `int Attempts` | Statistiques de la partie, utiles pour la sauvegarde du joueur. |
+| `int Deaths` | Nombre de morts pendant la partie. |
+| `ScriptRunState State` | Où en est l'exécution du script (prêt, en cours, arrêté, résultat). |
+| `ScriptCommand CurrentCommand` | La commande en cours d'exécution (pour surligner sa ligne dans l'éditeur), ou null. |
+| `GameController(string dataDir)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. |
+| `void Run(string scriptText)` | Bouton Run : vérifie le script puis le lance depuis le début du niveau. |
+| `void Stop()` | Bouton Stop : fige le niveau. |
+| `void Reset()` | Bouton Reset : remet le niveau à son état de départ (le script reste dans l'éditeur). |
+| `void Update()` | À appeler une fois par frame. |
+
+## Logique du jeu (Source/Gameplay)
+
+### LevelState  (énumération, `Gameplay/GameWorld.cs`)
+
+État d'une tentative sur le niveau.
+
+Valeurs : `Playing` (la partie est en cours), `Dead` (le personnage est mort : il faut recommencer), `Completed` (le personnage a atteint la sortie)
+
+### DeathCause  (énumération, `Gameplay/GameWorld.cs`)
+
+Ce qui a tué le personnage, pour afficher le bon message.
+
+Valeurs : `None`, `Spikes` (tuile mortelle de la grille), `Creature`, `ElectricTrap`, `Fall` (tombé hors du niveau)
+
+### GameWorld  (classe, `Gameplay/GameWorld.cs`)
+
+Le niveau « vivant » : il assemble la grille, le personnage, les créatures, les pièges, le générateur et la sortie, et applique les règles à chaque frame. Il est construit à partir des données lues par le LevelLoader (LevelData + TileSetData), mais ne lit jamais de XML lui-même. Utilisation, à chaque frame : 1. le moteur de script appelle les actions du joueur (MovePlayer, Jump, Crouch...) ; 2. puis on appelle Update() une fois.
+
+| Membre | Rôle |
+|---|---|
+| `string LevelId` | Identifiant du niveau (attribut id du fichier XML). |
+| `string LevelName` | Nom du niveau, à afficher au joueur. |
+| `TileGrid Grid` | La grille des cases : sol, murs, plateformes et pics. |
+| `Player Player` | Le personnage. |
+| `Generator Generator` | Le générateur du niveau, qui alimente les pièges électroniques. |
+| `Exit Exit` | La sortie du niveau. |
+| `IReadOnlyList<Creature> Creatures` | Les créatures du niveau (lecture seule depuis l'extérieur). |
+| `IReadOnlyList<Hazard> Hazards` | Les pièges du niveau (lecture seule depuis l'extérieur). |
+| `LevelState State` | État de la tentative : en cours, mort ou réussie. |
+| `DeathCause DeathCause` | Ce qui a tué le personnage (None s'il est vivant). |
+| `int Frame` | nombre de frames depuis le début de la tentative |
+| `GameWorld(LevelData level, TileSetData tileset)` | Construit le niveau à partir des données lues par le LevelLoader, puis le met dans son état initial. |
+| `float MovePlayer(float dx)` | Déplacement horizontal ; renvoie la distance réellement parcourue. |
+| `bool PlayerJump()` | Commande jump : renvoie true si le saut a démarré (refusé en l'air ou baissé). |
+| `void PlayerCrouch()` | Commande crouch : le personnage se baisse. |
+| `bool PlayerStand()` | Commande stand : renvoie true si le personnage a pu se relever (refusé sous un plafond). |
+| `bool PlayerInteract()` | Commande interact : renvoie true si le générateur vient d'être détruit. |
+| `void Update()` | Fait avancer le monde d'une frame : physique du personnage, créatures, puis vérification de la mort et de la sortie. |
+| `void Reset()` | Remet le niveau dans son état initial : personnage, créatures et générateur (cf. spécification, section 5 « Mort et nouvelle tentative »). |
+
+### Player  (classe, `Gameplay/Player.cs`)
+
+Le personnage contrôlé par le script. Toutes les distances sont en cases, toutes les vitesses en cases PAR FRAME (le jeu tourne à 60 frames par seconde, cf. spécification). Le Player ne sait pas QUELLE commande s'exécute : il offre des actions (marcher, sauter, se baisser...) que le moteur de script appellera.
+
+| Membre | Rôle |
+|---|---|
+| `float Width` | Largeur du personnage, en cases. |
+| `float StandingHeight` | debout : 2 cases, comme la sortie et le générateur |
+| `float CrouchingHeight` | baissé : 1 case |
+| `float WalkSpeed` | 4 cases par seconde |
+| `float JumpHeight` | hauteur du saut, en cases |
+| `int JumpRiseFrames` | durée de la montée (0,5 s) |
+| `float MaxFallSpeed` | < 1 case/frame : on ne peut pas traverser une case |
+| `float JumpSpeed` | Vitesse verticale au moment du saut, calculée pour atteindre JumpHeight en JumpRiseFrames frames. |
+| `float Gravity` | Accélération vers le bas à chaque frame, calculée à partir du saut. |
+| `float X` | Position horizontale du bord gauche, en cases. |
+| `float Y` | haut du personnage (Y vers le bas) |
+| `float Height` | Hauteur actuelle : 2 cases debout, 1 case baissé. |
+| `float VelocityY` | > 0 : il descend |
+| `bool IsOnGround` | Vrai si le personnage est posé sur du solide. |
+| `bool IsCrouching` | Vrai si le personnage est baissé. |
+| `bool IsDead` | Vrai si le personnage est mort. |
+| `Bounds Bounds` | Le rectangle occupé par le personnage, pour les collisions. |
+| `bool IsInAir` | Vrai si le personnage est en l'air (saut ou chute). |
+| `Player(int startX, int startY)` | startX, startY : la case de départ lue dans le niveau (playerStart). Le personnage a les pieds en bas de cette case. |
+| `void Reset()` | Remet le personnage dans son état de départ (après une mort ou un Reset). |
+| `float MoveHorizontally(float dx, TileGrid grid)` | Essaie de se déplacer horizontalement de dx cases (négatif = gauche). S'arrête contre un mur. Renvoie la distance réellement parcourue : si elle est plus petite que demandé, le personnage est bloqué. |
+| `bool Jump()` | Lance un saut. Refusé en l'air (pas de double saut) ou baissé. |
+| `void Crouch()` | Se baisse : la zone de collision devient moins haute, les pieds ne bougent pas. |
+| `bool Stand(TileGrid grid)` | Se relève, seulement s'il y a la place au-dessus. Renvoie false si un plafond l'en empêche (il reste alors baissé). |
+| `void Die()` | Le personnage meurt : il ne bouge plus jusqu'au prochain Reset. |
+| `void DetectGround(TileGrid grid)` | /// Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage. Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame et un script qui commence par <jump/> ne sauterait pas. |
+| `void UpdatePhysics(TileGrid grid)` | Applique la gravité, gère l'atterrissage, le plafond et la chute hors du niveau. |
+
+### TileGrid  (classe, `Gameplay/TileGrid.cs`)
+
+La grille du niveau, prête pour le jeu : pour chaque case, on sait si elle est vide, solide (on ne peut pas la traverser) ou mortelle. Construite une seule fois à partir de LevelData.TileMap et du tileset.
+
+| Membre | Rôle |
+|---|---|
+| `int Width` | Largeur de la grille, en cases. |
+| `int Height` | Hauteur de la grille, en cases. |
+| `int TileSize` | en pixels (32), utile seulement pour l'affichage |
+| `TileGrid(TileMapData map, TileSetData tileset)` | Construit la grille à partir de la carte et du tileset lus dans les fichiers XML. Si plusieurs couches se superposent, la collision la plus forte l'emporte. |
+| `TileCollision GetCollision(int x, int y)` | Type de collision d'une case. En dehors de la grille : vide. |
+| `bool IsSolid(int x, int y)` | Vrai si la case (x, y) bloque le personnage (sol, mur, plateforme). |
+| `bool IsLethal(int x, int y)` | Vrai si la case (x, y) tue le personnage (pics). |
+| `bool OverlapsSolid(Bounds b)` | Vrai si le rectangle recouvre au moins une case solide. |
+| `bool OverlapsLethal(Bounds b)` | Vrai si le rectangle recouvre au moins une case mortelle. |
+
+### Bounds  (structure, `Gameplay/Bounds.cs`)
+
+Un rectangle exprimé en cases (pas en pixels). X, Y = coin haut-gauche ; Y augmente vers le bas, comme à l'écran.
+
+| Membre | Rôle |
+|---|---|
+| `Bounds(float X, float Y, float Width, float Height)` | constructeur et propriétés |
+| `float Right` | Abscisse du bord droit (X + Width). |
+| `float Bottom` | Ordonnée du bord du bas (Y + Height) : l'axe Y descend. |
+| `bool Intersects(Bounds other)` | Vrai si les deux rectangles se chevauchent (se toucher par un bord ne compte pas). |
+
+### Creature  (classe, `Gameplay/Creature.cs`)
+
+Une créature qui patrouille horizontalement, à vitesse constante, entre deux colonnes. Son mouvement ne dépend que du temps : il est identique à chaque tentative (cf. spécification). Elle ne subit pas la gravité et ne s'occupe pas du personnage : c'est le monde (GameWorld) qui vérifiera si elle le touche.
+
+| Membre | Rôle |
+|---|---|
+| `string Id` | Identifiant de la créature (attribut id du fichier XML). |
+| `float Width` | Largeur, en cases. |
+| `float Height` | Hauteur, en cases. |
+| `float Y` | pas de mouvement vertical |
+| `float SpeedPerFrame` | en cases par frame |
+| `float MinX` | position la plus à gauche du bord gauche |
+| `float MaxX` | position la plus à droite du bord gauche |
+| `float X` | Position horizontale actuelle du bord gauche, en cases. |
+| `Direction Direction` | Sens de marche actuel (gauche ou droite). |
+| `Bounds Bounds` | Le rectangle occupé par la créature, pour les collisions. |
+| `Creature(CreatureData data)` | Crée la créature à partir des données du niveau. Refuse une patrouille incohérente. |
+| `void Reset()` | Remet la créature à sa position et dans sa direction de départ. |
+| `void Update()` | Avance d'une frame. Fait demi-tour en arrivant au bout de sa patrouille. |
+
+### Hazard  (classe, `Gameplay/Hazard.cs`)
+
+Un piège placé dans le niveau comme objet (les pics, eux, sont des tuiles de la grille). Un piège électronique est contrôlé par le générateur : il ne tue plus quand le générateur est détruit.
+
+| Membre | Rôle |
+|---|---|
+| `string Id` | Identifiant du piège (attribut id du fichier XML). |
+| `HazardType Type` | Type de piège (électronique). |
+| `Bounds Bounds` | Le rectangle occupé par le piège. |
+| `Hazard(HazardData data, Generator generator)` | Crée le piège et le relie au générateur qui l'alimente. |
+| `bool IsActive` | Un piège électronique n'est actif que tant que son générateur est intact. |
+| `bool Kills(Player player)` | Vrai si ce piège tue le personnage à cette frame. |
+
+### Generator  (classe, `Gameplay/Generator.cs`)
+
+Le générateur du niveau. Le joueur peut le détruire avec <interact/> s'il est assez proche. Une fois détruit, les pièges électroniques du niveau sont désactivés (cf. spécification, section 6).
+
+| Membre | Rôle |
+|---|---|
+| `float InteractionRange` | Distance maximale (en cases) entre le personnage et le générateur pour interagir. |
+| `string Id` | Identifiant du générateur (attribut id du fichier XML). |
+| `Bounds Bounds` | le générateur ne bouge pas |
+| `bool IsDestroyed` | Vrai une fois le générateur détruit par la commande interact. |
+| `Generator(GeneratorData data)` | Crée le générateur à partir des données du niveau. |
+| `bool IsInReach(Player player)` | Vrai si le personnage est assez proche : on agrandit la zone du générateur de InteractionRange de chaque côté, et on regarde si le personnage la touche. |
+| `bool TryDestroy(Player player)` | Tentative de destruction (commande interact). Renvoie true si le générateur vient d'être détruit, false si le personnage est trop loin, mort, ou si c'est déjà fait. |
+| `void Reset()` | Le générateur redevient intact quand le niveau recommence. |
+
+### Exit  (classe, `Gameplay/Exit.cs`)
+
+La sortie : la toucher vivant termine immédiatement le niveau (cf. spécification, section 7).
+
+| Membre | Rôle |
+|---|---|
+| `string Id` | Identifiant de la sortie (attribut id du fichier XML). |
+| `Bounds Bounds` | Le rectangle occupé par la sortie. |
+| `Exit(ExitData data)` | Crée la sortie à partir des données du niveau. |
+| `bool IsReachedBy(Player player)` | Vrai si le personnage, vivant, touche la sortie. |
+
+### GameEnding  (énumération, `Gameplay/GameSession.cs`)
+
+La fin obtenue quand la partie est terminée (None tant qu'elle ne l'est pas).
+
+Valeurs : `None`, `Good` (tous les générateurs ont été détruits), `Bad` (au moins un générateur est resté intact)
+
+### GameSession  (classe, `Gameplay/GameSession.cs`)
+
+Une partie : l'enchaînement des niveaux, le score et la fin obtenue Ne lit et n'écrit aucun fichier. La progression est linéaire : les niveaux terminés sont toujours ceux AVANT le niveau en cours. Il suffit donc de retenir le niveau en cours et, pour chaque niveau terminé, si son générateur a été détruit. Le score se recalcule à partir de ça.
+
+| Membre | Rôle |
+|---|---|
+| `int LevelCount` | Nombre de niveaux de la partie (1 dans notre version). |
+| `int PointsPerLevel` | Points gagnés en terminant un niveau. |
+| `int PointsPerGenerator` | Points supplémentaires si le générateur du niveau a été détruit. |
+| `int MaxScore` | 150 avec un niveau |
+| `int CurrentLevelNumber` | Numéro du niveau à jouer, à partir de 1 (LevelCount + 1 quand la partie est finie). |
+| `bool IsFinished` | Vrai quand tous les niveaux sont terminés. |
+| `int CompletedLevelCount` | Nombre de niveaux terminés. |
+| `string CurrentLevelFileName` | Nom du fichier du niveau en cours, comme dans Data/Levels (Level_01.xml...). |
+| `int DestroyedGeneratorCount` | Nombre de générateurs détruits dans les niveaux terminés. |
+| `int Score` | 100 points par niveau terminé, 50 de plus par générateur détruit. |
+| `GameEnding Ending` | La fin obtenue : bonne si tous les générateurs sont détruits, mauvaise sinon (None tant que la partie continue). |
+| `IReadOnlyList<int> CompletedLevels` | Numéros des niveaux terminés (1, 2...). |
+| `IReadOnlyList<int> LevelsWithDestroyedGenerator` | Numéros des niveaux terminés dont le générateur a été détruit. |
+| `bool IsGeneratorDestroyed(int levelNumber)` | Vrai si le générateur du niveau levelNumber (à partir de 1) a été détruit. |
+| `int CompleteCurrentLevel(bool generatorDestroyed)` | À appeler quand la sortie du niveau en cours est atteinte. Retient l'état du générateur, passe au niveau suivant et renvoie les points gagnés. |
+| `GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)` | Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours gi Refuse une sauvegarde incohérente. |
+
+## Moteur de script (Source/Scripting)
+
+### ScriptParser  (classe, `Scripting/ScriptParser.cs`)
+
+Transforme le texte XML écrit par le joueur en une liste de commandes. Deux passes : 1. XmlReader + XSD : vérifier le script et noter la ligne de chaque commande ; 2. DOM + XPath : retrouver les commandes et lire leurs attributs.
+
+| Membre | Rôle |
+|---|---|
+| `string ScriptNamespace` | www.example.org/script"; |
+| `ScriptParser(string schemaPath)` | Charge le schéma Script.xsd utilisé pour vérifier les scripts. |
+| `ScriptParseResult Parse(string scriptText)` | Vérifie le texte du joueur avec le XSD puis le lit avec DOM et XPath. Renvoie les commandes, ou la liste des erreurs avec leur ligne. |
+
+### ScriptParseResult  (classe, `Scripting/ScriptParseResult.cs`)
+
+Le résultat de la lecture d'un script : soit des commandes prêtes à exécuter, soit la liste des erreurs à montrer au joueur (jamais les deux).
+
+| Membre | Rôle |
+|---|---|
+| `IReadOnlyList<ScriptCommand> Commands` | Les commandes du script, dans l'ordre (vide si le script est refusé). |
+| `IReadOnlyList<ScriptError> Errors` | Les erreurs trouvées (vide si le script est correct). |
+| `bool IsValid` | Vrai si le script ne contient aucune erreur. |
+| `ScriptParseResult Success(List<ScriptCommand> commands)` | Crée un résultat réussi avec la liste des commandes. |
+| `ScriptParseResult Failure(List<ScriptError> errors)` | Crée un résultat en échec avec la liste des erreurs. |
+
+### ScriptError  (structure, `Scripting/ScriptError.cs`)
+
+Une erreur trouvée dans le script du joueur (Line = 0 si la ligne est inconnue).
+
+| Membre | Rôle |
+|---|---|
+| `ScriptError(int Line, string Message)` | constructeur et propriétés |
+| `string ToString()` | Le message prêt à afficher : « Ligne n : message ». |
+
+### ScriptRunState  (énumération, `Scripting/ScriptRunner.cs`)
+
+Où en est l'exécution du script (ce que l'interface affiche).
+
+Valeurs : `Ready` (rien ne tourne : niveau dans son état initial, en attente de Run), `Running` (le script s'exécute), `Stopped` (arrêté par le joueur (bouton Stop) : le niveau est figé), `LevelCompleted` (la sortie est atteinte), `PlayerDied` (le personnage est mort (la cause est dans World.DeathCause)), `ScriptEndedWithoutExit` (plus de commandes, personnage posé au sol, sortie non atteinte)
+
+### ScriptRunner  (classe, `Scripting/ScriptRunner.cs`)
+
+Exécute les commandes une par une, frame par frame, sur le GameWorld. C'est lui qui fait avancer le monde : à appeler une fois par frame (Update de MonoGame). Boutons de l'interface : Run -> Start(commandes) Stop -> Stop() Reset -> Reset()
+
+| Membre | Rôle |
+|---|---|
+| `GameWorld World` | Le niveau sur lequel agissent les commandes. |
+| `ScriptRunState State` | Où en est l'exécution du script. |
+| `IReadOnlyList<ScriptCommand> Commands` | Les commandes en cours d'exécution. |
+| `ScriptCommand CurrentCommand` | La commande en cours (pour la surligner dans l'éditeur), ou null. |
+| `bool HasResult` | Vrai quand la tentative a un résultat (réussite, mort, ou script fini sans sortie). |
+| `ScriptRunner(GameWorld world)` | Crée l'exécuteur pour ce niveau. |
+| `void Start(IReadOnlyList<ScriptCommand> commands)` | Bouton Run : repart TOUJOURS du début du niveau, puis lance les commandes. |
+| `void Stop()` | Bouton Stop : fige le niveau dans son état actuel. |
+| `void Reset()` | Bouton Reset (et après une mort) : niveau et commandes reviennent à l'état initial. |
+| `void Update()` | Une frame : les commandes agissent, puis le monde avance, puis on regarde si c'est fini. |
+
+### CommandStatus  (énumération, `Scripting/ScriptCommand.cs`)
+
+Ce que répond une commande après avoir agi pendant une frame.
+
+Valeurs : `Running` (pas finie : on la rappellera à la frame suivante), `Finished` (finie, et elle a utilisé cette frame : la suivante démarrera à la frame d'après), `FinishedInstantly` (finie sans prendre de temps : la suivante peut démarrer dans la même frame)
+
+### ScriptCommand  (classe, `Scripting/ScriptCommand.cs`)
+
+*Classe abstraite.* Une commande du script (une balise XML comme <right distance="3"/>). Elle n'agit sur le jeu qu'à travers les méthodes du GameWorld.
+
+| Membre | Rôle |
+|---|---|
+| `int LineNumber` | Ligne de la balise dans le script, pour les messages et pour surligner la commande en cours. |
+| `ScriptCommand(int lineNumber)` | Constructeur commun à toutes les commandes : retient la ligne de la balise. |
+| `CommandStatus Step(GameWorld world)` | Appelée une fois par frame tant que c'est la commande en cours, AVANT world.Update(). |
+| `void Reset()` | Remet la commande à zéro pour une nouvelle tentative (rien à faire par défaut). |
+
+### MoveCommand  (classe, `Scripting/MoveCommand.cs`)
+
+<left distance="n"/> et <right distance="n"/> : marcher de n cases.
+
+| Membre | Rôle |
+|---|---|
+| `Direction Direction` | Sens de la marche : gauche (left) ou droite (right). |
+| `int Distance` | Nombre de cases à parcourir. |
+| `MoveCommand(Direction direction, int distance, int lineNumber)` | Crée la commande. Refuse une distance nulle ou négative. |
+| `void Reset()` | Remet à zéro la distance restante, pour une nouvelle tentative. |
+| `CommandStatus Step(GameWorld world)` | Fait un pas de marche. Finie quand la distance est parcourue ou quand un mur bloque le personnage. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+### WaitCommand  (classe, `Scripting/WaitCommand.cs`)
+
+<wait frames="n"/> : ne rien faire pendant n frames (60 frames = 1 seconde).
+
+| Membre | Rôle |
+|---|---|
+| `int Frames` | Nombre de frames à attendre (60 frames = 1 seconde). |
+| `WaitCommand(int frames, int lineNumber)` | Crée la commande. Refuse un nombre de frames nul ou négatif. |
+| `void Reset()` | Remet à zéro le compte à rebours, pour une nouvelle tentative. |
+| `CommandStatus Step(GameWorld world)` | Décompte une frame sans rien faire. Finie quand le compte arrive à zéro. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+### JumpCommand  (classe, `Scripting/JumpCommand.cs`)
+
+<jump/> : lance un saut. La commande est instantanée : la suivante démarre dans la même frame, ce qui permet <jump/> puis <right distance="2"/> pour sauter vers la droite. Sans effet si le personnage est déjà en l'air ou baissé.
+
+| Membre | Rôle |
+|---|---|
+| `JumpCommand(int lineNumber)` | Crée la commande à partir de la ligne de sa balise. |
+| `CommandStatus Step(GameWorld world)` | Lance un saut, puis répond FinishedInstantly : la commande suivante démarre dans la même frame. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+### CrouchCommand  (classe, `Scripting/CrouchCommand.cs`)
+
+<crouch/> : se baisser (instantané). Il reste baissé jusqu'à <stand/>.
+
+| Membre | Rôle |
+|---|---|
+| `CrouchCommand(int lineNumber)` | Crée la commande à partir de la ligne de sa balise. |
+| `CommandStatus Step(GameWorld world)` | Baisse le personnage, puis répond FinishedInstantly : la commande suivante démarre dans la même frame. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+### StandCommand  (classe, `Scripting/StandCommand.cs`)
+
+<stand/> : se relever (instantané). Sans effet s'il y a un plafond au-dessus.
+
+| Membre | Rôle |
+|---|---|
+| `StandCommand(int lineNumber)` | Crée la commande à partir de la ligne de sa balise. |
+| `CommandStatus Step(GameWorld world)` | Relève le personnage, puis répond FinishedInstantly : la commande suivante démarre dans la même frame. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+### InteractCommand  (classe, `Scripting/InteractCommand.cs`)
+
+<interact/> : détruire le générateur s'il est assez proche, sinon rien (instantané).
+
+| Membre | Rôle |
+|---|---|
+| `InteractCommand(int lineNumber)` | Crée la commande à partir de la ligne de sa balise. |
+| `CommandStatus Step(GameWorld world)` | Essaie de détruire le générateur, puis répond FinishedInstantly : la commande suivante démarre dans la même frame. |
+| `string ToString()` | Redonne la balise XML de la commande. |
+
+## Rapports (Source/Reporting)
+
+### ReportGenerator  (classe, `Reporting/ReportGenerator.cs`)
+
+Applique une feuille XSLT à un fichier XML et écrit le résultat dans un fichier.
+
+| Membre | Rôle |
+|---|---|
+| `void Transform(string xslFile, string xmlFile, string outputFile)` | Applique la feuille XSLT xslFile au fichier xmlFile et écrit le résultat dans outputFile. |
+
