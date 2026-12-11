@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<games xmlns="http://www.example.org/games">
+  <game player="Willy" date="2026-12-02T18:30:00" score="100" />
+  <game player="Willy" date="2026-12-05T20:10:00" score="0" />
+  <game player="Willy" date="2026-12-09T14:05:00" score="150" />
+  <game player="Yahia" date="2026-12-04T10:15:00" score="100" />
+  <game player="Yahia" date="2026-12-10T16:45:00" score="150" />
+</games>

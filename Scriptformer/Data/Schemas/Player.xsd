@@ -1,0 +1,94 @@
+    <?xml version="1.0" encoding="UTF-8"?>
+<!-- Fichier d'un joueur : son profil, ses statistiques, la liste de ses parties
+     et, s'il y en a une, la partie en cours (sauvegarde). Un fichier par joueur : Saves/Players/<nom>.xml -->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:pl="http://www.example.org/player"
+        targetNamespace="http://www.example.org/player"
+        elementFormDefault="qualified">
+
+    <element name="player" type="pl:Player"/>
+
+    <complexType name="Player">
+        <sequence>
+            <element name="statistics"      type="pl:Statistics"/>
+            <element name="completedLevels" type="pl:CompletedLevels"/>
+            <element name="games"           type="pl:Games"/>
+            <element name="savedGame"       type="pl:SavedGame" minOccurs="0"/>
+        </sequence>
+        <!-- données en lecture seule : fixées à la création du profil -->
+        <attribute name="name"    type="pl:PlayerName" use="required"/>
+        <attribute name="created" type="date"          use="required"/>
+    </complexType>
+
+    <!-- données en lecture-écriture : mises à jour après chaque partie -->
+    <complexType name="Statistics">
+        <attribute name="gamesPlayed"   type="nonNegativeInteger" use="required"/>
+        <attribute name="bestScore"     type="pl:Score"           use="required"/>
+        <attribute name="totalScore"    type="nonNegativeInteger" use="required"/>
+        <attribute name="totalAttempts" type="nonNegativeInteger" use="required"/>
+        <attribute name="totalDeaths"   type="nonNegativeInteger" use="required"/>
+    </complexType>
+
+    <!-- liste des niveaux déjà terminés au moins une fois -->
+    <complexType name="CompletedLevels">
+        <sequence>
+            <element name="level" type="positiveInteger" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="Games">
+        <sequence>
+            <element name="game" type="pl:Game" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <!-- une partie terminée ou abandonnée -->
+    <complexType name="Game">
+        <attribute name="date"               type="dateTime"           use="required"/>
+        <attribute name="score"              type="pl:Score"           use="required"/>
+        <attribute name="result"             type="pl:GameResult"      use="required"/>
+        <attribute name="ending"             type="pl:Ending"          use="required"/>
+        <attribute name="generatorDestroyed" type="boolean"            use="required"/>
+        <attribute name="attempts"           type="nonNegativeInteger" use="required"/>
+        <attribute name="deaths"             type="nonNegativeInteger" use="required"/>
+    </complexType>
+
+    <!-- la partie en cours : on garde le script du joueur pour qu'il le retrouve -->
+    <complexType name="SavedGame">
+        <sequence>
+            <element name="script" type="string"/>
+        </sequence>
+        <attribute name="started"  type="dateTime"           use="required"/>
+        <attribute name="level"    type="positiveInteger"    use="required"/>
+        <attribute name="attempts" type="nonNegativeInteger" use="required"/>
+    </complexType>
+
+    <!-- le nom sert aussi de nom de fichier : lettres, chiffres, - et _ seulement -->
+    <simpleType name="PlayerName">
+        <restriction base="string">
+            <pattern value="[A-Za-z0-9_\-]{1,20}"/>
+        </restriction>
+    </simpleType>
+
+    <!-- 1 niveau : 100 points + 50 pour le générateur -->
+    <simpleType name="Score">
+        <restriction base="nonNegativeInteger">
+            <maxInclusive value="150"/>
+        </restriction>
+    </simpleType>
+
+    <simpleType name="GameResult">
+        <restriction base="string">
+            <enumeration value="completed"/>   <!-- sortie atteinte -->
+            <enumeration value="abandoned"/>   <!-- le joueur a quitté avant -->
+        </restriction>
+    </simpleType>
+
+    <simpleType name="Ending">
+        <restriction base="string">
+            <enumeration value="good"/>
+            <enumeration value="bad"/>
+            <enumeration value="none"/>        <!-- partie abandonnée : pas de fin -->
+        </restriction>
+    </simpleType>
+</schema>

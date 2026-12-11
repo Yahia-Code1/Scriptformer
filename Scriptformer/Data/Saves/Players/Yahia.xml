@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<player xmlns="http://www.example.org/player"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.example.org/player ../../Schemas/Player.xsd"
+        name="Yahia" created="2026-12-03">
+    <statistics gamesPlayed="2" bestScore="150" totalScore="250" totalAttempts="6" totalDeaths="4"/>
+    <completedLevels>
+        <level>1</level>
+    </completedLevels>
+    <games>
+        <game date="2026-12-04T10:15:00" score="100" result="completed" ending="bad"  generatorDestroyed="false" attempts="4" deaths="3"/>
+        <game date="2026-12-10T16:45:00" score="150" result="completed" ending="good" generatorDestroyed="true"  attempts="2" deaths="1"/>
+    </games>
+</player>

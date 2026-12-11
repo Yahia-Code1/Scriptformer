@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Index de toutes les parties jouées (Saves/games.xml), GÉNÉRÉ par GamesIndex.xsl.
+     Il ne stocke que le nom du joueur, la date et le score :
+     le fichier du joueur se retrouve par son nom (Players/<nom>.xml)
+     et la partie par sa date dans ce fichier. -->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:gm="http://www.example.org/games"
+        targetNamespace="http://www.example.org/games"
+        elementFormDefault="qualified">
+
+    <element name="games" type="gm:Games"/>
+
+    <complexType name="Games">
+        <sequence>
+            <element name="game" type="gm:GameEntry" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="GameEntry">
+        <attribute name="player" type="gm:PlayerName"        use="required"/>
+        <attribute name="date"   type="dateTime"             use="required"/>
+        <attribute name="score"  type="nonNegativeInteger"   use="required"/>
+    </complexType>
+
+    <simpleType name="PlayerName">
+        <restriction base="string">
+            <pattern value="[A-Za-z0-9_\-]{1,20}"/>
+        </restriction>
+    </simpleType>
+</schema>

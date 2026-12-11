@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Registre des joueurs : la liste des fichiers joueurs (Saves/players.xml).
+     Sert de point d'entrée à la transformation GamesIndex.xsl. -->
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+        xmlns:ps="http://www.example.org/players"
+        targetNamespace="http://www.example.org/players"
+        elementFormDefault="qualified">
+
+    <element name="players" type="ps:Players"/>
+
+    <complexType name="Players">
+        <sequence>
+            <element name="player" type="ps:PlayerRef" minOccurs="0" maxOccurs="unbounded"/>
+        </sequence>
+    </complexType>
+
+    <complexType name="PlayerRef">
+        <attribute name="name" type="ps:PlayerName" use="required"/>
+        <attribute name="file" type="anyURI"        use="required"/>
+    </complexType>
+
+    <simpleType name="PlayerName">
+        <restriction base="string">
+            <pattern value="[A-Za-z0-9_\-]{1,20}"/>
+        </restriction>
+    </simpleType>
+</schema>

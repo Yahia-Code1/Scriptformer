@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<player xmlns="http://www.example.org/player"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.example.org/player ../../Schemas/Player.xsd"
+        name="Willy" created="2026-12-01">
+    <statistics gamesPlayed="3" bestScore="150" totalScore="250" totalAttempts="12" totalDeaths="9"/>
+    <completedLevels>
+        <level>1</level>
+    </completedLevels>
+    <games>
+        <game date="2026-12-02T18:30:00" score="100" result="completed" ending="bad"  generatorDestroyed="false" attempts="5" deaths="4"/>
+        <game date="2026-12-05T20:10:00" score="0"   result="abandoned" ending="none" generatorDestroyed="false" attempts="3" deaths="3"/>
+        <game date="2026-12-09T14:05:00" score="150" result="completed" ending="good" generatorDestroyed="true"  attempts="4" deaths="2"/>
+    </games>
+    <savedGame started="2026-12-11T13:40:00" level="1" attempts="2">
+        <script>&lt;script xmlns="http://www.example.org/script"&gt;
+    &lt;right distance="1"/&gt;
+    &lt;jump/&gt;
+&lt;/script&gt;</script>
+    </savedGame>
+</player>
