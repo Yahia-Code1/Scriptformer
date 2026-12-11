@@ -21,7 +21,9 @@ public class GameController
     private readonly ScriptRunner _runner;
     private bool _resultHandled;      // pour ne traiter le résultat d'une tentative qu'une seule fois
 
+    /// <summary>La partie en cours : niveau, score et fin obtenue.</summary>
     public GameSession Session { get; }
+    /// <summary>Le niveau « vivant », que l'interface dessine.</summary>
     public GameWorld World { get; }
 
     /// <summary>Le texte à afficher au joueur (erreur, mort, réussite...).</summary>
@@ -32,13 +34,16 @@ public class GameController
 
     /// <summary>Statistiques de la partie, utiles pour la sauvegarde du joueur.</summary>
     public int Attempts { get; private set; }
+    /// <summary>Nombre de morts pendant la partie.</summary>
     public int Deaths { get; private set; }
 
+    /// <summary>Où en est l'exécution du script (prêt, en cours, arrêté, résultat).</summary>
     public ScriptRunState State => _runner.State;
 
     /// <summary>La commande en cours d'exécution (pour surligner sa ligne dans l'éditeur), ou null.</summary>
     public ScriptCommand CurrentCommand => _runner.CurrentCommand;
 
+    /// <summary>Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu.</summary>
     public GameController(string dataDir)
     {
         string schemas = Path.Combine(dataDir, "Schemas");

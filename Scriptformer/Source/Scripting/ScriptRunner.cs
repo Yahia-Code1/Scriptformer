@@ -26,8 +26,11 @@ public class ScriptRunner
     private List<ScriptCommand> _commands = new();
     private int _index;                       // position de la commande en cours dans la liste
 
+    /// <summary>Le niveau sur lequel agissent les commandes.</summary>
     public GameWorld World { get; }
+    /// <summary>Où en est l'exécution du script.</summary>
     public ScriptRunState State { get; private set; } = ScriptRunState.Ready;
+    /// <summary>Les commandes en cours d'exécution.</summary>
     public IReadOnlyList<ScriptCommand> Commands => _commands;
 
     /// <summary>La commande en cours (pour la surligner dans l'éditeur), ou null.</summary>
@@ -39,6 +42,7 @@ public class ScriptRunner
                                    or ScriptRunState.PlayerDied
                                    or ScriptRunState.ScriptEndedWithoutExit;
 
+    /// <summary>Crée l'exécuteur pour ce niveau.</summary>
     public ScriptRunner(GameWorld world)
     {
         World = world ?? throw new ArgumentNullException(nameof(world));

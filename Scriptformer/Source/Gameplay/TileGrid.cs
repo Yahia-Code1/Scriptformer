@@ -16,10 +16,13 @@ public class TileGrid
 
     private readonly TileCollision[,] _cells;   // [ligne, colonne] = [y, x]
 
+    /// <summary>Largeur de la grille, en cases.</summary>
     public int Width { get; }
+    /// <summary>Hauteur de la grille, en cases.</summary>
     public int Height { get; }
     public int TileSize { get; }                // en pixels (32), utile seulement pour l'affichage
 
+    /// <summary>Construit la grille à partir de la carte et du tileset lus dans les fichiers XML. Si plusieurs couches se superposent, la collision la plus forte l'emporte.</summary>
     public TileGrid(TileMapData map, TileSetData tileset)
     {
         Width = map.Width;
@@ -61,7 +64,9 @@ public class TileGrid
         return _cells[y, x];
     }
 
+    /// <summary>Vrai si la case (x, y) bloque le personnage (sol, mur, plateforme).</summary>
     public bool IsSolid(int x, int y) => GetCollision(x, y) == TileCollision.Solid;
+    /// <summary>Vrai si la case (x, y) tue le personnage (pics).</summary>
     public bool IsLethal(int x, int y) => GetCollision(x, y) == TileCollision.Lethal;
 
     /// <summary>Vrai si le rectangle recouvre au moins une case solide.</summary>

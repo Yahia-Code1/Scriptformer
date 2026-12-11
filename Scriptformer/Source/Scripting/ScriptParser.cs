@@ -21,6 +21,7 @@ public sealed class ScriptParser
 
     private readonly XmlSchemaSet _schemas = new();
 
+    /// <summary>Charge le schéma Script.xsd utilisé pour vérifier les scripts.</summary>
     public ScriptParser(string schemaPath)
     {
         if (!File.Exists(schemaPath))
@@ -29,6 +30,7 @@ public sealed class ScriptParser
         _schemas.Compile();
     }
 
+    /// <summary>Vérifie le texte du joueur avec le XSD puis le lit avec DOM et XPath. Renvoie les commandes, ou la liste des erreurs avec leur ligne.</summary>
     public ScriptParseResult Parse(string scriptText)
     {
         // ---------- Passe 1 : validation (et lignes des commandes) ----------
@@ -67,7 +69,7 @@ public sealed class ScriptParser
         {
             ValidationType = ValidationType.Schema,
             Schemas = _schemas,
-            // sans ça, un script SANS namespace ne serait pas vérifié du tout (cf. S1)
+            // sans ça, un script SANS namespace ne serait pas vérifié du tout
             ValidationFlags = XmlSchemaValidationFlags.ReportValidationWarnings,
             DtdProcessing = DtdProcessing.Prohibit,
             XmlResolver = null

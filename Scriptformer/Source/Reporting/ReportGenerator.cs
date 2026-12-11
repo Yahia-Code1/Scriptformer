@@ -8,6 +8,7 @@ namespace Scriptformer.Reporting;
 /// </summary>
 public static class ReportGenerator
 {
+    /// <summary>Applique la feuille XSLT xslFile au fichier xmlFile et écrit le résultat dans outputFile.</summary>
     public static void Transform(string xslFile, string xmlFile, string outputFile)
     {
         // 1. Charger la feuille XSLT.

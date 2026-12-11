@@ -19,6 +19,7 @@ public abstract class ScriptCommand
     /// <summary>Ligne de la balise dans le script, pour les messages et pour surligner la commande en cours.</summary>
     public int LineNumber { get; }
 
+    /// <summary>Constructeur commun à toutes les commandes : retient la ligne de la balise.</summary>
     protected ScriptCommand(int lineNumber)
     {
         LineNumber = lineNumber;

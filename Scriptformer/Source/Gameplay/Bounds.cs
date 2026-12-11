@@ -6,7 +6,9 @@
 /// </summary>
 public readonly record struct Bounds(float X, float Y, float Width, float Height)
 {
+    /// <summary>Abscisse du bord droit (X + Width).</summary>
     public float Right => X + Width;
+    /// <summary>Ordonnée du bord du bas (Y + Height) : l'axe Y descend.</summary>
     public float Bottom => Y + Height;
 
     /// <summary>Vrai si les deux rectangles se chevauchent (se toucher par un bord ne compte pas).</summary>

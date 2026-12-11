@@ -21,8 +21,11 @@ public enum GameEnding
 /// </summary>
 public sealed class GameSession
 {
+    /// <summary>Nombre de niveaux de la partie (1 dans notre version).</summary>
     public const int LevelCount = 1;
+    /// <summary>Points gagnés en terminant un niveau.</summary>
     public const int PointsPerLevel = 100;
+    /// <summary>Points supplémentaires si le générateur du niveau a été détruit.</summary>
     public const int PointsPerGenerator = 50;
     public const int MaxScore = LevelCount * (PointsPerLevel + PointsPerGenerator);   // 150 avec un niveau
 
@@ -32,13 +35,16 @@ public sealed class GameSession
     /// <summary>Numéro du niveau à jouer, à partir de 1 (LevelCount + 1 quand la partie est finie).</summary>
     public int CurrentLevelNumber { get; private set; } = 1;
 
+    /// <summary>Vrai quand tous les niveaux sont terminés.</summary>
     public bool IsFinished => CurrentLevelNumber > LevelCount;
+    /// <summary>Nombre de niveaux terminés.</summary>
     public int CompletedLevelCount => CurrentLevelNumber - 1;
 
     /// <summary>Nom du fichier du niveau en cours, comme dans Data/Levels (Level_01.xml...).</summary>
     public string CurrentLevelFileName =>
         IsFinished ? null : $"Level_{CurrentLevelNumber:00}.xml";
 
+    /// <summary>Nombre de générateurs détruits dans les niveaux terminés.</summary>
     public int DestroyedGeneratorCount
     {
         get
@@ -53,6 +59,7 @@ public sealed class GameSession
     /// <summary>100 points par niveau terminé, 50 de plus par générateur détruit.</summary>
     public int Score => CompletedLevelCount * PointsPerLevel + DestroyedGeneratorCount * PointsPerGenerator;
 
+    /// <summary>La fin obtenue : bonne si tous les générateurs sont détruits, mauvaise sinon (None tant que la partie continue).</summary>
     public GameEnding Ending =>
         !IsFinished ? GameEnding.None
         : DestroyedGeneratorCount == LevelCount ? GameEnding.Good
@@ -81,6 +88,7 @@ public sealed class GameSession
         }
     }
 
+    /// <summary>Vrai si le générateur du niveau levelNumber (à partir de 1) a été détruit.</summary>
     public bool IsGeneratorDestroyed(int levelNumber)
     {
         CheckLevelNumber(levelNumber);

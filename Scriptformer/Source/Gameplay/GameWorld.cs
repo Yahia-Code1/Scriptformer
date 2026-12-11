@@ -37,19 +37,30 @@ public class GameWorld
     private readonly List<Creature> _creatures = new();
     private readonly List<Hazard> _hazards = new();
 
+    /// <summary>Identifiant du niveau (attribut id du fichier XML).</summary>
     public string LevelId { get; }
+    /// <summary>Nom du niveau, à afficher au joueur.</summary>
     public string LevelName { get; }
+    /// <summary>La grille des cases : sol, murs, plateformes et pics.</summary>
     public TileGrid Grid { get; }
+    /// <summary>Le personnage.</summary>
     public Player Player { get; }
+    /// <summary>Le générateur du niveau, qui alimente les pièges électroniques.</summary>
     public Generator Generator { get; }
+    /// <summary>La sortie du niveau.</summary>
     public Exit Exit { get; }
+    /// <summary>Les créatures du niveau (lecture seule depuis l'extérieur).</summary>
     public IReadOnlyList<Creature> Creatures => _creatures;
+    /// <summary>Les pièges du niveau (lecture seule depuis l'extérieur).</summary>
     public IReadOnlyList<Hazard> Hazards => _hazards;
 
+    /// <summary>État de la tentative : en cours, mort ou réussie.</summary>
     public LevelState State { get; private set; }
+    /// <summary>Ce qui a tué le personnage (None s'il est vivant).</summary>
     public DeathCause DeathCause { get; private set; }
     public int Frame { get; private set; }           // nombre de frames depuis le début de la tentative
 
+    /// <summary>Construit le niveau à partir des données lues par le LevelLoader, puis le met dans son état initial.</summary>
     public GameWorld(LevelData level, TileSetData tileset)
     {
         LevelId = level.Id;
@@ -77,10 +88,13 @@ public class GameWorld
     /// <summary>Déplacement horizontal ; renvoie la distance réellement parcourue.</summary>
     public float MovePlayer(float dx) => State == LevelState.Playing ? Player.MoveHorizontally(dx, Grid) : 0;
 
+    /// <summary>Commande jump : renvoie true si le saut a démarré (refusé en l'air ou baissé).</summary>
     public bool PlayerJump() => State == LevelState.Playing && Player.Jump();
 
+    /// <summary>Commande crouch : le personnage se baisse.</summary>
     public void PlayerCrouch() { if (State == LevelState.Playing) Player.Crouch(); }
 
+    /// <summary>Commande stand : renvoie true si le personnage a pu se relever (refusé sous un plafond).</summary>
     public bool PlayerStand() => State == LevelState.Playing && Player.Stand(Grid);
 
     /// <summary>Commande interact : renvoie true si le générateur vient d'être détruit.</summary>

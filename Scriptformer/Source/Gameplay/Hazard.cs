@@ -10,10 +10,14 @@ public class Hazard
 {
     private readonly Generator _generator;        // celui qui l'alimente
 
+    /// <summary>Identifiant du piège (attribut id du fichier XML).</summary>
     public string Id { get; }
+    /// <summary>Type de piège (électronique).</summary>
     public HazardType Type { get; }
+    /// <summary>Le rectangle occupé par le piège.</summary>
     public Bounds Bounds { get; }
 
+    /// <summary>Crée le piège et le relie au générateur qui l'alimente.</summary>
     public Hazard(HazardData data, Generator generator)
     {
         Id = data.Id;

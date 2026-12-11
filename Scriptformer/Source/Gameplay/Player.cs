@@ -12,6 +12,7 @@ namespace Scriptformer.Gameplay;
 public class Player
 {
     // ---------- Réglages  ----------
+    /// <summary>Largeur du personnage, en cases.</summary>
     public const float Width = 1f;
     public const float StandingHeight = 2f;           // debout : 2 cases, comme la sortie et le générateur
     public const float CrouchingHeight = 1f;          // baissé : 1 case
@@ -22,24 +23,34 @@ public class Player
 
     // Calculés à partir de la hauteur et de la durée voulues :
     // pour monter de h en t frames avec une gravité g constante : v0 = 2h/t et g = v0/t
+    /// <summary>Vitesse verticale au moment du saut, calculée pour atteindre JumpHeight en JumpRiseFrames frames.</summary>
     public const float JumpSpeed = 2f * JumpHeight / JumpRiseFrames;
+    /// <summary>Accélération vers le bas à chaque frame, calculée à partir du saut.</summary>
     public const float Gravity = JumpSpeed / JumpRiseFrames;
 
     private const float Epsilon = 0.001f;
+    private const float MaxStep = 0.5f;               // plus grand pas horizontal sans risque de traverser un mur
 
     // ---------- État ----------
     private readonly float _startX;
     private readonly float _startBottom;              // le bas des pieds au départ
 
+    /// <summary>Position horizontale du bord gauche, en cases.</summary>
     public float X { get; private set; }
     public float Y { get; private set; }              // haut du personnage (Y vers le bas)
+    /// <summary>Hauteur actuelle : 2 cases debout, 1 case baissé.</summary>
     public float Height { get; private set; }
     public float VelocityY { get; private set; }      // > 0 : il descend
+    /// <summary>Vrai si le personnage est posé sur du solide.</summary>
     public bool IsOnGround { get; private set; }
+    /// <summary>Vrai si le personnage est baissé.</summary>
     public bool IsCrouching { get; private set; }
+    /// <summary>Vrai si le personnage est mort.</summary>
     public bool IsDead { get; private set; }
 
+    /// <summary>Le rectangle occupé par le personnage, pour les collisions.</summary>
     public Bounds Bounds => new(X, Y, Width, Height);
+    /// <summary>Vrai si le personnage est en l'air (saut ou chute).</summary>
     public bool IsInAir => !IsOnGround;
 
     /// <summary>
@@ -76,25 +87,39 @@ public class Player
     {
         if (IsDead || dx == 0) return 0;
 
-        float oldX = X;
-        X += dx;
-
-        if (grid.OverlapsSolid(Bounds))
+        // Un grand déplacement est découpé en petits pas d'une demi-case au plus.
+        // Sinon, le personnage pourrait passer d'un coup « de l'autre côté » d'un mur.
+        float startX = X;
+        float remaining = dx;
+        while (remaining != 0)
         {
-            if (dx > 0)
-            {
-                // la case qui bloque est celle où se trouve notre bord droit : on se colle à sa gauche
-                int blockingColumn = (int)MathF.Floor(X + Width - Epsilon);
-                X = blockingColumn - Width;
-            }
-            else
-            {
-                // la case qui bloque est celle de notre bord gauche : on se colle à sa droite
-                int blockingColumn = (int)MathF.Floor(X + Epsilon);
-                X = blockingColumn + 1;
-            }
+            float step = Math.Clamp(remaining, -MaxStep, MaxStep);
+            remaining -= step;
+            bool blocked = StepAndCollide(step, grid);
+            if (blocked) break;            // un mur : on s'arrête là
         }
-        return X - oldX;
+        return X - startX;
+    }
+
+    /// <summary>Un petit pas horizontal. Renvoie true si un mur a bloqué le personnage.</summary>
+    private bool StepAndCollide(float step, TileGrid grid)
+    {
+        X += step;
+        if (!grid.OverlapsSolid(Bounds)) return false;
+
+        if (step > 0)
+        {
+            // la case qui bloque est celle où se trouve notre bord droit : on se colle à sa gauche
+            int blockingColumn = (int)MathF.Floor(X + Width - Epsilon);
+            X = blockingColumn - Width;
+        }
+        else
+        {
+            // la case qui bloque est celle de notre bord gauche : on se colle à sa droite
+            int blockingColumn = (int)MathF.Floor(X + Epsilon);
+            X = blockingColumn + 1;
+        }
+        return true;
     }
 
     /// <summary>Lance un saut. Refusé en l'air (pas de double saut) ou baissé.</summary>
@@ -130,6 +155,7 @@ public class Player
         return true;
     }
 
+    /// <summary>Le personnage meurt : il ne bouge plus jusqu'au prochain Reset.</summary>
     public void Die() => IsDead = true;
 
     // ================= Physique (appelée une fois par frame) =================

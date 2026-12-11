@@ -11,10 +11,13 @@ public class Generator
     /// <summary>Distance maximale (en cases) entre le personnage et le générateur pour interagir.</summary>
     public const float InteractionRange = 1f;
 
+    /// <summary>Identifiant du générateur (attribut id du fichier XML).</summary>
     public string Id { get; }
     public Bounds Bounds { get; }                 // le générateur ne bouge pas
+    /// <summary>Vrai une fois le générateur détruit par la commande interact.</summary>
     public bool IsDestroyed { get; private set; }
 
+    /// <summary>Crée le générateur à partir des données du niveau.</summary>
     public Generator(GeneratorData data)
     {
         Id = data.Id;

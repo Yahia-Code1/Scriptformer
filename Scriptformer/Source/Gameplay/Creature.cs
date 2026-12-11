@@ -6,7 +6,7 @@ namespace Scriptformer.Gameplay;
 /// <summary>
 /// Une créature qui patrouille horizontalement, à vitesse constante, entre deux colonnes.
 /// Son mouvement ne dépend que du temps : il est identique à chaque tentative (cf. spécification).
-/// Elle ne subit pas la gravité et ne s'occupe pas du personnage : c'est le monde (C5)
+/// Elle ne subit pas la gravité et ne s'occupe pas du personnage : c'est le monde (GameWorld)
 /// qui vérifiera si elle le touche.
 /// </summary>
 public class Creature
@@ -20,8 +20,11 @@ public class Creature
     // ---------- Horloge ----------
     private int _frame;                           // nombre de frames depuis le départ
 
+    /// <summary>Identifiant de la créature (attribut id du fichier XML).</summary>
     public string Id { get; }
+    /// <summary>Largeur, en cases.</summary>
     public float Width { get; }
+    /// <summary>Hauteur, en cases.</summary>
     public float Height { get; }
     public float Y { get; }                       // pas de mouvement vertical
     public float SpeedPerFrame { get; }           // en cases par frame
@@ -29,11 +32,15 @@ public class Creature
     public float MaxX { get; }                    // position la plus à droite du bord gauche
 
     // ---------- État (change à chaque frame) ----------
+    /// <summary>Position horizontale actuelle du bord gauche, en cases.</summary>
     public float X { get; private set; }
+    /// <summary>Sens de marche actuel (gauche ou droite).</summary>
     public Direction Direction { get; private set; }
 
+    /// <summary>Le rectangle occupé par la créature, pour les collisions.</summary>
     public Bounds Bounds => new(X, Y, Width, Height);
 
+    /// <summary>Crée la créature à partir des données du niveau. Refuse une patrouille incohérente.</summary>
     public Creature(CreatureData data)
     {
         if (data.PatrolEndX < data.PatrolStartX)
