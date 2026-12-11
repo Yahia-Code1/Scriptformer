@@ -14,12 +14,7 @@ public enum GameEnding
 
 /// <summary>
 /// Une partie : l'enchaînement des niveaux, le score et la fin obtenue
-/// (spécification, sections 6 et 7). Ne lit et n'écrit aucun fichier.
-///
-/// Le groupe a choisi de ne faire qu'UN niveau (LevelCount = 1) : score maximum 150,
-/// bonne fin si le générateur est détruit. Le code reste valable pour plusieurs niveaux :
-/// il suffirait d'augmenter LevelCount.
-///
+/// Ne lit et n'écrit aucun fichier.
 /// La progression est linéaire : les niveaux terminés sont toujours ceux AVANT le niveau en cours.
 /// Il suffit donc de retenir le niveau en cours et, pour chaque niveau terminé,
 /// si son générateur a été détruit. Le score se recalcule à partir de ça.
@@ -108,7 +103,7 @@ public sealed class GameSession
 
     /// <summary>
     /// Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours
-    /// (spécification, section 8). Refuse une sauvegarde incohérente.
+    ///gi Refuse une sauvegarde incohérente.
     /// </summary>
     public static GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)
     {
