@@ -1,4 +1,4 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
@@ -8,6 +8,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Scriptformer.DesktopVK", "Platforms\DesktopVK\Scriptformer.DesktopVK.csproj", "{2DF3452C-8F68-4005-9854-EB657BB61D10}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Content", "Content\Content.csproj", "{5C411966-B001-4BFF-85A3-2BB46FC4D921}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tools", "Tools", "{07C2787E-EAC7-C090-1BA3-A61EC2A24D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XmlValidator", "Tools\XmlValidator\XmlValidator.csproj", "{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -43,11 +47,24 @@ Global
 		{5C411966-B001-4BFF-85A3-2BB46FC4D921}.Release|x64.Build.0 = Release|Any CPU
 		{5C411966-B001-4BFF-85A3-2BB46FC4D921}.Release|x86.ActiveCfg = Release|Any CPU
 		{5C411966-B001-4BFF-85A3-2BB46FC4D921}.Release|x86.Build.0 = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|x64.Build.0 = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Debug|x86.Build.0 = Debug|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|x64.ActiveCfg = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|x64.Build.0 = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|x86.ActiveCfg = Release|Any CPU
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{2DF3452C-8F68-4005-9854-EB657BB61D10} = {3EA1F95A-7B1A-4B0F-AF19-4F64E93080AE}
+		{457431AD-5ECA-4B14-9D66-0B630FCC1D3B} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal
