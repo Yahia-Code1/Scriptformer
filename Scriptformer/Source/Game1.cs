@@ -17,9 +17,10 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch = null!;
     private Texture2D _pixel = null!;
     private Texture2D _stickmanTexture = null!;
-
+    private Color lightBlue = new Color(86, 121, 171);
+    private Color darkBlue = new Color(58, 86, 129);
     private GameWorld _world = null!;
-
+    private GameController _gameController;
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -43,17 +44,23 @@ public class Game1 : Game
         string dataPath = Path.Combine(AppContext.BaseDirectory, "Data");
 
         // 2. Define the XML and XSD paths.
+        string scriptPath = Path.Combine(dataPath,"Scripts","example.xml");
+        string scriptSchemaPath = Path.Combine(dataPath,"Schemas","Script.xsd");
+        
         string levelPath = Path.Combine(dataPath, "Levels", "Level_01.xml");
         string levelSchemaPath = Path.Combine(dataPath, "Schemas", "Level.xsd");
+        
         string tilesetSchemaPath = Path.Combine(dataPath, "Schemas", "tileset.xsd");
 
         // 3. Load and validate the level.
         var loader = new LevelLoader(levelSchemaPath, tilesetSchemaPath);
         var (level, tileset) = loader.Load(levelPath);
-
+        
+        
         // 4. Create the game world.
-        _world = new GameWorld(level, tileset);
-
+        //_world = new GameWorld(level, tileset);
+        _gameController = new GameController(dataPath);
+        _world = _gameController.World;
         // 5. Adjust the window size to match the level.
         _graphics.PreferredBackBufferWidth =
             _world.Grid.Width * _world.Grid.TileSize;
@@ -73,6 +80,8 @@ public class Game1 : Game
         // We can stretch it to draw rectangles of any size and color.
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
+        
+        _gameController.Run(File.ReadAllText(scriptPath));
     }
 
     protected override void Update(GameTime gameTime)
@@ -86,13 +95,15 @@ public class Game1 : Game
 
         // Update the actual game world.
         _world.Update();
-
+        _gameController.Update();
+        KeyboardState keyboard = Keyboard.GetState();
+        
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
-        GraphicsDevice.Clear(new Color(25, 28, 38));
+        GraphicsDevice.Clear(darkBlue);
 
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
@@ -155,7 +166,7 @@ public class Game1 : Game
 
                 Color? tileColor = collision switch
                 {
-                    TileCollision.Solid => new Color(75, 85, 105),
+                    TileCollision.Solid => lightBlue,
                     TileCollision.Lethal => Color.OrangeRed,
                     _ => null
                 };
