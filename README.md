@@ -21,6 +21,6 @@ dotnet run --project Platforms/DesktopGL -- Yahia
 | Dossier | Contenu |
 |---|---|
 | `Scriptformer` | le code, les données XML et les outils |
-| `docs` | toute la documentation |
+| `docs` | toute la documentation, le rapport (`Rapport_Scriptformer.docx`) et la vidéo de présentation (`Video.mp4`) |
 
 **La documentation complète commence ici : [docs/README.md](docs/README.md).**

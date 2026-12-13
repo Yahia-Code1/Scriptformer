@@ -139,7 +139,8 @@ Les autres documents de ce dossier `docs` :
 | Document | Contenu |
 |---|---|
 | [Description_et_exigences.pdf](Description_et_exigences.pdf) | la consigne du projet (document du professeur) |
-| [Rapport_Scriptformer_draft.docx](Rapport_Scriptformer_draft.docx) | le rapport du projet (brouillon, sections « IA » et « organisation du travail » à compléter) |
+| [Rapport_Scriptformer.docx](Rapport_Scriptformer.docx) | le rapport du projet |
+| [Video.mp4](Video.mp4) | la vidéo de présentation du jeu (1 min 48 s) |
 | [Fiche_signalétique.pdf](Fiche_signalétique.pdf) | la fiche signalétique du jeu, avec les auteurs |
 | [Scriptformer_Specification_v1.0.md](Scriptformer_Specification_v1.0.md) | ce que fait le jeu (cahier des charges mis à jour) |
 | [Software_Architecture_Overview_v1.0.md](Software_Architecture_Overview_v1.0.md) | l'architecture du logiciel |
