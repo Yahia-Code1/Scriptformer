@@ -8,7 +8,7 @@ On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses
 
 **Dépôt GitLab :** https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer
 
-Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier). Le `README.md` à la racine du dépôt est un court résumé qui renvoie ici.
+Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier). Le fichier `LISEZ-MOI_EN_PREMIER.md` à la racine du dépôt indique où se trouve chaque rendu demandé et renvoie ici.
 
 ## Prérequis
 
