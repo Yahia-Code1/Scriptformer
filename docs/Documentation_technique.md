@@ -1,34 +1,67 @@
 # Documentation technique — classes et méthodes
 
 Partie réalisée par Wilkens Colin : contrôleur, logique du jeu, moteur de script et rapports.
-Ce document est produit à partir des commentaires `///` du code source : il décrit chaque classe
+Ce document reprend les commentaires `///` du code source : il décrit chaque classe
 publique et ses membres publics (propriétés, constructeurs, méthodes).
 
 Les modèles de données et le chargement des niveaux (`Source/Models`, `Source/Loaders`) sont décrits
 dans `Source/Models/ClassDiagram_DataModels.md`. Les liens entre les classes sont dessinés dans
 `docs/ClassDiagram_Gameplay_Scripting.md`.
 
+## Interface (MonoGame)
+
+### Game1  (classe, `Game1.cs`)
+
+La fenêtre du jeu. Elle hérite de `Game` (MonoGame). Le niveau est dessiné à gauche, le panneau à droite.
+Elle ne parle qu'au `GameController`.
+
+| Membre | Rôle |
+|---|---|
+| `Game1()` | Crée le `GameController` (qui charge le niveau) et choisit la taille de la fenêtre : niveau + panneau de 300 pixels. |
+| `LoadContent()` | Charge les images et les polices de `Content`, et crée les trois boutons. |
+| `Update(GameTime)` | À chaque image : lit la souris et le clavier (Run / Entrée, Stop / S, Reset / R, Échap), puis appelle `GameController.Update()`. |
+| `Draw(GameTime)` | Dessine le fond, les tuiles, la sortie, le générateur, les pièges, la créature, le personnage, puis le titre (WASTED, BONNE FIN...) et le panneau. |
+
+Le script joué est `Data/Scripts/example.xml`. Il est relu à chaque clic sur Run.
+Petite astuce dans `Update` : on change la taille de la fenêtre d'un pixel puis on la remet, pendant les premières images.
+Sans ça, la version Vulkan de MonoGame garde une image de 800 × 480 étirée dans la fenêtre.
+
+### Button  (classe, `UI/Button.cs`)
+
+Un bouton cliquable : un rectangle de couleur avec un texte.
+
+| Membre | Rôle |
+|---|---|
+| `Rectangle Area` | La zone du bouton, en pixels. |
+| `string Label` | Le texte écrit sur le bouton. |
+| `Color Color` | La couleur du bouton. |
+| `bool IsEnabled` | Faux si le bouton ne sert à rien pour l'instant : il est alors grisé (Stop quand aucun script ne tourne). |
+| `Button(Rectangle area, string label, Color color)` | Crée un bouton à une position donnée. |
+| `bool IsClicked(MouseState mouse, MouseState previousMouse)` | Vrai si le bouton gauche de la souris vient d'être enfoncé sur le bouton. |
+| `void Draw(SpriteBatch, Texture2D pixel, SpriteFont font, MouseState mouse)` | Dessine le bouton : plus clair sous la souris, gris s'il est désactivé. |
+
 ## Contrôleur
 
 ### GameController  (classe, `GameController.cs`)
 
-Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la partie. L'interface (Game1) n'a besoin que de lui : - bouton Run -> Run(texte de l'éditeur) - bouton Stop -> Stop() - bouton Reset -> Reset() - à chaque frame -> Update(), puis afficher World et Message
+Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la partie. L'interface (Game1) n'a besoin que de lui : bouton Run -> `Run(texte du script)`, bouton Stop -> `Stop()`, bouton Reset -> `Reset()`, à chaque image -> `Update()`, puis on affiche `World` et `Message`.
 
 | Membre | Rôle |
 |---|---|
-| `GameSession Session` | La partie en cours : niveau, score et fin obtenue. |
+| `GameSession Session` | La partie en cours : niveau, score et fin obtenue. Remplacée par une nouvelle partie quand on fait Reset après la fin. |
 | `GameWorld World` | Le niveau « vivant », que l'interface dessine. |
-| `string Message` | Le texte à afficher au joueur (erreur, mort, réussite...). |
+| `string Message` | Le texte à afficher au joueur (démarrage, erreur, mort, générateur détruit, fin...). |
 | `List<ScriptError> Errors` | Les erreurs du dernier script refusé (vide si le script était correct). |
-| `int Attempts` | Statistiques de la partie, utiles pour la sauvegarde du joueur. |
+| `int Attempts` | Nombre de scripts lancés pendant la partie. |
 | `int Deaths` | Nombre de morts pendant la partie. |
 | `ScriptRunState State` | Où en est l'exécution du script (prêt, en cours, arrêté, résultat). |
-| `ScriptCommand CurrentCommand` | La commande en cours d'exécution (pour surligner sa ligne dans l'éditeur), ou null. |
+| `ScriptCommand CurrentCommand` | La commande en cours d'exécution (affichée dans le panneau), ou null. |
 | `GameController(string dataDir)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. |
-| `void Run(string scriptText)` | Bouton Run : vérifie le script puis le lance depuis le début du niveau. |
+| `void Run(string scriptText)` | Bouton Run : vérifie le script puis le lance depuis le début du niveau. Refusé si la partie est finie. |
 | `void Stop()` | Bouton Stop : fige le niveau. |
-| `void Reset()` | Bouton Reset : remet le niveau à son état de départ (le script reste dans l'éditeur). |
-| `void Update()` | À appeler une fois par frame. |
+| `void Reset()` | Bouton Reset : remet le niveau à son état de départ. Si la partie est finie, commence une nouvelle partie (score à 0). |
+| `void Update()` | À appeler une fois par image : fait avancer le script, annonce la destruction du générateur et traite le résultat (mort, sortie...). |
+| `string DeathText(DeathCause cause)` | *Statique.* La phrase qui explique la mort (pics, créature, piège électrique, chute). |
 
 ## Logique du jeu (Source/Gameplay)
 
@@ -101,7 +134,7 @@ Le personnage contrôlé par le script. Toutes les distances sont en cases, tout
 | `void Crouch()` | Se baisse : la zone de collision devient moins haute, les pieds ne bougent pas. |
 | `bool Stand(TileGrid grid)` | Se relève, seulement s'il y a la place au-dessus. Renvoie false si un plafond l'en empêche (il reste alors baissé). |
 | `void Die()` | Le personnage meurt : il ne bouge plus jusqu'au prochain Reset. |
-| `void DetectGround(TileGrid grid)` | /// Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage. Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame et un script qui commence par <jump/> ne sauterait pas. |
+| `void DetectGround(TileGrid grid)` | Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage. Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame et un script qui commence par <jump/> ne sauterait pas. |
 | `void UpdatePhysics(TileGrid grid)` | Applique la gravité, gère l'atterrissage, le plafond et la chute hors du niveau. |
 
 ### TileGrid  (classe, `Gameplay/TileGrid.cs`)
@@ -198,7 +231,7 @@ Valeurs : `None`, `Good` (tous les générateurs ont été détruits), `Bad` (au
 
 ### GameSession  (classe, `Gameplay/GameSession.cs`)
 
-Une partie : l'enchaînement des niveaux, le score et la fin obtenue Ne lit et n'écrit aucun fichier. La progression est linéaire : les niveaux terminés sont toujours ceux AVANT le niveau en cours. Il suffit donc de retenir le niveau en cours et, pour chaque niveau terminé, si son générateur a été détruit. Le score se recalcule à partir de ça.
+Une partie : l'enchaînement des niveaux, le score et la fin obtenue. Ne lit et n'écrit aucun fichier. La progression est linéaire : les niveaux terminés sont toujours ceux AVANT le niveau en cours. Il suffit donc de retenir le niveau en cours et, pour chaque niveau terminé, si son générateur a été détruit. Le score se recalcule à partir de ça.
 
 | Membre | Rôle |
 |---|---|
@@ -217,7 +250,7 @@ Une partie : l'enchaînement des niveaux, le score et la fin obtenue Ne lit et n
 | `IReadOnlyList<int> LevelsWithDestroyedGenerator` | Numéros des niveaux terminés dont le générateur a été détruit. |
 | `bool IsGeneratorDestroyed(int levelNumber)` | Vrai si le générateur du niveau levelNumber (à partir de 1) a été détruit. |
 | `int CompleteCurrentLevel(bool generatorDestroyed)` | À appeler quand la sortie du niveau en cours est atteinte. Retient l'état du générateur, passe au niveau suivant et renvoie les points gagnés. |
-| `GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)` | Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours gi Refuse une sauvegarde incohérente. |
+| `GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)` | Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours. Refuse une sauvegarde incohérente. Pas encore utilisée (pas de sauvegarde dans le jeu). |
 
 ## Moteur de script (Source/Scripting)
 
@@ -227,7 +260,7 @@ Transforme le texte XML écrit par le joueur en une liste de commandes. Deux pas
 
 | Membre | Rôle |
 |---|---|
-| `string ScriptNamespace` | www.example.org/script"; |
+| `string ScriptNamespace` | Le namespace obligatoire des scripts : `http://www.example.org/script`. |
 | `ScriptParser(string schemaPath)` | Charge le schéma Script.xsd utilisé pour vérifier les scripts. |
 | `ScriptParseResult Parse(string scriptText)` | Vérifie le texte du joueur avec le XSD puis le lit avec DOM et XPath. Renvoie les commandes, ou la liste des erreurs avec leur ligne. |
 
@@ -267,7 +300,7 @@ Exécute les commandes une par une, frame par frame, sur le GameWorld. C'est lui
 | `GameWorld World` | Le niveau sur lequel agissent les commandes. |
 | `ScriptRunState State` | Où en est l'exécution du script. |
 | `IReadOnlyList<ScriptCommand> Commands` | Les commandes en cours d'exécution. |
-| `ScriptCommand CurrentCommand` | La commande en cours (pour la surligner dans l'éditeur), ou null. |
+| `ScriptCommand CurrentCommand` | La commande en cours (affichée dans le panneau du jeu), ou null. |
 | `bool HasResult` | Vrai quand la tentative a un résultat (réussite, mort, ou script fini sans sortie). |
 | `ScriptRunner(GameWorld world)` | Crée l'exécuteur pour ce niveau. |
 | `void Start(IReadOnlyList<ScriptCommand> commands)` | Bouton Run : repart TOUJOURS du début du niveau, puis lance les commandes. |

@@ -33,7 +33,7 @@ public class ScriptRunner
     /// <summary>Les commandes en cours d'exécution.</summary>
     public IReadOnlyList<ScriptCommand> Commands => _commands;
 
-    /// <summary>La commande en cours (pour la surligner dans l'éditeur), ou null.</summary>
+    /// <summary>La commande en cours (affichée dans le panneau du jeu), ou null.</summary>
     public ScriptCommand CurrentCommand =>
         State == ScriptRunState.Running && _index < _commands.Count ? _commands[_index] : null;
 

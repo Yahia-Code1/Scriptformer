@@ -1,214 +1,143 @@
 # Scriptformer — Spécification du jeu
 
-**Version :** 1.0  
-**Date :** 20 novembre 2026  
-**Type :** jeu de plateforme 2D 
-**Joueurs :** 1  
-**Réseau :** aucun  
-**Technologies principales :** XML, C# et MonoGame
+**Version :** 1.1 (mise à jour pour décrire le jeu tel qu'il est réalisé)
+**Date :** 13 décembre 2026
+**Type :** jeu de plateforme 2D, 1 joueur, sans réseau
+**Technologies :** C#, MonoGame, XML (XSD, DOM, XPath, XmlReader, XSLT)
 
 ## 1. Présentation
 
-Le joueur contrôle un petit personnage enfermé dans le château d'un savant fou. Il doit trouver la sortie de chaque niveau en évitant les pièges et les créatures.
+Un petit personnage est enfermé dans le château d'un savant fou. Il doit atteindre la porte de sortie en évitant les pics, une créature et un piège électrique.
 
-Le joueur ne contrôle pas directement le personnage avec le clavier. Il écrit une suite de commandes dans un éditeur XML placé à droite de l'écran. Le jeu vérifie le script, puis un interpréteur fait exécuter les commandes au personnage.
+Le joueur ne contrôle pas le personnage au clavier. Il écrit à l'avance une liste de commandes dans un fichier XML (`Data/Scripts/example.xml`), puis il lance le script. Le jeu vérifie le script, puis le personnage exécute les commandes une par une.
 
 Le but est de prévoir les bons mouvements avant de lancer le script.
 
-## 2. Structure du jeu
+## 2. Le niveau
 
-- Le jeu contient **3 niveaux fixes**, créés à la main.
-- Chaque niveau tient sur **un seul écran** : il n'y a pas de défilement de la caméra.
-- Les niveaux sont vus de côté, comme dans un jeu de plateforme classique.
-- Chaque niveau contient un point de départ, une sortie, des plateformes, des obstacles, des créatures et un générateur.
-- Les niveaux sont décrits dans des fichiers XML.
-- La difficulté augmente progressivement :
-  - **Niveau 1 :** déplacements et sauts simples.
-  - **Niveau 2 :** timing, créatures et obstacles supplémentaires.
-  - **Niveau 3 :** combinaison des mécaniques et utilisation du générateur.
+- Le jeu contient **un niveau** : `Data/Levels/Level_01.xml`, nommé « Introduction ».
+- Le niveau fait 20 × 15 cases, une case fait 32 pixels. Il tient sur un seul écran.
+- Il est vu de côté et contient : un point de départ, deux plateformes, des pics, une créature, un piège électrique, un générateur et une sortie.
+- Le niveau et le jeu de tuiles (`Data/Tiles/tileset.xml`) sont décrits en XML et vérifiés avec leur schéma XSD au chargement.
 
-## 3. Commandes XML
+## 3. Les commandes du script
 
-Le script utilise la racine `<script>`. Les commandes sont écrites dans l'ordre où elles doivent être exécutées.
+Le script commence par `<script xmlns="http://www.example.org/script">`. Les commandes sont exécutées dans l'ordre.
 
-| Commande | Rôle | Attribut |
-|---|---|---|
-| `<left distance="n"/>` | Aller à gauche | Distance en cases |
-| `<right distance="n"/>` | Aller à droite | Distance en cases |
-| `<jump/>` | Effectuer un saut | Aucun |
-| `<crouch/>` | Se baisser | Aucun |
-| `<stand/>` | Se relever | Aucun |
-| `<wait frames="n"/>` | Attendre | Nombre d'images |
-| `<interact/>` | Interagir avec un objet proche | Aucun |
-
-Exemple :
-
-```xml
-<script>
-    <right distance="3"/>
-    <jump/>
-    <right distance="2"/>
-    <wait frames="30"/>
-    <interact/>
-</script>
-```
-
-Règles des commandes :
-
-- `n` doit être un entier positif.
-- Une case correspond à **32 pixels**.
-- Les commandes sont lancées l'une après l'autre. Il n'y a pas de boucles, de conditions ou de commandes parallèles.
-- Le saut démarre une trajectoire de hauteur et de durée fixes. La commande suivante peut commencer pendant que le personnage est encore en l'air. Cela permet, par exemple, d'écrire `<jump/>` puis `<right distance="2"/>` pour sauter vers la droite.
-- Il n'est pas possible de commencer un nouveau saut pendant un saut déjà en cours.
-- Se baisser réduit la hauteur de la zone de collision du personnage. Il reste baissé jusqu'à la commande `<stand/>`.
-- Attendre ne déplace pas volontairement le personnage, mais la gravité et les créatures continuent d'agir.
-- Le jeu fonctionne à **60 images par seconde**. La commande `wait` utilise ce nombre d'images.
-- `interact` agit sur le générateur si le personnage est assez proche. Sinon, rien ne se passe.
-- Si un obstacle solide bloque le personnage, son déplacement s'arrête devant l'obstacle et la commande se termine.
-
-## 4. Éditeur et exécution du script
-
-L'écran de jeu comporte deux zones :
-
-- **À gauche :** le niveau et le personnage.
-- **À droite :** l'éditeur de script XML.
-
-L'éditeur propose les actions suivantes :
-
-- **Run :** vérifier et lancer le script.
-- **Stop :** arrêter l'exécution et figer le niveau à l'état actuel.
-- **Reset :** replacer le personnage et les éléments du niveau à leur état de départ, puis permettre une nouvelle tentative.
-
-Avant l'exécution, le jeu vérifie que le XML est correct et respecte son schéma XSD.
-
-- Si le XML est incorrect, le script ne démarre pas et un message d'erreur est affiché.
-- Si une commande est inconnue ou si un attribut manque ou est incorrect, une erreur est affichée, avec la ligne si elle est disponible.
-- Si le script est valide, les commandes sont exécutées dans l'ordre.
-- Si le script se termine sans atteindre la sortie, le jeu arrête la simulation et indique que la sortie n'a pas été atteinte. Le joueur peut modifier son script et recommencer.
-- Le texte du script reste dans l'éditeur après une mort ou une remise à zéro, afin que le joueur puisse le corriger.
-
-## 5. Personnage, obstacles et créatures
-
-### Personnage
-
-- Le personnage se déplace à gauche et à droite.
-- Il peut sauter, se baisser et se relever.
-- La gravité le ramène au sol après un saut.
-- Il ne peut pas traverser les plateformes, les murs ou les autres obstacles solides.
-- Tomber hors des limites du niveau entraîne sa mort.
-
-### Obstacles
-
-Il existe deux catégories :
-
-- **Obstacles solides :** murs et plateformes. Ils bloquent le déplacement.
-- **Obstacles dangereux :** par exemple des pics ou du feu. Les toucher tue le personnage.
-
-### Créatures
-
-- Le jeu utilise un seul type de créature dans la première version.
-- Plusieurs créatures de ce type peuvent apparaître dans un niveau.
-- Elles suivent un trajet horizontal défini dans le niveau.
-- Leur mouvement est prévisible et identique à chaque nouvelle tentative.
-- Toucher une créature tue le personnage.
-
-### Mort et nouvelle tentative
-
-Quand le personnage touche un piège, une créature ou tombe hors du niveau :
-
-1. L'exécution du script s'arrête.
-2. Un message de mort apparaît.
-3. Le niveau revient à son état initial : personnage, créatures et générateur.
-4. Le script reste dans l'éditeur pour être corrigé.
-5. Le joueur peut lancer une nouvelle tentative.
-
-Il n'y a pas de pénalité de score liée au nombre de morts.
-
-## 6. Générateur
-
-- Chaque niveau contient un générateur et au moins un piège électronique contrôlé par ce générateur.
-- Le générateur est facultatif : le joueur peut atteindre la sortie sans le détruire.
-- Le joueur doit être assez proche et lancer `<interact/>` pour le détruire.
-- Une seule interaction réussie suffit.
-- Quand le générateur est détruit, les pièges électroniques du niveau sont désactivés.
-- L'état du générateur est conservé dans la progression sauvegardée.
-- Détruire les trois générateurs donne la bonne fin. Si au moins un générateur reste intact, le joueur obtient l'autre fin.
-
-## 7. Sortie, victoire et score
-
-- Toucher la sortie termine immédiatement le niveau si le personnage est vivant.
-- Le joueur passe ensuite au niveau suivant.
-- Après le troisième niveau, le jeu affiche une des deux fins selon l'état des générateurs.
-
-Score :
-
-- **100 points** pour terminer un niveau.
-- **50 points supplémentaires** pour détruire le générateur de ce niveau.
-- Le score total est conservé pendant la partie.
-- Le score maximum d'une partie est de **450 points**.
-
-## 8. Profil, sauvegarde et historique
-
-Au lancement, le joueur peut créer un profil ou choisir un profil existant en saisissant son nom.
-
-Le profil contient au minimum :
-
-- Le nom du joueur.
-- Le nombre de parties jouées.
-- Le meilleur score.
-- Le score total ou les statistiques utiles.
-- Les niveaux terminés.
-
-Le jeu sauvegarde automatiquement la progression : niveau actuel, score, niveaux terminés et générateurs détruits dans les niveaux terminés. Après le chargement, la partie reprend au début du niveau en cours, avec ce niveau dans son état initial. La position exacte du personnage, l'état du générateur du niveau en cours et l'exécution du script ne sont pas restaurés.
-
-Chaque partie terminée (ou abandonnée par le joueur) est ajoutée à l'historique avec le nom du joueur, la date, le score et le résultat. Les meilleurs scores sont conservés et classés du plus élevé au plus faible.
-
-## 9. Écrans du jeu
-
-Le jeu contient quatre écrans principaux :
-
-1. **Menu principal :** Nouvelle partie, Charger une partie, Meilleurs scores, Quitter.
-2. **Profil :** saisir ou choisir le nom du joueur.
-3. **Jeu :** niveau à gauche et éditeur XML à droite.
-4. **Résultats :** score, résultat du niveau ou de la partie et fin obtenue.
-
-## 10. Données XML et technologies demandées
-
-Le projet utilise les technologies XML demandées dans le cours :
-
-| Technologie | Utilisation dans Scriptformer |
+| Commande | Rôle |
 |---|---|
-| XML | Scripts, configuration des niveaux, profils, sauvegardes et historique. |
-| XSD | Vérifier la structure et les valeurs des fichiers XML. |
-| DOM et XPath | Lire et rechercher les commandes du script XML. |
-| `XmlReader` | Lire les fichiers de configuration des niveaux. |
-| Sérialisation C# | Sauvegarder et restaurer des objets du jeu. Les objets sérialisés comprennent des listes ou tableaux, des énumérations, des données en lecture seule et des données modifiables. |
-| XSLT | Générer une page HTML pour un joueur et ses parties, un fichier XML récapitulatif des parties, et une page HTML des meilleurs scores. |
+| `<left distance="n"/>` | marcher de n cases vers la gauche |
+| `<right distance="n"/>` | marcher de n cases vers la droite |
+| `<jump/>` | sauter |
+| `<crouch/>` | se baisser |
+| `<stand/>` | se relever |
+| `<wait frames="n"/>` | attendre n images |
+| `<interact/>` | détruire le générateur s'il est assez proche |
 
-Un programme C# de validation des documents XML est également fourni. Il vérifie leur conformité avec les schémas XSD.
+Règles :
 
-## 11. Limites de la première version
+- `n` est un entier positif (distance : 100 au maximum, attente : 3600 images au maximum).
+- Le jeu tourne à **60 images par seconde** : `<wait frames="60"/>` attend 1 seconde.
+- Le personnage marche à 4 cases par seconde. Un mur l'arrête et la commande se termine.
+- Le saut monte d'environ 3,5 cases. La commande suivante démarre tout de suite : `<jump/>` puis `<right distance="2"/>` fait un saut vers la droite.
+- Pas de double saut : un `<jump/>` en l'air est ignoré. Il faut parfois ajouter un `<wait/>` pour attendre l'atterrissage.
+- Baissé, le personnage fait 1 case de haut au lieu de 2. Il ne peut pas sauter baissé. `<stand/>` ne marche pas sous un plafond.
+- `<interact/>` ne fait rien si le générateur est loin (plus d'une case).
+- Pas de boucles, pas de conditions, pas de commandes en parallèle.
 
-Pour garder un projet réalisable, la première version ne contient pas :
+## 4. L'écran de jeu
 
-- De mode multijoueur ou de fonctions réseau.
-- De contrôle direct du personnage au clavier pendant le jeu.
-- De caméra avec défilement.
-- De création automatique de niveaux.
-- De comportements complexes ou aléatoires pour les créatures.
-- De boucles, de conditions ou de commandes parallèles dans les scripts.
-- D'autres commandes que les sept commandes définies dans cette spécification.
+La fenêtre a deux zones :
 
-## 12. Critères de réussite
+- **À gauche :** le niveau.
+- **À droite :** un panneau avec le score, le nombre de tentatives et de morts, l'état du script, les boutons, un message et la commande en cours.
 
-La première version est considérée comme fonctionnelle lorsque :
+| Bouton | Touche | Action |
+|---|---|---|
+| Run | Entrée | relit le fichier du script, le vérifie et le lance depuis le début du niveau |
+| Stop | S | arrête le script ; le niveau reste figé |
+| Reset | R | remet le niveau à zéro ; après la fin de la partie, commence une nouvelle partie |
+| | Échap | quitte le jeu |
 
-- Les trois niveaux peuvent être chargés et terminés.
-- Le joueur peut écrire, vérifier et exécuter un script XML.
-- Les sept commandes fonctionnent comme décrit.
-- Les obstacles solides bloquent le personnage et les dangers provoquent sa mort.
-- Les créatures se déplacent et peuvent provoquer la mort du personnage.
-- Le générateur peut être détruit et désactive les pièges électroniques du niveau.
-- Les deux fins sont accessibles selon les générateurs détruits.
-- Les profils, sauvegardes, historique et meilleurs scores fonctionnent.
-- Les technologies XML, XSD, DOM/XPath, `XmlReader`, sérialisation et XSLT sont réellement utilisées.
+Il n'y a pas d'éditeur de texte dans la fenêtre : on modifie le fichier `example.xml` avec un éditeur, on enregistre, puis on clique sur Run.
+
+## 5. Vérification du script
+
+Avant de lancer le script, le jeu le vérifie avec le schéma `Script.xsd` :
+
+- XML mal formé, commande inconnue, attribut manquant ou valeur interdite : le script est **refusé**, le personnage ne bouge pas, et le message montre l'erreur avec son numéro de ligne.
+- Script correct : les commandes sont lues avec DOM + XPath, puis exécutées.
+
+Les messages d'erreur détaillés viennent de .NET et peuvent être en anglais.
+
+## 6. Règles du jeu
+
+- **Sol, murs, plateformes :** solides, on ne les traverse pas.
+- **Pics :** les toucher tue le personnage.
+- **Créature :** elle fait des allers-retours horizontaux, toujours de la même façon à chaque tentative. La toucher tue le personnage.
+- **Piège électrique :** il tue le personnage tant que le générateur fonctionne.
+- **Générateur :** on le détruit avec `<interact/>` quand on est à côté. Les pièges électriques s'éteignent. Il est facultatif.
+- **Sortie :** la toucher termine le niveau.
+- **Tomber hors du niveau :** mort (en pratique les murs l'empêchent dans ce niveau).
+
+Quand le personnage meurt, le script s'arrête. Le joueur corrige son script et clique sur Run : le niveau repart de son état de départ. Il n'y a pas de pénalité pour les morts.
+
+## 7. Score et fins
+
+- **100 points** pour atteindre la sortie.
+- **50 points** de plus si le générateur est détruit.
+- Score maximum : **150 points**.
+- Générateur détruit : **bonne fin**. Générateur intact : **mauvaise fin**.
+
+## 8. Messages au joueur
+
+Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau :
+
+| Situation | Titre | Message (résumé) |
+|---|---|---|
+| démarrage du script | C'EST PARTI ! | numéro de la tentative et nombre de commandes |
+| générateur détruit | — | les pièges électriques sont coupés |
+| mort | WASTED | la cause : pics, créature ou piège électrique |
+| sortie avec générateur détruit | BONNE FIN | +150 points |
+| sortie sans générateur détruit | MAUVAISE FIN | +100 points, conseil pour la bonne fin |
+| script fini sans atteindre la sortie | SCRIPT TERMINÉ | ajouter des commandes |
+| bouton Stop | ARRÊTÉ | Run pour relancer, Reset pour recommencer |
+| script incorrect | SCRIPT REFUSÉ | l'erreur avec sa ligne |
+
+## 9. Graphismes
+
+- Images en pixel art 16 × 16 affichées en 32 × 32 : personnage (debout et baissé), créature, sol, mur, plateforme, pics, piège (allumé / éteint), générateur (intact / cassé), porte de sortie, fond en briques.
+- Petits effets : la créature rebondit, le piège fait des étincelles, la sortie brille, le générateur cassé fume, le personnage devient rouge quand il meurt.
+
+## 10. Données XML et technologies
+
+| Technologie | Où | Pourquoi |
+|---|---|---|
+| XML | `Data/Levels`, `Data/Tiles`, `Data/Scripts`, `Data/Saves` | niveau, tuiles, scripts du joueur, exemples de joueurs et de parties |
+| XSD | `Data/Schemas` (6 schémas) | vérifier les fichiers XML (niveau, tuiles, script, joueur, liste des joueurs, liste des parties) |
+| `XmlReader` | `LevelLoader`, `ScriptParser` | lire le niveau et le jeu de tuiles en les validant ; valider le script et noter les lignes |
+| DOM + XPath | `ScriptParser` | retrouver les commandes du script (`/sc:script/*`) et lire leurs attributs |
+| XSLT | `Data/Xslt` + `ReportGenerator` | page HTML d'un joueur, fichier XML de toutes les parties, page HTML des meilleurs scores |
+| Programme de validation | `Tools/XmlValidator` | vérifier tous les fichiers XML avec leur schéma |
+
+## 11. Ce qui est fait et ce qui manque
+
+**Fait :**
+
+- un niveau complet, qu'on peut finir avec les deux fins (voir `Data/Scripts/solution.xml`) ;
+- les 7 commandes et la vérification du script ;
+- les boutons et les touches Run / Stop / Reset ;
+- les collisions, les pics, la créature, le piège électrique et le générateur ;
+- le score, les messages et les deux fins ;
+- les outils : tests console, validation XML, rapports XSLT.
+
+**Pas fait (prévu au départ) :**
+
+- trois niveaux (il n'y en a qu'un) ;
+- un éditeur de script dans la fenêtre ;
+- un menu principal, un écran de profil et un écran de résultats séparé ;
+- la création et le choix d'un profil joueur ;
+- la sauvegarde automatique, le chargement d'une partie et l'historique écrit par le jeu ;
+- la sérialisation C# d'objets du jeu.
+
+Les fichiers de `Data/Saves` (joueurs et parties) sont des **exemples écrits à la main**. Ils servent à tester les schémas et les feuilles XSLT, mais le jeu ne les lit pas et ne les écrit pas.

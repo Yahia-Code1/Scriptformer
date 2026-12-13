@@ -10,6 +10,8 @@ Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`..
 [`Source/Models/ClassDiagram_DataModels.md`](../Scriptformer/Source/Models/ClassDiagram_DataModels.md).
 
 Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`.
+Attention : l'image de la vue d'ensemble a été faite avant l'ajout des boutons, elle ne montre pas la classe `Button`.
+Les diagrammes de ce fichier sont la version à jour.
 
 ## Comment lire les flèches
 
@@ -29,6 +31,7 @@ classDiagram
 
     namespace Interface {
         class Game1
+        class Button
     }
     namespace Controleur {
         class GameController
@@ -55,6 +58,7 @@ classDiagram
     }
 
     Game1 --> GameController : utilise
+    Game1 *-- "3" Button : Run, Stop, Reset
     GameController *-- GameSession
     GameController *-- GameWorld
     GameController *-- ScriptParser
@@ -70,6 +74,7 @@ classDiagram
 
 `GameController` est le point d'entrée de l'interface : `Game1` ne parle qu'à lui. Il possède la partie (`GameSession`),
 le niveau (`GameWorld`) et le moteur de script (`ScriptParser`, `ScriptRunner`).
+`Game1` possède trois `Button` (Run, Stop, Reset) : un rectangle cliquable avec un texte.
 
 ## 2. Logique du jeu
 
@@ -221,6 +226,7 @@ classDiagram
 - **Énumérations** : `LevelState` (où en est la tentative), `DeathCause` (ce qui a tué le personnage) et
   `GameEnding` (la fin obtenue).
 - `GameSession.Restore` est **statique** (souligné) : on l'appelle sur la classe pour recréer une partie sauvegardée.
+  Elle est prête, mais pas encore utilisée car la sauvegarde des parties n'est pas faite.
 
 ## 3. Moteur de script
 
@@ -307,10 +313,13 @@ classDiagram
         +List~ScriptError~ Errors
         +int Attempts
         +int Deaths
+        +ScriptRunState State
+        +ScriptCommand CurrentCommand
         +Run(string scriptText)
         +Stop()
         +Reset()
         +Update()
+        +DeathText(DeathCause cause)$ string
     }
 
     ScriptCommand <|-- MoveCommand

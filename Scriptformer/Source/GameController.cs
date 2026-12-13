@@ -10,7 +10,7 @@ namespace Scriptformer;
 /// <summary>
 /// Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la partie.
 /// L'interface (Game1) n'a besoin que de lui :
-///   - bouton Run   -> Run(texte de l'éditeur)
+///   - bouton Run   -> Run(texte du fichier de script)
 ///   - bouton Stop  -> Stop()
 ///   - bouton Reset -> Reset()
 ///   - à chaque frame -> Update(), puis afficher World et Message
@@ -41,7 +41,7 @@ public class GameController
     /// <summary>Où en est l'exécution du script (prêt, en cours, arrêté, résultat).</summary>
     public ScriptRunState State => _runner.State;
 
-    /// <summary>La commande en cours d'exécution (pour surligner sa ligne dans l'éditeur), ou null.</summary>
+    /// <summary>La commande en cours d'exécution (affichée dans le panneau), ou null.</summary>
     public ScriptCommand CurrentCommand => _runner.CurrentCommand;
 
     /// <summary>Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu.</summary>
