@@ -134,8 +134,17 @@ session.CompleteCurrentLevel(false);
 Check("sortie sans le générateur = 100 points, mauvaise fin", session.Score == 100 && session.Ending == GameEnding.Bad, "score = " + session.Score);
 
 
-// ---------------------------------------------------------------- 7. Le contrôleur (une partie complète)
-Console.WriteLine("7. Le contrôleur : une partie complète");
+// ---------------------------------------------------------------- 7. Le vrai niveau peut être terminé
+Console.WriteLine("7. Le niveau 1 peut être terminé (Data/Scripts/solution.xml)");
+GameController realGame = new GameController(dataDir);
+realGame.Run(File.ReadAllText(Path.Combine(dataDir, "Scripts", "solution.xml")));
+for (int i = 0; i < 3000 && realGame.State == ScriptRunState.Running; i++) realGame.Update();
+Check("la solution atteint la sortie avec le générateur détruit (150 points)",
+      realGame.State == ScriptRunState.LevelCompleted && realGame.Session.Score == 150, realGame.Message);
+
+
+// ---------------------------------------------------------------- 8. Le contrôleur (une partie complète)
+Console.WriteLine("8. Le contrôleur : une partie complète");
 // copie du dossier Data avec un niveau facile : générateur en x = 3, sortie en x = 5
 string easyData = Path.Combine(Path.GetTempPath(), "scriptformer_tests");
 CopyDirectory(dataDir, easyData);

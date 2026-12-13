@@ -111,7 +111,7 @@ public sealed class GameSession
 
     /// <summary>
     /// Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours
-    ///gi Refuse une sauvegarde incohérente.
+    /// Refuse une sauvegarde incohérente.
     /// </summary>
     public static GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)
     {

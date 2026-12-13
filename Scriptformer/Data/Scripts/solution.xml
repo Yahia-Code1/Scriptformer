@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Une solution du niveau 1 : on détruit le générateur avant d'atteindre la sortie (bonne fin, 150 points). -->
+<script xmlns="http://www.example.org/script"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.example.org/script ../Schemas/Script.xsd">
+    <!-- sauter par-dessus la plateforme et les pics -->
+    <right distance="1"/>
+    <jump/>
+    <wait frames="15"/>
+    <right distance="4"/>
+    <jump/>
+    <right distance="3"/>
+    <!-- attendre que la créature reparte vers la gauche, puis sauter par-dessus -->
+    <wait frames="26"/>
+    <jump/>
+    <right distance="3"/>
+    <!-- se poser, puis sauter par-dessus le piège électrique -->
+    <wait frames="15"/>
+    <jump/>
+    <right distance="3"/>
+    <!-- détruire le générateur, puis aller à la sortie -->
+    <interact/>
+    <right distance="3"/>
+</script>

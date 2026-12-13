@@ -159,7 +159,7 @@ public class Player
     public void Die() => IsDead = true;
 
     // ================= Physique (appelée une fois par frame) =================
-    ///     /// <summary>
+    /// <summary>
     /// Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage.
     /// Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame
     /// et un script qui commence par &lt;jump/&gt; ne sauterait pas.

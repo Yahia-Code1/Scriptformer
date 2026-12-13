@@ -22,6 +22,8 @@ dotnet build
 dotnet run --project Platforms/DesktopVK
 ```
 
+Le personnage joue le script `Data/Scripts/example.xml`. On peut modifier ce fichier pendant que le jeu tourne, puis appuyer sur **Entrée** pour relancer le script. **S** arrête le script, **R** remet le niveau à zéro, **Échap** quitte. Le message (erreur, mort, réussite) et le score s'affichent dans le titre de la fenêtre. Une solution du niveau 1 est donnée dans `Data/Scripts/solution.xml`.
+
 ## Les outils
 
 | Outil | Commande | Rôle |

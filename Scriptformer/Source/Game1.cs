@@ -1,11 +1,9 @@
-
 using System;
 using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Scriptformer.Gameplay;
-using Scriptformer.Loaders;
 using Scriptformer.Models;
 
 namespace Scriptformer;
@@ -21,6 +19,9 @@ public class Game1 : Game
     private Color darkBlue = new Color(58, 86, 129);
     private GameWorld _world = null!;
     private GameController _gameController;
+    private string _scriptPath;
+    private KeyboardState _previousKeyboard;
+
     public Game1()
     {
         _graphics = new GraphicsDeviceManager(this);
@@ -40,28 +41,21 @@ public class Game1 : Game
 
     protected override void LoadContent()
     {
-        // 1. Locate the Data directory.
+        // 1. Locate the Data directory (copied next to the executable).
         string dataPath = Path.Combine(AppContext.BaseDirectory, "Data");
 
-        // 2. Define the XML and XSD paths.
-        string scriptPath = Path.Combine(dataPath,"Scripts","example.xml");
-        string scriptSchemaPath = Path.Combine(dataPath,"Schemas","Script.xsd");
-        
-        string levelPath = Path.Combine(dataPath, "Levels", "Level_01.xml");
-        string levelSchemaPath = Path.Combine(dataPath, "Schemas", "Level.xsd");
-        
-        string tilesetSchemaPath = Path.Combine(dataPath, "Schemas", "tileset.xsd");
+        // 2. The script played by the character.
+        // With "dotnet run" from the Scriptformer folder we use the project's file,
+        // so the player can edit it and press Enter without rebuilding.
+        _scriptPath = Path.Combine("Data", "Scripts", "example.xml");
+        if (!File.Exists(_scriptPath))
+            _scriptPath = Path.Combine(dataPath, "Scripts", "example.xml");
 
-        // 3. Load and validate the level.
-        var loader = new LevelLoader(levelSchemaPath, tilesetSchemaPath);
-        var (level, tileset) = loader.Load(levelPath);
-        
-        
-        // 4. Create the game world.
-        //_world = new GameWorld(level, tileset);
+        // 3. The controller loads the level (LevelLoader) and creates the game world.
         _gameController = new GameController(dataPath);
         _world = _gameController.World;
-        // 5. Adjust the window size to match the level.
+
+        // 4. Adjust the window size to match the level.
         _graphics.PreferredBackBufferWidth =
             _world.Grid.Width * _world.Grid.TileSize;
 
@@ -70,7 +64,7 @@ public class Game1 : Game
 
         _graphics.ApplyChanges();
 
-        // 6. Initialize the rendering objects.
+        // 5. Initialize the rendering objects.
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
         // Load the existing Stickman image.
@@ -80,25 +74,50 @@ public class Game1 : Game
         // We can stretch it to draw rectangles of any size and color.
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
-        
-        _gameController.Run(File.ReadAllText(scriptPath));
+
+        RunScript();
     }
 
     protected override void Update(GameTime gameTime)
     {
+        KeyboardState keyboard = Keyboard.GetState();
+
         // Exit with Escape or the GamePad Back button.
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
-            Keyboard.GetState().IsKeyDown(Keys.Escape))
+            keyboard.IsKeyDown(Keys.Escape))
         {
             Exit();
         }
 
-        // Update the actual game world.
-        _world.Update();
+        // Enter = Run, S = Stop, R = Reset (until we have real buttons).
+        if (IsNewKeyPress(keyboard, Keys.Enter))
+            RunScript();
+        if (IsNewKeyPress(keyboard, Keys.S))
+            _gameController.Stop();
+        if (IsNewKeyPress(keyboard, Keys.R))
+            _gameController.Reset();
+        _previousKeyboard = keyboard;
+
+        // The controller runs the script, which updates the game world once per frame.
         _gameController.Update();
-        KeyboardState keyboard = Keyboard.GetState();
-        
+
+        // Show the controller's message and the score in the window title.
+        Window.Title = "Scriptformer - " + _world.LevelName + " - Score : " + _gameController.Session.Score
+                       + " | " + _gameController.Message + " | Entrée = Run, S = Stop, R = Reset";
+
         base.Update(gameTime);
+    }
+
+    // Reads the script file again and runs it (so changes in the file are taken into account).
+    private void RunScript()
+    {
+        _gameController.Run(File.ReadAllText(_scriptPath));
+    }
+
+    // True only on the frame where the key goes down (not while it is held).
+    private bool IsNewKeyPress(KeyboardState keyboard, Keys key)
+    {
+        return keyboard.IsKeyDown(key) && _previousKeyboard.IsKeyUp(key);
     }
 
     protected override void Draw(GameTime gameTime)
