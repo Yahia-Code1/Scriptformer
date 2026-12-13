@@ -19,13 +19,14 @@ Elle ne parle qu'au `GameController`.
 |---|---|
 | `Game1(string playerName = "Joueur")` | Crée le `GameController` (qui charge le niveau et le profil du joueur) et choisit la taille de la fenêtre : niveau + panneau de 300 pixels. Un nom invalide est remplacé par `Joueur`. |
 | `LoadContent()` | Charge les images et les polices de `Content`, et crée les trois boutons. |
-| `Update(GameTime)` | À chaque image : lit la souris et le clavier (Run / Entrée, Stop / S, Reset / R, Échap), puis appelle `GameController.Update()`. |
+| `Update(GameTime)` | À chaque image : lit la souris et le clavier (Run / Entrée, Stop / S, Reset / R, Échap), puis appelle `GameController.Update()`. Les touches ne comptent que si la fenêtre est active ; les clics comptent toujours. |
 | `Draw(GameTime)` | Dessine le fond, les tuiles, la sortie, le générateur, les pièges, la créature, le personnage, puis le titre (WASTED, BONNE FIN...) et le panneau (avec le joueur et son record). |
 | `OnExiting(object, ExitingEventArgs)` | Quand la fenêtre se ferme : demande au contrôleur d'enregistrer la partie si elle est abandonnée. |
 
 Le script joué est `Data/Scripts/example.xml`. Il est relu à chaque clic sur Run.
 Les profils sont enregistrés dans `Data/Saves` : celui du projet si on lance le jeu depuis le dossier `Scriptformer`, sinon celui copié à côté de l'exécutable.
-Le nom du joueur vient de la ligne de commande (`Platforms/DesktopVK/Program.cs`).
+Le nom du joueur vient de la ligne de commande (`Platforms/DesktopVK/Program.cs`). Ce fichier active aussi le réglage SDL `SDL_MOUSE_FOCUS_CLICKTHROUGH` : sans lui, le clic qui met la fenêtre au premier plan était ignoré (il fallait cliquer deux fois sur Run).
+Si le fichier du script est absent ou illisible, un texte vide est envoyé au contrôleur, qui affiche l'erreur (pas de plantage).
 Petite astuce dans `Update` : on change la taille de la fenêtre d'un pixel puis on la remet, pendant les premières images.
 Sans ça, la version Vulkan de MonoGame garde une image de 800 × 480 étirée dans la fenêtre.
 
@@ -60,7 +61,7 @@ Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la parti
 | `ScriptRunState State` | Où en est l'exécution du script (prêt, en cours, arrêté, résultat). |
 | `ScriptCommand CurrentCommand` | La commande en cours d'exécution (affichée dans le panneau), ou null. |
 | `PlayerProfile Profile` | Le profil du joueur, sauvegardé à la fin de chaque partie (null si on ne sauvegarde pas, par exemple dans certains tests). |
-| `GameController(string dataDir, string savesDir = null, string playerName = null)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. Si savesDir et playerName sont donnés, charge (ou crée) le profil du joueur. |
+| `GameController(string dataDir, string savesDir = null, string playerName = null)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. Si savesDir et playerName sont donnés, charge (ou crée) le profil du joueur. Si le fichier du profil est abîmé, le jeu démarre quand même, sans sauvegarde, et le message le signale. |
 | `void Run(string scriptText)` | Bouton Run : vérifie le script puis le lance depuis le début du niveau. Refusé si la partie est finie. |
 | `void Stop()` | Bouton Stop : fige le niveau. |
 | `void Reset()` | Bouton Reset : remet le niveau à son état de départ. Si la partie est finie, commence une nouvelle partie (score à 0). |
@@ -489,6 +490,6 @@ Ce sont des programmes console, sans MonoGame. On les lance depuis le dossier `S
 
 | Programme | Fichier | Rôle |
 |---|---|---|
-| `ConsoleTests` | `Tools/ConsoleTests/Program.cs` | Programme sans graphiques : charge le vrai niveau, fait bouger le personnage, teste la créature, le générateur, le moteur de script, le score et une partie complète. Teste aussi la sauvegarde (lecture d'un profil, écriture puis relecture, validation avec `Player.xsd`, partie finie et partie abandonnée). Affiche OK ou ERREUR pour chacun des 34 tests. |
+| `ConsoleTests` | `Tools/ConsoleTests/Program.cs` | Programme sans graphiques : charge le vrai niveau, fait bouger le personnage, teste la créature, le générateur, le moteur de script, le score et une partie complète. Teste aussi la sauvegarde (lecture d'un profil, écriture puis relecture, validation avec `Player.xsd`, partie finie et partie abandonnée). Affiche OK ou ERREUR pour chacun des 35 tests. |
 | `XmlValidator` | `Tools/XmlValidator/Program.cs` | Vérifie tous les schémas, puis valide chaque fichier XML de `Data` avec le schéma qui a le même namespace. |
 | `ReportBuilder` | `Tools/ReportBuilder/Program.cs` | Applique les trois feuilles XSLT : `games.xml`, la page des meilleurs scores et une page HTML par joueur. La liste des joueurs est lue dans `players.xml` avec DOM + XPath. |

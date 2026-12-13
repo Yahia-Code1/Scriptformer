@@ -6,6 +6,8 @@ On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses
 
 **Équipe :** Wilkens Colin, Yahia Missouni, Dariya Baissaldina
 
+Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier).
+
 ## Prérequis
 
 - Le **SDK .NET 10** (`dotnet --version` doit afficher 10.x).
@@ -16,7 +18,7 @@ On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses
 
 ## Lancer le jeu
 
-Toutes les commandes se lancent depuis le dossier `Scriptformer` (celui qui contient `Scriptformer.sln`) :
+Toutes les commandes se lancent depuis le dossier `Scriptformer` (celui qui contient `Scriptformer.sln`). Les chemins de ce fichier (`Data/...`, `Source/...`, `Tools/...`) partent aussi de ce dossier.
 
 ```
 dotnet build
@@ -79,7 +81,7 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 
 | Outil | Commande | Rôle |
 |---|---|---|
-| Tests console | `dotnet run --project Tools/ConsoleTests` | fait jouer le jeu, le moteur de script et la sauvegarde sans MonoGame et affiche OK / ERREUR pour chacun des 34 tests |
+| Tests console | `dotnet run --project Tools/ConsoleTests` | fait jouer le jeu, le moteur de script et la sauvegarde sans MonoGame et affiche OK / ERREUR pour chacun des 35 tests |
 | Validation XML | `dotnet run --project Tools/XmlValidator` | vérifie que tous les fichiers XML de `Data` respectent leur schéma XSD |
 | Rapports XSLT | `dotnet run --project Tools/ReportBuilder` | crée `Data/Saves/games.xml`, la page des meilleurs scores et une page HTML par joueur de `players.xml` (dossier `Reports/`) |
 
@@ -111,14 +113,20 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 
 ## Documentation
 
-Dans le dossier `docs` à la racine du dépôt :
+Les autres documents de ce dossier `docs` :
 
-- `Fiche_signalétique.pdf` : la fiche signalétique du jeu (avec les auteurs) ;
-- `Scriptformer_Specification_v1.0.md` : ce que fait le jeu (cahier des charges mis à jour) ;
-- `Software_Architecture_Overview_v1.0.md` : l'architecture du logiciel ;
-- `Technologies_XML.md` : où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath et XSLT ;
-- `01_…`, `02_…`, `03_…` : les diagrammes de séquence ;
-- `04_Diagramme_Fonctionnel.md` : le déroulement d'une partie ;
-- `05_Sequence_Sauvegarde_Profil.md` : le chargement et la sauvegarde du profil ;
-- `ClassDiagram_Gameplay_Scripting.md` (et ses images) : le diagramme de classes ;
-- `Documentation_technique.md` : les classes et les méthodes.
+| Document | Contenu |
+|---|---|
+| [Description_et_exigences.pdf](Description_et_exigences.pdf) | la consigne du projet (document du professeur) |
+| [Fiche_signalétique.pdf](Fiche_signalétique.pdf) | la fiche signalétique du jeu, avec les auteurs |
+| [Scriptformer_Specification_v1.0.md](Scriptformer_Specification_v1.0.md) | ce que fait le jeu (cahier des charges mis à jour) |
+| [Software_Architecture_Overview_v1.0.md](Software_Architecture_Overview_v1.0.md) | l'architecture du logiciel |
+| [Technologies_XML.md](Technologies_XML.md) | où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath, sérialisation et XSLT |
+| [Documentation_technique.md](Documentation_technique.md) | les classes et les méthodes |
+| [ClassDiagram_Gameplay_Scripting.md](ClassDiagram_Gameplay_Scripting.md) | le diagramme de classes (images `ClassDiagram_1` à `ClassDiagram_4`) |
+| [ClassDiagram_DataModels.md](ClassDiagram_DataModels.md) | le diagramme des classes de données du niveau (image `ClassDiagram_5_DataModels.png`) |
+| [01_Sequence_Execution_Script.md](01_Sequence_Execution_Script.md) | séquence : lancer un script |
+| [02_Sequence_Collision_Progression.md](02_Sequence_Collision_Progression.md) | séquence : collisions et fin d'une tentative |
+| [03_Sequence_Rapports_XSLT.md](03_Sequence_Rapports_XSLT.md) | séquence : créer les rapports XSLT |
+| [04_Diagramme_Fonctionnel.md](04_Diagramme_Fonctionnel.md) | diagramme fonctionnel : le déroulement d'une partie |
+| [05_Sequence_Sauvegarde_Profil.md](05_Sequence_Sauvegarde_Profil.md) | séquence : charger et enregistrer le profil |

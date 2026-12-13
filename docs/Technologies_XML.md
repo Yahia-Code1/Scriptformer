@@ -47,6 +47,7 @@ Pourquoi : vérifier d'un coup que tous les fichiers du jeu sont bien formés et
 | `Source/Loaders/LevelLoader.cs` | lire le niveau et le jeu de tuiles. Le fichier est d'abord lu une fois avec validation XSD, puis lu élément par élément pour remplir les classes de `Source/Models`. Le `XmlReader` lit le fichier du début à la fin sans tout garder en mémoire. |
 | `Source/Scripting/ScriptParser.cs` | première passe sur le script du joueur : validation avec `Script.xsd` et récupération du **numéro de ligne** de chaque commande (pour les messages d'erreur et le panneau). |
 | `Tools/XmlValidator` | valider chaque fichier avec son schéma. |
+| `Source/Saving/SaveManager.cs` | ouvrir le fichier d'un profil (DTD interdite) et le donner à `XmlSerializer` pour la désérialisation. |
 
 ## 5. DOM + XPath
 

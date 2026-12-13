@@ -103,7 +103,7 @@ flowchart LR
 
 | Programme | Rôle |
 |---|---|
-| `ConsoleTests` | 34 tests du jeu, du moteur de script et de la sauvegarde, avec affichage OK / ERREUR |
+| `ConsoleTests` | 35 tests du jeu, du moteur de script et de la sauvegarde, avec affichage OK / ERREUR |
 | `XmlValidator` | trouve le bon schéma grâce au namespace de chaque fichier et le valide |
 | `ReportBuilder` | `players.xml` → `games.xml` → page des meilleurs scores, et une page par joueur (liste lue avec DOM + XPath) |
 

@@ -70,14 +70,21 @@ public class GameController
         _parser = new ScriptParser(Path.Combine(schemas, "Script.xsd"));
         _runner = new ScriptRunner(World);
 
-        // 4. Le profil du joueur (XmlSerializer)
+        Message = "Bienvenue ! Écris ton script dans Data/Scripts/example.xml puis clique sur Run.";
+
+        // 4. Le profil du joueur (XmlSerializer). Un fichier abîmé ne doit pas empêcher de jouer.
         if (savesDir != null && playerName != null)
         {
-            _savesDir = savesDir;
-            Profile = SaveManager.LoadOrCreate(savesDir, playerName);
+            try
+            {
+                Profile = SaveManager.LoadOrCreate(savesDir, playerName);
+                _savesDir = savesDir;
+            }
+            catch (Exception e)
+            {
+                Message += "\nProfil illisible, la partie ne sera pas sauvegardée : " + e.Message;
+            }
         }
-
-        Message = "Bienvenue ! Écris ton script dans Data/Scripts/example.xml puis clique sur Run.";
     }
 
     /// <summary>Bouton Run : vérifie le script puis le lance depuis le début du niveau.</summary>

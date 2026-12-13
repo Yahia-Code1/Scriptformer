@@ -192,6 +192,10 @@ Check("le joueur est ajouté dans players.xml (qui respecte Players.xsd)",
       File.ReadAllText(Path.Combine(testSaves, "players.xml")).Contains("Players/Testeur.xml")
       && ValidateFile(Path.Combine(testSaves, "players.xml"), "Players.xsd") == 0, "");
 Check("un nom avec un espace est refusé", !SaveManager.IsValidName("Mon Nom") && SaveManager.IsValidName("Yahia_2"), "");
+File.WriteAllText(SaveManager.ProfilePath(testSaves, "Casse"), "<player><oups");   // un profil abîmé
+GameController broken = new GameController(easyData, testSaves, "Casse");
+Check("un profil abîmé n'empêche pas de jouer (pas de sauvegarde, message)",
+      broken.Profile == null && broken.Message.Contains("Profil illisible"), broken.Message);
 
 // le contrôleur enregistre la partie finie, puis une partie abandonnée
 GameController saving = new GameController(easyData, testSaves, "Testeur2");

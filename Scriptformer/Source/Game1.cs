@@ -158,15 +158,15 @@ public class Game1 : Game
         }
 
         // Buttons and keys do the same thing: Enter = Run, S = Stop, R = Reset.
-        if (IsActive)
-        {
-            if (IsNewKeyPress(keyboard, Keys.Enter) || _runButton.IsClicked(mouse, _previousMouse))
-                RunScript();
-            if (IsNewKeyPress(keyboard, Keys.S) || _stopButton.IsClicked(mouse, _previousMouse))
-                _gameController.Stop();
-            if (IsNewKeyPress(keyboard, Keys.R) || _resetButton.IsClicked(mouse, _previousMouse))
-                _gameController.Reset();
-        }
+        // Keys only count when the window is active. Clicks always count: the click that
+        // brings the window to the front must also press the button (no double click needed).
+        bool keys = IsActive;
+        if ((keys && IsNewKeyPress(keyboard, Keys.Enter)) || _runButton.IsClicked(mouse, _previousMouse))
+            RunScript();
+        if ((keys && IsNewKeyPress(keyboard, Keys.S)) || _stopButton.IsClicked(mouse, _previousMouse))
+            _gameController.Stop();
+        if ((keys && IsNewKeyPress(keyboard, Keys.R)) || _resetButton.IsClicked(mouse, _previousMouse))
+            _gameController.Reset();
         _previousKeyboard = keyboard;
         _previousMouse = mouse;
 
@@ -187,14 +187,17 @@ public class Game1 : Game
     }
 
     // Reads the script file again and runs it (so changes in the file are taken into account).
+    // If the file is missing or cannot be read, an empty text is sent: the controller shows the error.
     private void RunScript()
     {
-        if (!File.Exists(_scriptPath))
+        string text = "";
+        try
         {
-            _gameController.Run("");   // the controller shows the error message
-            return;
+            text = File.ReadAllText(_scriptPath);
         }
-        _gameController.Run(File.ReadAllText(_scriptPath));
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
+        _gameController.Run(text);
     }
 
     // True only on the frame where the key goes down (not while it is held).
