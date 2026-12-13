@@ -10,8 +10,16 @@ Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`..
 [`Source/Models/ClassDiagram_DataModels.md`](../Scriptformer/Source/Models/ClassDiagram_DataModels.md).
 
 Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`.
-Attention : l'image de la vue d'ensemble a été faite avant l'ajout des boutons, elle ne montre pas la classe `Button`.
-Les diagrammes de ce fichier sont la version à jour.
+
+**Héritage et composition dans le jeu :**
+
+- héritage : les 7 commandes (`MoveCommand`, `JumpCommand`...) héritent de la classe abstraite `ScriptCommand`,
+  et `Game1` hérite de `Game` (MonoGame) ;
+- composition : `GameWorld` possède la grille, le personnage, les créatures, les pièges, le générateur et la sortie ;
+  `GameController` possède la partie et le moteur de script ; `Game1` possède ses trois boutons.
+
+Les éléments du niveau (`Player`, `Creature`, `Hazard`, `Generator`, `Exit`) n'ont **pas** de classe mère commune :
+chacun a sa propre propriété `Bounds` (composition avec la structure `Bounds`) au lieu d'hériter d'un `GameObject`.
 
 ## Comment lire les flèches
 

@@ -102,8 +102,11 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 
 Dans le dossier `docs` à la racine du dépôt :
 
+- `Fiche_signalétique.pdf` : la fiche signalétique du jeu (avec les auteurs) ;
 - `Scriptformer_Specification_v1.0.md` : ce que fait le jeu (cahier des charges mis à jour) ;
 - `Software_Architecture_Overview_v1.0.md` : l'architecture du logiciel ;
+- `Technologies_XML.md` : où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath et XSLT ;
 - `01_…`, `02_…`, `03_…` : les diagrammes de séquence ;
+- `04_Diagramme_Fonctionnel.md` : le déroulement d'une partie ;
 - `ClassDiagram_Gameplay_Scripting.md` (et ses images) : le diagramme de classes ;
 - `Documentation_technique.md` : les classes et les méthodes.

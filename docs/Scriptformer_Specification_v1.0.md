@@ -111,6 +111,8 @@ Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau 
 
 ## 10. Données XML et technologies
 
+Le détail (où et pourquoi) est dans `Technologies_XML.md`.
+
 | Technologie | Où | Pourquoi |
 |---|---|---|
 | XML | `Data/Levels`, `Data/Tiles`, `Data/Scripts`, `Data/Saves` | niveau, tuiles, scripts du joueur, exemples de joueurs et de parties |

@@ -4,9 +4,9 @@ Partie réalisée par Wilkens Colin : contrôleur, logique du jeu, moteur de scr
 Ce document reprend les commentaires `///` du code source : il décrit chaque classe
 publique et ses membres publics (propriétés, constructeurs, méthodes).
 
-Les modèles de données et le chargement des niveaux (`Source/Models`, `Source/Loaders`) sont décrits
-dans `Source/Models/ClassDiagram_DataModels.md`. Les liens entre les classes sont dessinés dans
-`docs/ClassDiagram_Gameplay_Scripting.md`.
+Le chargement des niveaux et les classes de données (`Source/Loaders`, `Source/Models`) sont décrits à la fin,
+avec les programmes annexes (`Tools`). Leur diagramme est dans `Source/Models/ClassDiagram_DataModels.md`.
+Les liens entre les classes sont dessinés dans `docs/ClassDiagram_Gameplay_Scripting.md`.
 
 ## Interface (MonoGame)
 
@@ -400,3 +400,43 @@ Applique une feuille XSLT à un fichier XML et écrit le résultat dans un fichi
 |---|---|
 | `void Transform(string xslFile, string xmlFile, string outputFile)` | Applique la feuille XSLT xslFile au fichier xmlFile et écrit le résultat dans outputFile. |
 
+## Chargement des niveaux (Source/Loaders)
+
+### LevelLoader  (classe, `Loaders/LevelLoader.cs`)
+
+Lit un niveau et son jeu de tuiles dans les fichiers XML. Chaque fichier est d'abord validé avec son schéma XSD, puis lu avec un `XmlReader`.
+
+| Membre | Rôle |
+|---|---|
+| `LevelLoader(string levelSchemaPath, string tilesetSchemaPath)` | Retient les chemins de `Level.xsd` et `tileset.xsd`. Erreur si un fichier n'existe pas. |
+| `(LevelData, TileSetData) Load(string levelPath)` | Valide et lit le niveau, puis le jeu de tuiles indiqué par l'attribut `tileset` du niveau. Vérifie aussi la cohérence : nombre de lignes et de colonnes, numéros de tuiles connus, objets dans les limites du niveau, patrouille de la créature correcte. Lance une `InvalidDataException` si quelque chose ne va pas. |
+
+## Classes de données (Source/Models)
+
+Ces classes ne contiennent que des données lues dans les fichiers XML (pas de règles du jeu). Elles sont remplies par le `LevelLoader`, puis utilisées par `GameWorld` et `TileGrid`.
+
+| Classe | Contenu |
+|---|---|
+| `LevelData` | id, nom, chemin du jeu de tuiles, la carte (`TileMap`) et les objets (`Objects`). |
+| `TileMapData` | largeur, hauteur, taille d'une case en pixels, liste des couches. |
+| `TileLayerData` | nom de la couche et ses lignes (une liste de numéros de tuiles par ligne). |
+| `LevelObjectsData` | départ du personnage, créatures, pièges, générateur, sortie. |
+| `PlayerStartData` | case de départ du personnage (x, y). |
+| `CreatureData` | position, taille, bornes de la patrouille, vitesse (cases par seconde), direction de départ. |
+| `HazardData` | id, type (`HazardType`), position, taille. |
+| `GeneratorData`, `ExitData` | id, position, taille. |
+| `TileSetData` | id, nom et liste des tuiles. |
+| `TileDefinition` | numéro, nom et collision d'une tuile. |
+| `Direction` (énumération) | `Left`, `Right`. |
+| `HazardType` (énumération) | `Electronic`. |
+| `TileCollision` (énumération) | `None`, `Solid`, `Lethal`. |
+
+## Programmes annexes (Tools)
+
+Ce sont des programmes console, sans MonoGame. On les lance depuis le dossier `Scriptformer`.
+
+| Programme | Fichier | Rôle |
+|---|---|---|
+| `ConsoleTests` | `Tools/ConsoleTests/Program.cs` | Programme sans graphiques : charge le vrai niveau, fait bouger le personnage, teste la créature, le générateur, le moteur de script, le score et une partie complète. Affiche OK ou ERREUR pour chacun des 25 tests. |
+| `XmlValidator` | `Tools/XmlValidator/Program.cs` | Vérifie tous les schémas, puis valide chaque fichier XML de `Data` avec le schéma qui a le même namespace. |
+| `ReportBuilder` | `Tools/ReportBuilder/Program.cs` | Applique les trois feuilles XSLT : `games.xml`, la page des meilleurs scores et une page HTML par joueur. |
