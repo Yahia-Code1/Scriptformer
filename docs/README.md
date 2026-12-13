@@ -6,7 +6,7 @@ On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses
 
 **Équipe :** Wilkens Colin, Yahia Missouni, Dariya Baissaldina
 
-Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier).
+Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier). Le `README.md` à la racine du dépôt est un court résumé qui renvoie ici.
 
 ## Prérequis
 
