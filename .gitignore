@@ -1,0 +1,22 @@
+# Fichiers créés par la compilation (.NET, MonoGame Content Builder)
+bin/
+obj/
+
+# Réglages personnels des éditeurs (Rider, Visual Studio, VS Code)
+.idea/
+.vs/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# Pages HTML créées par Tools/ReportBuilder
+Reports/
+
+# Résultats de tests
+TestResults/
+
+# Fichiers du système
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -5,7 +5,7 @@ Ce document reprend les commentaires `///` du code source : il décrit chaque cl
 publique et ses membres publics (propriétés, constructeurs, méthodes).
 
 Le chargement des niveaux et les classes de données (`Source/Loaders`, `Source/Models`) sont décrits à la fin,
-avec les programmes annexes (`Tools`). Leur diagramme est dans `Source/Models/ClassDiagram_DataModels.md`.
+avec les programmes annexes (`Tools`). Leur diagramme est dans `docs/ClassDiagram_DataModels.md`.
 Les liens entre les classes sont dessinés dans `docs/ClassDiagram_Gameplay_Scripting.md`.
 
 ## Interface (MonoGame)

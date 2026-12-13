@@ -8,7 +8,7 @@ Ce document présente les classes du jeu en quatre vues :
 4. **Sauvegarde** : les profils des joueurs et leur sérialisation (`Source/Saving`).
 
 Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`...) sont détaillés dans
-[`Source/Models/ClassDiagram_DataModels.md`](../Scriptformer/Source/Models/ClassDiagram_DataModels.md).
+[`ClassDiagram_DataModels.md`](ClassDiagram_DataModels.md).
 
 Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`, `ClassDiagram_4_Saving.png`.
 
