@@ -114,6 +114,7 @@ public class Game1 : Game
         // 7. Load the images and the fonts.
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _font = Content.Load<SpriteFont>("Font");
+        _font.LineSpacing = 21;   // like Arial before: the message box keeps its 6 lines (Roboto's default is a bit taller)
         _bigFont = Content.Load<SpriteFont>("BigFont");
         _playerTexture = Content.Load<Texture2D>("Player");
         _playerCrouchTexture = Content.Load<Texture2D>("PlayerCrouch");

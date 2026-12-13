@@ -7,12 +7,14 @@ On ne dirige pas le personnage au clavier : on écrit ses actions dans un script
 
 ## Lancer le jeu
 
-Depuis le dossier `Scriptformer` (SDK .NET 10 nécessaire) :
+Depuis le dossier `Scriptformer` (SDK .NET 10 nécessaire), sur Windows, Linux ou macOS :
 
 ```
 dotnet build
-dotnet run --project Platforms/DesktopVK -- Yahia
+dotnet run --project Platforms/DesktopGL -- Yahia
 ```
+
+`DesktopGL` est la version OpenGL (elle marche partout). Il existe aussi une version Vulkan : `Platforms/DesktopVK`.
 
 ## Dossiers
 

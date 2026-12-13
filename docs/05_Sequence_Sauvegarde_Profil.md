@@ -1,6 +1,6 @@
 # Diagramme de séquence 5 — Charger et enregistrer le profil du joueur
 
-Le joueur lance le jeu avec son nom : `dotnet run --project Platforms/DesktopVK -- Yahia`.
+Le joueur lance le jeu avec son nom : `dotnet run --project Platforms/DesktopGL -- Yahia` (ou `Platforms/DesktopVK` pour la version Vulkan).
 Le profil est lu et écrit avec `XmlSerializer` (sérialisation C#).
 
 ```mermaid

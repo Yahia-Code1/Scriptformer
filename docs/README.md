@@ -11,8 +11,8 @@ Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les
 ## Prérequis
 
 - Le **SDK .NET 10** (`dotnet --version` doit afficher 10.x).
-- Une carte graphique compatible **Vulkan** avec des pilotes à jour.
-- **Windows** : les polices du jeu utilisent Arial, une police de Windows.
+- **Windows, Linux ou macOS** (voir « Compatibilité » plus bas).
+- Une carte graphique avec **OpenGL** (version `DesktopGL`) ou **Vulkan** (version `DesktopVK`), avec des pilotes à jour.
 - Internet au premier lancement (téléchargement des paquets MonoGame).
 - Un chemin **sans accent** pour le dossier du projet : le Content Builder de MonoGame ne trouve pas les images sinon.
 
@@ -22,10 +22,30 @@ Toutes les commandes se lancent depuis le dossier `Scriptformer` (celui qui cont
 
 ```
 dotnet build
-dotnet run --project Platforms/DesktopVK -- Yahia
+dotnet run --project Platforms/DesktopGL -- Yahia
 ```
 
 `Yahia` est le nom du joueur (lettres, chiffres, `-` et `_`, 20 au maximum). Sans nom, le joueur s'appelle `Joueur`.
+
+Le jeu existe en deux versions, avec exactement le même code :
+
+| Version | Commande | Graphismes | Systèmes |
+|---|---|---|---|
+| `DesktopGL` (conseillée) | `dotnet run --project Platforms/DesktopGL` | OpenGL | Windows, Linux, macOS |
+| `DesktopVK` | `dotnet run --project Platforms/DesktopVK` | Vulkan | Windows, Linux (avec des pilotes Vulkan) |
+
+## Compatibilité (Windows, Linux, macOS)
+
+Au début, le jeu ne marchait que sous Windows, pour deux raisons :
+
+1. les polices demandaient **Arial**, une police de Windows : sous Linux et macOS, la compilation des polices échouait ;
+2. le jeu n'existait qu'en version **Vulkan** (`DesktopVK`) : macOS n'a pas Vulkan, et beaucoup de machines Linux non plus.
+
+Ce que nous avons changé :
+
+- la police **Roboto** (licence Apache 2.0, voir `Content/Assets/Roboto-LICENSE.txt`) est fournie dans `Content/Assets`, à côté des fichiers `.spritefont` : elle ne dépend plus du système ;
+- une version **OpenGL** (`Platforms/DesktopGL`) a été ajoutée, comme le conseille le sujet du projet. Elle utilise le même code, les mêmes images et le même `Program.cs` que la version Vulkan ;
+- un fichier `.gitlab-ci.yml` (à la racine du dépôt) fait compiler le projet et lancer les tests **sous Linux** à chaque push sur GitLab, pour voir tout de suite si le projet redevient dépendant de Windows.
 
 ## Jouer
 
@@ -43,7 +63,7 @@ dotnet run --project Platforms/DesktopVK -- Yahia
 
 Une solution du niveau est donnée dans `Data/Scripts/solution.xml` (copier son contenu dans `example.xml`).
 
-Remarque : depuis Rider, le jeu lit la copie de `example.xml` qui se trouve dans `Platforms/DesktopVK/bin/Debug/net10.0/Data/Scripts/` (et sauvegarde les profils dans ce dossier `bin`).
+Remarque : depuis Rider (configuration `DesktopGL` ou `DesktopVK`), le jeu lit la copie de `example.xml` qui se trouve dans `Platforms/<version>/bin/Debug/net10.0/Data/Scripts/` (et sauvegarde les profils dans ce dossier `bin`).
 
 ## Profils et sauvegarde
 
@@ -102,7 +122,8 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 | `Data/Scripts` | le script joué (`example.xml`) et une solution |
 | `Data/Saves` | les profils des joueurs, la liste des joueurs et la liste des parties |
 | `Data/Xslt` | les trois feuilles XSLT |
-| `Content/Assets` | les images (pixel art 16x16) et les polices |
+| `Content/Assets` | les images (pixel art 16x16), les polices et la police Roboto (avec sa licence) |
+| `Platforms/DesktopGL`, `Platforms/DesktopVK` | les deux projets qui lancent le jeu (OpenGL et Vulkan) |
 | `Tools` | les programmes annexes |
 
 ## Ce qui marche / ce qui manque

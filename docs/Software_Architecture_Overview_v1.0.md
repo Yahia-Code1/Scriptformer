@@ -6,8 +6,9 @@ Le jeu est découpé en six parties. Chaque partie a son dossier dans `Scriptfor
 
 ## 1. Interface (MonoGame)
 
-Dossiers : `Source/Game1.cs`, `Source/UI/Button.cs`, `Platforms/DesktopVK/Program.cs`
+Dossiers : `Source/Game1.cs`, `Source/UI/Button.cs`, `Platforms/DesktopVK/Program.cs`, `Platforms/DesktopGL`
 
+- Deux projets lancent le jeu : `DesktopGL` (OpenGL, Windows / Linux / macOS) et `DesktopVK` (Vulkan). Ils compilent le même code (`Source`), les mêmes images (`Content`) et le même `Program.cs` ; seule la bibliothèque graphique de MonoGame change.
 - `Program.cs` lit le nom du joueur sur la ligne de commande et lance `Game1`.
 - Ouvre la fenêtre : le niveau à gauche, le panneau à droite.
 - Dessine le niveau avec les images de `Content/Assets`.
@@ -106,6 +107,11 @@ flowchart LR
 | `ConsoleTests` | 35 tests du jeu, du moteur de script et de la sauvegarde, avec affichage OK / ERREUR |
 | `XmlValidator` | trouve le bon schéma grâce au namespace de chaque fichier et le valide |
 | `ReportBuilder` | `players.xml` → `games.xml` → page des meilleurs scores, et une page par joueur (liste lue avec DOM + XPath) |
+
+## Compatibilité et vérification automatique
+
+- Les polices sont faites avec la police Roboto, fournie dans `Content/Assets` : la compilation ne dépend plus des polices installées sur l'ordinateur.
+- Le fichier `.gitlab-ci.yml` (racine du dépôt) compile le projet et lance `ConsoleTests`, `XmlValidator` et `ReportBuilder` sous Linux à chaque push sur GitLab.
 
 ## Ce qui n'existe pas encore
 

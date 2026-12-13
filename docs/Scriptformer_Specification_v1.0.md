@@ -3,7 +3,8 @@
 **Version :** 1.1 (mise à jour pour décrire le jeu tel qu'il est réalisé)
 **Date :** 13 décembre 2026
 **Type :** jeu de plateforme 2D, 1 joueur, sans réseau
-**Technologies :** C#, MonoGame, XML (XSD, DOM, XPath, XmlReader, XSLT)
+**Technologies :** C#, MonoGame, XML (XSD, DOM, XPath, XmlReader, XSLT, sérialisation)
+**Systèmes :** Windows, Linux et macOS (version OpenGL `DesktopGL`) ; une version Vulkan (`DesktopVK`) existe aussi
 
 ## 1. Présentation
 
@@ -52,7 +53,7 @@ La fenêtre a deux zones :
 - **À gauche :** le niveau.
 - **À droite :** un panneau avec le score, le nombre de tentatives et de morts, l'état du script, les boutons, un message, la commande en cours, le nom du joueur et son record.
 
-Le nom du joueur est donné au lancement : `dotnet run --project Platforms/DesktopVK -- Yahia` (sans nom : `Joueur`).
+Le nom du joueur est donné au lancement : `dotnet run --project Platforms/DesktopGL -- Yahia` (sans nom : `Joueur`). La même commande avec `Platforms/DesktopVK` lance la version Vulkan.
 
 | Bouton | Touche | Action |
 |---|---|---|
@@ -120,6 +121,7 @@ Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau 
 
 ## 10. Graphismes
 
+- Textes écrits avec la police Roboto, fournie avec le projet (licence Apache 2.0).
 - Images en pixel art 16 × 16 affichées en 32 × 32 : personnage (debout et baissé), créature, sol, mur, plateforme, pics, piège (allumé / éteint), générateur (intact / cassé), porte de sortie, fond en briques.
 - Petits effets : la créature rebondit, le piège fait des étincelles, la sortie brille, le générateur cassé fume, le personnage devient rouge quand il meurt.
 

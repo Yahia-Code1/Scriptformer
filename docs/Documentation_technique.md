@@ -18,17 +18,19 @@ Elle ne parle qu'au `GameController`.
 | Membre | Rôle |
 |---|---|
 | `Game1(string playerName = "Joueur")` | Crée le `GameController` (qui charge le niveau et le profil du joueur) et choisit la taille de la fenêtre : niveau + panneau de 300 pixels. Un nom invalide est remplacé par `Joueur`. |
-| `LoadContent()` | Charge les images et les polices de `Content`, et crée les trois boutons. |
+| `LoadContent()` | Charge les images et les polices de `Content` (police Roboto, avec un interligne de 21 pixels pour garder 6 lignes dans le cadre du message), et crée les trois boutons. |
 | `Update(GameTime)` | À chaque image : lit la souris et le clavier (Run / Entrée, Stop / S, Reset / R, Échap), puis appelle `GameController.Update()`. Les touches ne comptent que si la fenêtre est active ; les clics comptent toujours. |
 | `Draw(GameTime)` | Dessine le fond, les tuiles, la sortie, le générateur, les pièges, la créature, le personnage, puis le titre (WASTED, BONNE FIN...) et le panneau (avec le joueur et son record). |
 | `OnExiting(object, ExitingEventArgs)` | Quand la fenêtre se ferme : demande au contrôleur d'enregistrer la partie si elle est abandonnée. |
 
 Le script joué est `Data/Scripts/example.xml`. Il est relu à chaque clic sur Run.
 Les profils sont enregistrés dans `Data/Saves` : celui du projet si on lance le jeu depuis le dossier `Scriptformer`, sinon celui copié à côté de l'exécutable.
-Le nom du joueur vient de la ligne de commande (`Platforms/DesktopVK/Program.cs`). Ce fichier active aussi le réglage SDL `SDL_MOUSE_FOCUS_CLICKTHROUGH` : sans lui, le clic qui met la fenêtre au premier plan était ignoré (il fallait cliquer deux fois sur Run).
+Le nom du joueur vient de la ligne de commande (`Platforms/DesktopVK/Program.cs`, utilisé aussi par la version OpenGL `Platforms/DesktopGL`). Ce fichier active aussi le réglage SDL `SDL_MOUSE_FOCUS_CLICKTHROUGH` : sans lui, le clic qui met la fenêtre au premier plan était ignoré (il fallait cliquer deux fois sur Run).
 Si le fichier du script est absent ou illisible, un texte vide est envoyé au contrôleur, qui affiche l'erreur (pas de plantage).
 Petite astuce dans `Update` : on change la taille de la fenêtre d'un pixel puis on la remet, pendant les premières images.
-Sans ça, la version Vulkan de MonoGame garde une image de 800 × 480 étirée dans la fenêtre.
+Sans ça, la version Vulkan de MonoGame garde une image de 800 × 480 étirée dans la fenêtre. Avec la version OpenGL, ce changement de taille ne gêne pas.
+
+Le jeu se compile en deux versions qui partagent tout le code : `Platforms/DesktopGL` (OpenGL, pour Windows, Linux et macOS) et `Platforms/DesktopVK` (Vulkan).
 
 ### Button  (classe, `UI/Button.cs`)
 

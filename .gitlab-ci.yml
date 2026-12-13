@@ -1,0 +1,24 @@
+# Vérification automatique sous Linux, à chaque push sur GitLab.
+# Le but : être sûr que le projet ne dépend plus de Windows (polices, chemins...).
+# On compile tout (le jeu, les images, les polices, les outils), puis on lance
+# les tests console, la validation XML et les rapports XSLT.
+# Le jeu lui-même n'est pas lancé : il n'y a pas d'écran sur le serveur.
+
+image: mcr.microsoft.com/dotnet/sdk:10.0
+
+stages:
+  - test
+
+linux-build-and-tests:
+  stage: test
+  script:
+    - cd Scriptformer
+    - dotnet build
+    - dotnet run --no-build --project Tools/ConsoleTests
+    - dotnet run --no-build --project Tools/XmlValidator
+    - dotnet run --no-build --project Tools/ReportBuilder
+  artifacts:
+    when: always
+    paths:
+      - Scriptformer/Reports/
+    expire_in: 1 week
