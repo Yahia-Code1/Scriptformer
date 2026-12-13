@@ -20,9 +20,10 @@ public class GameController
     private readonly ScriptParser _parser;
     private readonly ScriptRunner _runner;
     private bool _resultHandled;      // pour ne traiter le résultat d'une tentative qu'une seule fois
+    private bool _generatorWasDestroyed;  // pour annoncer une seule fois la destruction du générateur
 
     /// <summary>La partie en cours : niveau, score et fin obtenue.</summary>
-    public GameSession Session { get; }
+    public GameSession Session { get; private set; }
     /// <summary>Le niveau « vivant », que l'interface dessine.</summary>
     public GameWorld World { get; }
 
@@ -60,7 +61,7 @@ public class GameController
         _parser = new ScriptParser(Path.Combine(schemas, "Script.xsd"));
         _runner = new ScriptRunner(World);
 
-        Message = "Écris ton script puis clique sur Run.";
+        Message = "Bienvenue ! Écris ton script dans Data/Scripts/example.xml puis clique sur Run.";
     }
 
     /// <summary>Bouton Run : vérifie le script puis le lance depuis le début du niveau.</summary>
@@ -68,7 +69,7 @@ public class GameController
     {
         if (Session.IsFinished)
         {
-            Message = "La partie est terminée.";
+            Message = "La partie est terminée. Clique sur Reset pour commencer une nouvelle partie.";
             return;
         }
 
@@ -78,15 +79,18 @@ public class GameController
             // le script ne démarre pas : on montre les erreurs
             _runner.Reset();
             Errors = new List<ScriptError>(result.Errors);
-            Message = "Script incorrect : " + result.Errors[0];
+            Message = "Script refusé (" + result.Errors.Count + " erreur(s)) : corrige le fichier puis clique sur Run.\n"
+                      + result.Errors[0];
             return;
         }
 
         Errors = new List<ScriptError>();
         Attempts++;
         _resultHandled = false;
+        _generatorWasDestroyed = false;
         _runner.Start(result.Commands);
-        Message = "Exécution du script...";
+        Message = "C'est parti ! Tentative n°" + Attempts + " : le personnage exécute tes "
+                  + result.Commands.Count + " commandes.";
     }
 
     /// <summary>Bouton Stop : fige le niveau.</summary>
@@ -95,22 +99,39 @@ public class GameController
         if (_runner.State == ScriptRunState.Running)
         {
             _runner.Stop();
-            Message = "Arrêté. Clique sur Reset pour recommencer.";
+            Message = "Script arrêté : le niveau est figé. Clique sur Run pour relancer ou sur Reset pour tout remettre en place.";
         }
     }
 
-    /// <summary>Bouton Reset : remet le niveau à son état de départ (le script reste dans l'éditeur).</summary>
+    /// <summary>
+    /// Bouton Reset : remet le niveau à son état de départ (le script reste dans le fichier).
+    /// Si la partie est terminée, on commence une nouvelle partie (score remis à 0).
+    /// </summary>
     public void Reset()
     {
-        if (Session.IsFinished) return;   // on laisse l'écran de fin affiché
         _runner.Reset();
-        Message = "Niveau remis à zéro.";
+        if (Session.IsFinished)
+        {
+            Session = new GameSession();
+            Attempts = 0;
+            Deaths = 0;
+            Message = "Nouvelle partie ! Le score repart de 0. Clique sur Run pour lancer ton script.";
+            return;
+        }
+        Message = "Niveau remis à zéro. Modifie ton script si besoin puis clique sur Run.";
     }
 
     /// <summary>À appeler une fois par frame.</summary>
     public void Update()
     {
         _runner.Update();
+
+        // le générateur vient d'être détruit pendant l'exécution : on le signale
+        if (World.Generator.IsDestroyed && !_generatorWasDestroyed)
+        {
+            _generatorWasDestroyed = true;
+            Message = "Générateur détruit ! Les pièges électriques sont coupés : la voie est libre.";
+        }
 
         // un résultat vient d'arriver : on le traite une seule fois
         if (_runner.HasResult && !_resultHandled)
@@ -127,36 +148,37 @@ public class GameController
             case ScriptRunState.LevelCompleted:
                 bool generatorDestroyed = World.Generator.IsDestroyed;
                 int points = Session.CompleteCurrentLevel(generatorDestroyed);
-                Message = "Bravo, sortie atteinte ! +" + points + " points.";
-                if (Session.IsFinished)
-                {
-                    if (Session.Ending == GameEnding.Good)
-                        Message += " Bonne fin : tu as détruit le générateur !";
-                    else
-                        Message += " Fin obtenue : le générateur est resté intact.";
-                }
+                if (!Session.IsFinished)
+                    Message = "Niveau terminé ! +" + points + " points.";
+                else if (Session.Ending == GameEnding.Good)
+                    Message = "BONNE FIN ! Tu es sorti du château et le générateur est détruit : +" + points
+                              + " points. Clique sur Reset pour rejouer.";
+                else
+                    Message = "MAUVAISE FIN... Tu es sorti, mais le générateur fonctionne toujours : +" + points
+                              + " points. Détruis-le avec <interact/> pour la bonne fin. Clique sur Reset pour rejouer.";
                 break;
 
             case ScriptRunState.PlayerDied:
                 Deaths++;
-                Message = "Mort : " + DeathText(World.DeathCause) + ". Corrige ton script puis clique sur Reset.";
+                Message = "WASTED ! " + DeathText(World.DeathCause) + " Corrige ton script puis clique sur Run pour réessayer.";
                 break;
 
             case ScriptRunState.ScriptEndedWithoutExit:
-                Message = "Script terminé : la sortie n'est pas atteinte. Complète ton script.";
+                Message = "Le script est fini, mais la sortie n'est pas atteinte. Ajoute des commandes puis clique sur Run.";
                 break;
         }
     }
 
-    private static string DeathText(DeathCause cause)
+    /// <summary>Explique au joueur ce qui l'a tué.</summary>
+    public static string DeathText(DeathCause cause)
     {
         switch (cause)
         {
-            case DeathCause.Spikes: return "tombé sur des pics";
-            case DeathCause.Creature: return "touché par la créature";
-            case DeathCause.ElectricTrap: return "électrocuté par le piège";
-            case DeathCause.Fall: return "tombé hors du niveau";
-            default: return "cause inconnue";
+            case DeathCause.Spikes: return "Tu es tombé sur les pics.";
+            case DeathCause.Creature: return "La créature t'a attrapé.";
+            case DeathCause.ElectricTrap: return "Le piège électrique t'a grillé (astuce : détruis le générateur).";
+            case DeathCause.Fall: return "Tu es tombé hors du niveau.";
+            default: return "Cause inconnue.";
         }
     }
 }

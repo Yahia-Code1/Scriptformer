@@ -67,7 +67,9 @@ public class Builder : ContentBuilder
         //        Scale = 100.0f
         //    }
         // );
-        content.Include("Stickman.png");
+        // Our sprites (pixel art 16x16) and the two fonts.
+        content.Include<WildcardRule>("*.png");
+        content.Include<WildcardRule>("*.spritefont");
         return content;
     }
 }
