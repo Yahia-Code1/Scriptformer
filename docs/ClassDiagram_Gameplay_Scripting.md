@@ -1,22 +1,24 @@
 # Diagramme de classes — Scriptformer
 
-Ce document présente les classes du jeu en trois vues :
+Ce document présente les classes du jeu en quatre vues :
 
 1. **Vue d'ensemble** : les modules et leurs liens (une classe principale par module).
 2. **Logique du jeu** : le niveau « vivant » et la partie (`Source/Gameplay`).
 3. **Moteur de script** : les commandes, la lecture et l'exécution du script (`Source/Scripting`).
+4. **Sauvegarde** : les profils des joueurs et leur sérialisation (`Source/Saving`).
 
 Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`...) sont détaillés dans
 [`Source/Models/ClassDiagram_DataModels.md`](../Scriptformer/Source/Models/ClassDiagram_DataModels.md).
 
-Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`.
+Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`, `ClassDiagram_4_Saving.png`.
 
 **Héritage et composition dans le jeu :**
 
 - héritage : les 7 commandes (`MoveCommand`, `JumpCommand`...) héritent de la classe abstraite `ScriptCommand`,
   et `Game1` hérite de `Game` (MonoGame) ;
 - composition : `GameWorld` possède la grille, le personnage, les créatures, les pièges, le générateur et la sortie ;
-  `GameController` possède la partie et le moteur de script ; `Game1` possède ses trois boutons.
+  `GameController` possède la partie et le moteur de script ; `Game1` possède ses trois boutons ;
+  `PlayerProfile` possède ses statistiques et sa liste de parties (`GameRecord`).
 
 Les éléments du niveau (`Player`, `Creature`, `Hazard`, `Generator`, `Exit`) n'ont **pas** de classe mère commune :
 chacun a sa propre propriété `Bounds` (composition avec la structure `Bounds`) au lieu d'hériter d'un `GameObject`.
@@ -64,6 +66,12 @@ classDiagram
             <<static>>
         }
     }
+    namespace Sauvegarde {
+        class SaveManager {
+            <<static>>
+        }
+        class PlayerProfile
+    }
 
     Game1 --> GameController : utilise
     Game1 *-- "3" Button : Run, Stop, Reset
@@ -78,11 +86,15 @@ classDiagram
     ScriptRunner o-- "*" ScriptCommand : exécute
     ScriptRunner --> GameWorld : fait avancer
     ScriptCommand ..> GameWorld : agit sur
+    GameController --> PlayerProfile : profil du joueur
+    GameController ..> SaveManager : charge / enregistre
+    SaveManager ..> PlayerProfile : XmlSerializer
 ```
 
 `GameController` est le point d'entrée de l'interface : `Game1` ne parle qu'à lui. Il possède la partie (`GameSession`),
 le niveau (`GameWorld`) et le moteur de script (`ScriptParser`, `ScriptRunner`).
 `Game1` possède trois `Button` (Run, Stop, Reset) : un rectangle cliquable avec un texte.
+Le contrôleur garde aussi le `PlayerProfile` du joueur et passe par `SaveManager` pour le charger et l'enregistrer.
 
 ## 2. Logique du jeu
 
@@ -234,7 +246,7 @@ classDiagram
 - **Énumérations** : `LevelState` (où en est la tentative), `DeathCause` (ce qui a tué le personnage) et
   `GameEnding` (la fin obtenue).
 - `GameSession.Restore` est **statique** (souligné) : on l'appelle sur la classe pour recréer une partie sauvegardée.
-  Elle est prête, mais pas encore utilisée car la sauvegarde des parties n'est pas faite.
+  Elle est prête, mais pas encore utilisée : les parties finies sont sauvegardées, mais on ne reprend pas une partie en cours.
 
 ## 3. Moteur de script
 
@@ -323,10 +335,12 @@ classDiagram
         +int Deaths
         +ScriptRunState State
         +ScriptCommand CurrentCommand
+        +PlayerProfile Profile
         +Run(string scriptText)
         +Stop()
         +Reset()
         +Update()
+        +SaveAbandonedGame()
         +DeathText(DeathCause cause)$ string
     }
 
@@ -356,3 +370,91 @@ classDiagram
 - `ScriptParser` lit le texte du joueur (XSD, puis DOM + XPath) et renvoie un `ScriptParseResult` :
   soit la liste des commandes, soit la liste des erreurs (`ScriptError`, avec le numéro de ligne).
 - `ScriptRunner` exécute les commandes une par une, à chaque frame, et indique le résultat dans `ScriptRunState`.
+
+## 4. Sauvegarde
+
+```mermaid
+classDiagram
+    direction TB
+
+    class SaveManager {
+        <<static>>
+        +IsValidName(string name)$ bool
+        +LoadOrCreate(string savesDir, string playerName)$ PlayerProfile
+        +Save(string savesDir, PlayerProfile profile)$
+        +ProfilePath(string savesDir, string playerName)$ string
+    }
+
+    class PlayerProfile {
+        +string Name
+        +DateTime Created
+        +PlayerStatistics Statistics
+        +List~int~ CompletedLevels
+        +List~GameRecord~ Games
+        +SavedGame SavedGame
+        +string FileName
+        +AddGame(GameRecord game)
+    }
+
+    class PlayerStatistics {
+        +int GamesPlayed
+        +int BestScore
+        +int TotalScore
+        +int TotalAttempts
+        +int TotalDeaths
+    }
+
+    class GameRecord {
+        +DateTime Date
+        +int Score
+        +GameResult Result
+        +GameEnding Ending
+        +bool GeneratorDestroyed
+        +int Attempts
+        +int Deaths
+    }
+
+    class SavedGame {
+        +DateTime Started
+        +int Level
+        +int Attempts
+        +string Script
+    }
+
+    class PlayerList {
+        +List~PlayerEntry~ Players
+    }
+
+    class PlayerEntry {
+        +string Name
+        +string File
+    }
+
+    class GameResult {
+        <<enumeration>>
+        Completed
+        Abandoned
+    }
+
+    class GameEnding {
+        <<enumeration>>
+        None
+        Good
+        Bad
+    }
+
+    PlayerProfile *-- "1" PlayerStatistics
+    PlayerProfile *-- "0..*" GameRecord
+    PlayerProfile *-- "0..1" SavedGame
+    PlayerList *-- "0..*" PlayerEntry
+    GameRecord --> GameResult
+    GameRecord --> GameEnding
+    SaveManager ..> PlayerProfile : lit / écrit
+    SaveManager ..> PlayerList : lit / écrit
+```
+
+- **Sérialisation** : `SaveManager` transforme un `PlayerProfile` en fichier XML (`Serialize`) et un fichier en `PlayerProfile` (`Deserialize`) avec `XmlSerializer`.
+  Les attributs C# (`[XmlRoot]`, `[XmlAttribute]`, `[XmlArray]`, `[XmlEnum]`) donnent le format exact de `Player.xsd`.
+- **Composition** : un profil possède ses statistiques, sa liste de parties et, parfois, une partie en cours.
+- **Énumérations** : `GameResult` (partie finie ou abandonnée) et `GameEnding` (la fin, reprise de la logique du jeu).
+- **Lecture seule** : `CompletedLevels`, `Games` et `Players` sont des listes sans `set` ; `FileName` est calculée et n'est pas sauvegardée.

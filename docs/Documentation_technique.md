@@ -17,12 +17,15 @@ Elle ne parle qu'au `GameController`.
 
 | Membre | Rôle |
 |---|---|
-| `Game1()` | Crée le `GameController` (qui charge le niveau) et choisit la taille de la fenêtre : niveau + panneau de 300 pixels. |
+| `Game1(string playerName = "Joueur")` | Crée le `GameController` (qui charge le niveau et le profil du joueur) et choisit la taille de la fenêtre : niveau + panneau de 300 pixels. Un nom invalide est remplacé par `Joueur`. |
 | `LoadContent()` | Charge les images et les polices de `Content`, et crée les trois boutons. |
 | `Update(GameTime)` | À chaque image : lit la souris et le clavier (Run / Entrée, Stop / S, Reset / R, Échap), puis appelle `GameController.Update()`. |
-| `Draw(GameTime)` | Dessine le fond, les tuiles, la sortie, le générateur, les pièges, la créature, le personnage, puis le titre (WASTED, BONNE FIN...) et le panneau. |
+| `Draw(GameTime)` | Dessine le fond, les tuiles, la sortie, le générateur, les pièges, la créature, le personnage, puis le titre (WASTED, BONNE FIN...) et le panneau (avec le joueur et son record). |
+| `OnExiting(object, ExitingEventArgs)` | Quand la fenêtre se ferme : demande au contrôleur d'enregistrer la partie si elle est abandonnée. |
 
 Le script joué est `Data/Scripts/example.xml`. Il est relu à chaque clic sur Run.
+Les profils sont enregistrés dans `Data/Saves` : celui du projet si on lance le jeu depuis le dossier `Scriptformer`, sinon celui copié à côté de l'exécutable.
+Le nom du joueur vient de la ligne de commande (`Platforms/DesktopVK/Program.cs`).
 Petite astuce dans `Update` : on change la taille de la fenêtre d'un pixel puis on la remet, pendant les premières images.
 Sans ça, la version Vulkan de MonoGame garde une image de 800 × 480 étirée dans la fenêtre.
 
@@ -56,11 +59,13 @@ Le chef d'orchestre du jeu : il relie le niveau, le moteur de script et la parti
 | `int Deaths` | Nombre de morts pendant la partie. |
 | `ScriptRunState State` | Où en est l'exécution du script (prêt, en cours, arrêté, résultat). |
 | `ScriptCommand CurrentCommand` | La commande en cours d'exécution (affichée dans le panneau), ou null. |
-| `GameController(string dataDir)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. |
+| `PlayerProfile Profile` | Le profil du joueur, sauvegardé à la fin de chaque partie (null si on ne sauvegarde pas, par exemple dans certains tests). |
+| `GameController(string dataDir, string savesDir = null, string playerName = null)` | Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu. Si savesDir et playerName sont donnés, charge (ou crée) le profil du joueur. |
 | `void Run(string scriptText)` | Bouton Run : vérifie le script puis le lance depuis le début du niveau. Refusé si la partie est finie. |
 | `void Stop()` | Bouton Stop : fige le niveau. |
 | `void Reset()` | Bouton Reset : remet le niveau à son état de départ. Si la partie est finie, commence une nouvelle partie (score à 0). |
-| `void Update()` | À appeler une fois par image : fait avancer le script, annonce la destruction du générateur et traite le résultat (mort, sortie...). |
+| `void Update()` | À appeler une fois par image : fait avancer le script, annonce la destruction du générateur et traite le résultat (mort, sortie...). À la fin de la partie, ajoute la partie au profil et l'enregistre. |
+| `void SaveAbandonedGame()` | À appeler quand le joueur quitte : si une partie est commencée et pas finie, elle est enregistrée comme abandonnée. |
 | `string DeathText(DeathCause cause)` | *Statique.* La phrase qui explique la mort (pics, créature, piège électrique, chute). |
 
 ## Logique du jeu (Source/Gameplay)
@@ -225,7 +230,7 @@ La sortie : la toucher vivant termine immédiatement le niveau (cf. spécificati
 
 ### GameEnding  (énumération, `Gameplay/GameSession.cs`)
 
-La fin obtenue quand la partie est terminée (None tant qu'elle ne l'est pas).
+La fin obtenue quand la partie est terminée (None tant qu'elle ne l'est pas). Les attributs `[XmlEnum]` donnent le nom écrit dans les profils : `none`, `good`, `bad`.
 
 Valeurs : `None`, `Good` (tous les générateurs ont été détruits), `Bad` (au moins un générateur est resté intact)
 
@@ -250,7 +255,7 @@ Une partie : l'enchaînement des niveaux, le score et la fin obtenue. Ne lit et 
 | `IReadOnlyList<int> LevelsWithDestroyedGenerator` | Numéros des niveaux terminés dont le générateur a été détruit. |
 | `bool IsGeneratorDestroyed(int levelNumber)` | Vrai si le générateur du niveau levelNumber (à partir de 1) a été détruit. |
 | `int CompleteCurrentLevel(bool generatorDestroyed)` | À appeler quand la sortie du niveau en cours est atteinte. Retient l'état du générateur, passe au niveau suivant et renvoie les points gagnés. |
-| `GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)` | Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours. Refuse une sauvegarde incohérente. Pas encore utilisée (pas de sauvegarde dans le jeu). |
+| `GameSession Restore(int currentLevelNumber, IEnumerable<int> levelsWithDestroyedGenerator)` | Recrée une partie à partir d'une sauvegarde. La partie reprendra au DÉBUT du niveau en cours. Refuse une sauvegarde incohérente. Pas encore utilisée (le jeu ne reprend pas une partie en cours). |
 
 ## Moteur de script (Source/Scripting)
 
@@ -431,12 +436,59 @@ Ces classes ne contiennent que des données lues dans les fichiers XML (pas de r
 | `HazardType` (énumération) | `Electronic`. |
 | `TileCollision` (énumération) | `None`, `Solid`, `Lethal`. |
 
+## Sauvegarde des profils (Source/Saving)
+
+Les profils sont lus et écrits avec `XmlSerializer` (sérialisation C#). Les fichiers respectent `Player.xsd` et `Players.xsd`.
+
+### PlayerProfile  (classe, `Saving/PlayerProfile.cs`)
+
+Le profil d'un joueur, enregistré dans `Data/Saves/Players/<nom>.xml` (élément racine `<player>`).
+
+| Membre | Rôle |
+|---|---|
+| `string Namespace` | Constante : le namespace des fichiers joueurs, `http://www.example.org/player`. |
+| `string Name` | Nom du joueur (attribut `name`), sert aussi de nom de fichier. |
+| `DateTime Created` | Date de création du profil (attribut `created`, sans l'heure). |
+| `PlayerStatistics Statistics` | Les statistiques (élément `statistics`). |
+| `List<int> CompletedLevels` | *Lecture seule.* Numéros des niveaux terminés (élément `completedLevels`). |
+| `List<GameRecord> Games` | *Lecture seule.* Toutes les parties (élément `games`). |
+| `SavedGame SavedGame` | Une partie en cours (facultatif). Lue si elle existe, jamais écrite par le jeu. |
+| `string FileName` | *Lecture seule, non sauvegardée (`[XmlIgnore]`).* Nom du fichier : `<nom>.xml`. |
+| `void AddGame(GameRecord game)` | Ajoute une partie et met à jour les statistiques et les niveaux terminés. |
+
+### PlayerStatistics, GameRecord, SavedGame  (classes, `Saving/PlayerProfile.cs`)
+
+| Classe | Contenu |
+|---|---|
+| `PlayerStatistics` | `GamesPlayed`, `BestScore`, `TotalScore`, `TotalAttempts`, `TotalDeaths` (attributs de `<statistics>`). |
+| `GameRecord` | une partie : `Date`, `Score`, `Result` (`GameResult`), `Ending` (`GameEnding`), `GeneratorDestroyed`, `Attempts`, `Deaths`. |
+| `SavedGame` | une partie en cours : `Started`, `Level`, `Attempts`, `Script` (le texte du script). |
+
+### GameResult  (énumération, `Saving/PlayerProfile.cs`)
+
+Comment une partie s'est terminée. Valeurs : `Completed` (écrit `completed` : sortie atteinte), `Abandoned` (écrit `abandoned` : le joueur a quitté avant la fin).
+
+### PlayerList, PlayerEntry  (classes, `Saving/PlayerProfile.cs`)
+
+La liste des joueurs, `Data/Saves/players.xml` (élément racine `<players>`). `PlayerList.Players` est une liste en lecture seule de `PlayerEntry` (`Name`, `File` : chemin du fichier du joueur, par exemple `Players/Yahia.xml`).
+
+### SaveManager  (classe statique, `Saving/SaveManager.cs`)
+
+Lit et écrit les profils avec `XmlSerializer`.
+
+| Membre | Rôle |
+|---|---|
+| `bool IsValidName(string name)` | Vrai si le nom respecte `Player.xsd` : 1 à 20 lettres, chiffres, `-` ou `_`. |
+| `PlayerProfile LoadOrCreate(string savesDir, string playerName)` | Désérialise le profil du joueur s'il existe, sinon crée un profil vide (date du jour). Erreur si le nom est invalide. |
+| `void Save(string savesDir, PlayerProfile profile)` | Sérialise le profil dans `Players/<nom>.xml`, puis ajoute le joueur dans `players.xml` s'il n'y est pas. |
+| `string ProfilePath(string savesDir, string playerName)` | Chemin du fichier d'un joueur. |
+
 ## Programmes annexes (Tools)
 
 Ce sont des programmes console, sans MonoGame. On les lance depuis le dossier `Scriptformer`.
 
 | Programme | Fichier | Rôle |
 |---|---|---|
-| `ConsoleTests` | `Tools/ConsoleTests/Program.cs` | Programme sans graphiques : charge le vrai niveau, fait bouger le personnage, teste la créature, le générateur, le moteur de script, le score et une partie complète. Affiche OK ou ERREUR pour chacun des 25 tests. |
+| `ConsoleTests` | `Tools/ConsoleTests/Program.cs` | Programme sans graphiques : charge le vrai niveau, fait bouger le personnage, teste la créature, le générateur, le moteur de script, le score et une partie complète. Teste aussi la sauvegarde (lecture d'un profil, écriture puis relecture, validation avec `Player.xsd`, partie finie et partie abandonnée). Affiche OK ou ERREUR pour chacun des 34 tests. |
 | `XmlValidator` | `Tools/XmlValidator/Program.cs` | Vérifie tous les schémas, puis valide chaque fichier XML de `Data` avec le schéma qui a le même namespace. |
-| `ReportBuilder` | `Tools/ReportBuilder/Program.cs` | Applique les trois feuilles XSLT : `games.xml`, la page des meilleurs scores et une page HTML par joueur. |
+| `ReportBuilder` | `Tools/ReportBuilder/Program.cs` | Applique les trois feuilles XSLT : `games.xml`, la page des meilleurs scores et une page HTML par joueur. La liste des joueurs est lue dans `players.xml` avec DOM + XPath. |

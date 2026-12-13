@@ -10,6 +10,7 @@ sequenceDiagram
     participant Runner as ScriptRunner
     participant World as GameWorld
     participant Session as GameSession
+    participant Save as SaveManager
 
     Game1->>GC: Update()
     GC->>Runner: Update()
@@ -28,7 +29,9 @@ sequenceDiagram
         Runner-->>GC: LevelCompleted
         GC->>Session: CompleteCurrentLevel(générateur détruit ?)
         Session-->>GC: points gagnés et fin (bonne ou mauvaise)
-        GC-->>Game1: message de fin
+        GC->>GC: ajoute la partie au profil du joueur
+        GC->>Save: Save(profil) (XmlSerializer)
+        GC-->>Game1: message de fin + "partie enregistrée"
         Game1-->>Joueur: titre BONNE FIN ou MAUVAISE FIN
         Note over Joueur,Game1: Reset commence une nouvelle partie
     else Plus de commandes et sortie pas atteinte

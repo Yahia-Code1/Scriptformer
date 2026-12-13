@@ -18,10 +18,11 @@ sequenceDiagram
     RB->>RG: Transform(HighScores.xsl, games.xml, HighScores.html)
     RG->>XSLT: tri des parties par score décroissant
     XSLT-->>Files: Reports/HighScores.html
-    loop pour chaque joueur (Willy, Yahia)
+    RB->>Files: lit players.xml (DOM + XPath : /ps:players/ps:player)
+    loop pour chaque joueur de players.xml
         RB->>RG: Transform(PlayerPage.xsl, Players/nom.xml, Player_nom.html)
         XSLT-->>Files: Reports/Player_nom.html
     end
 ```
 
-Les fichiers joueurs (`Data/Saves/Players/*.xml`) sont des exemples écrits à la main : le jeu ne crée pas encore de profils et n'enregistre pas les parties.
+Les fichiers joueurs (`Data/Saves/Players/*.xml`) sont écrits par le jeu à la fin de chaque partie (voir `05_Sequence_Sauvegarde_Profil.md`). `Willy.xml` et `Yahia.xml` sont des exemples écrits à la main.

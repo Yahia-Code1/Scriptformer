@@ -50,7 +50,9 @@ Règles :
 La fenêtre a deux zones :
 
 - **À gauche :** le niveau.
-- **À droite :** un panneau avec le score, le nombre de tentatives et de morts, l'état du script, les boutons, un message et la commande en cours.
+- **À droite :** un panneau avec le score, le nombre de tentatives et de morts, l'état du script, les boutons, un message, la commande en cours, le nom du joueur et son record.
+
+Le nom du joueur est donné au lancement : `dotnet run --project Platforms/DesktopVK -- Yahia` (sans nom : `Joueur`).
 
 | Bouton | Touche | Action |
 |---|---|---|
@@ -89,7 +91,19 @@ Quand le personnage meurt, le script s'arrête. Le joueur corrige son script et 
 - Score maximum : **150 points**.
 - Générateur détruit : **bonne fin**. Générateur intact : **mauvaise fin**.
 
-## 8. Messages au joueur
+## 8. Profil et sauvegarde
+
+- Chaque joueur a un profil : `Data/Saves/Players/<nom>.xml` (schéma `Player.xsd`).
+- Le profil contient : le nom, la date de création, les statistiques (parties jouées, meilleur score, score total, tentatives, morts), les niveaux terminés et la liste des parties.
+- Au lancement, le profil est chargé ; s'il n'existe pas, il est créé.
+- Quand la sortie est atteinte (fin de partie), la partie est ajoutée au profil (date, score, résultat, fin, générateur détruit, tentatives, morts) et le profil est enregistré.
+- Si on ferme le jeu au milieu d'une partie commencée, elle est enregistrée comme **abandonnée** (score 0, pas de fin).
+- Le joueur est ajouté à `Data/Saves/players.xml`, qui sert aux rapports XSLT (liste des parties, meilleurs scores, page du joueur).
+- Lecture et écriture : **sérialisation C#** avec `XmlSerializer` (classes de `Source/Saving`).
+
+Pas fait : choisir son profil dans un menu, et reprendre une partie en cours au même endroit (l'élément `savedGame` est lu s'il existe, mais le jeu ne l'écrit pas).
+
+## 9. Messages au joueur
 
 Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau :
 
@@ -98,31 +112,32 @@ Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau 
 | démarrage du script | C'EST PARTI ! | numéro de la tentative et nombre de commandes |
 | générateur détruit | — | les pièges électriques sont coupés |
 | mort | WASTED | la cause : pics, créature ou piège électrique |
-| sortie avec générateur détruit | BONNE FIN | +150 points |
-| sortie sans générateur détruit | MAUVAISE FIN | +100 points, conseil pour la bonne fin |
+| sortie avec générateur détruit | BONNE FIN | +150 points, partie enregistrée dans le profil |
+| sortie sans générateur détruit | MAUVAISE FIN | +100 points, conseil pour la bonne fin, partie enregistrée |
 | script fini sans atteindre la sortie | SCRIPT TERMINÉ | ajouter des commandes |
 | bouton Stop | ARRÊTÉ | Run pour relancer, Reset pour recommencer |
 | script incorrect | SCRIPT REFUSÉ | l'erreur avec sa ligne |
 
-## 9. Graphismes
+## 10. Graphismes
 
 - Images en pixel art 16 × 16 affichées en 32 × 32 : personnage (debout et baissé), créature, sol, mur, plateforme, pics, piège (allumé / éteint), générateur (intact / cassé), porte de sortie, fond en briques.
 - Petits effets : la créature rebondit, le piège fait des étincelles, la sortie brille, le générateur cassé fume, le personnage devient rouge quand il meurt.
 
-## 10. Données XML et technologies
+## 11. Données XML et technologies
 
 Le détail (où et pourquoi) est dans `Technologies_XML.md`.
 
 | Technologie | Où | Pourquoi |
 |---|---|---|
-| XML | `Data/Levels`, `Data/Tiles`, `Data/Scripts`, `Data/Saves` | niveau, tuiles, scripts du joueur, exemples de joueurs et de parties |
+| XML | `Data/Levels`, `Data/Tiles`, `Data/Scripts`, `Data/Saves` | niveau, tuiles, scripts du joueur, profils des joueurs, liste des joueurs et des parties |
 | XSD | `Data/Schemas` (6 schémas) | vérifier les fichiers XML (niveau, tuiles, script, joueur, liste des joueurs, liste des parties) |
 | `XmlReader` | `LevelLoader`, `ScriptParser` | lire le niveau et le jeu de tuiles en les validant ; valider le script et noter les lignes |
-| DOM + XPath | `ScriptParser` | retrouver les commandes du script (`/sc:script/*`) et lire leurs attributs |
+| DOM + XPath | `ScriptParser`, outil `ReportBuilder` | retrouver les commandes du script (`/sc:script/*`) ; lire la liste des joueurs pour faire une page par joueur |
+| Sérialisation C# | `Source/Saving` (`SaveManager`, `PlayerProfile`) | charger et enregistrer les profils et la liste des joueurs avec `XmlSerializer` |
 | XSLT | `Data/Xslt` + `ReportGenerator` | page HTML d'un joueur, fichier XML de toutes les parties, page HTML des meilleurs scores |
 | Programme de validation | `Tools/XmlValidator` | vérifier tous les fichiers XML avec leur schéma |
 
-## 11. Ce qui est fait et ce qui manque
+## 12. Ce qui est fait et ce qui manque
 
 **Fait :**
 
@@ -131,15 +146,14 @@ Le détail (où et pourquoi) est dans `Technologies_XML.md`.
 - les boutons et les touches Run / Stop / Reset ;
 - les collisions, les pics, la créature, le piège électrique et le générateur ;
 - le score, les messages et les deux fins ;
+- les profils des joueurs et la sauvegarde des parties finies ou abandonnées (sérialisation C#) ;
 - les outils : tests console, validation XML, rapports XSLT.
 
 **Pas fait (prévu au départ) :**
 
 - trois niveaux (il n'y en a qu'un) ;
 - un éditeur de script dans la fenêtre ;
-- un menu principal, un écran de profil et un écran de résultats séparé ;
-- la création et le choix d'un profil joueur ;
-- la sauvegarde automatique, le chargement d'une partie et l'historique écrit par le jeu ;
-- la sérialisation C# d'objets du jeu.
+- un menu principal, un écran pour choisir son profil et un écran de résultats séparé (le nom du joueur est donné au lancement) ;
+- la reprise d'une partie en cours au même endroit.
 
-Les fichiers de `Data/Saves` (joueurs et parties) sont des **exemples écrits à la main**. Ils servent à tester les schémas et les feuilles XSLT, mais le jeu ne les lit pas et ne les écrit pas.
+Les profils `Willy` et `Yahia` de `Data/Saves` sont des **exemples écrits à la main** (pour tester les schémas et les XSLT). Les autres profils sont écrits par le jeu.

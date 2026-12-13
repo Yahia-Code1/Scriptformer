@@ -1,28 +1,31 @@
 # Scriptformer — Architecture du logiciel
 
-**Version :** 1.1 (mise à jour pour décrire le code actuel)
+**Version :** 1.2 (mise à jour pour décrire le code actuel)
 
-Le jeu est découpé en cinq parties. Chaque partie a son dossier dans `Scriptformer/Source`.
+Le jeu est découpé en six parties. Chaque partie a son dossier dans `Scriptformer/Source`.
 
 ## 1. Interface (MonoGame)
 
-Dossiers : `Source/Game1.cs`, `Source/UI/Button.cs`
+Dossiers : `Source/Game1.cs`, `Source/UI/Button.cs`, `Platforms/DesktopVK/Program.cs`
 
+- `Program.cs` lit le nom du joueur sur la ligne de commande et lance `Game1`.
 - Ouvre la fenêtre : le niveau à gauche, le panneau à droite.
 - Dessine le niveau avec les images de `Content/Assets`.
 - Gère les boutons Run, Stop, Reset (souris) et les touches Entrée, S, R.
 - Lit le fichier `Data/Scripts/example.xml` quand on clique sur Run.
-- Affiche le message, le score et un grand titre (WASTED, BONNE FIN...).
+- Affiche le message, le score, le joueur et son record, et un grand titre (WASTED, BONNE FIN...).
+- Quand la fenêtre se ferme, demande d'enregistrer la partie abandonnée.
 - Ne parle qu'au `GameController`.
 
 ## 2. Contrôleur
 
 Fichier : `Source/GameController.cs`
 
-- Fait le lien entre l'interface, le moteur de script et la logique du jeu.
+- Fait le lien entre l'interface, le moteur de script, la logique du jeu et la sauvegarde.
 - `Run(texte)` : vérifie le script et le lance. `Stop()`, `Reset()` : les deux autres boutons.
 - `Update()` : appelé à chaque image, fait avancer le script.
 - Prépare le texte du message pour le joueur et compte les tentatives et les morts.
+- Charge le profil du joueur au démarrage et l'enregistre à la fin de chaque partie.
 
 ## 3. Moteur de script
 
@@ -41,13 +44,21 @@ Dossier : `Source/Gameplay`
 - `Creature`, `Hazard`, `Generator`, `Exit`, `TileGrid` : les éléments du niveau.
 - `GameSession` : le score et la fin obtenue.
 
-## 5. Données et rapports
+## 5. Chargement du niveau et rapports
 
 Dossiers : `Source/Loaders`, `Source/Models`, `Source/Reporting`, `Data`
 
 - `LevelLoader` : lit le niveau et le jeu de tuiles avec `XmlReader`, après validation XSD, et remplit les classes de `Source/Models`.
 - `ReportGenerator` : applique une feuille XSLT (utilisé par l'outil `ReportBuilder`).
 - `Data` : tous les fichiers XML, XSD et XSLT.
+
+## 6. Sauvegarde des profils
+
+Dossier : `Source/Saving`
+
+- `PlayerProfile` : le profil d'un joueur (statistiques, niveaux terminés, liste des parties).
+- `SaveManager` : charge et enregistre les profils avec `XmlSerializer`, et tient à jour `Data/Saves/players.xml`.
+- Les fichiers écrits respectent `Player.xsd` et `Players.xsd`, donc le programme de validation et les feuilles XSLT marchent dessus.
 
 ## Schéma
 
@@ -60,7 +71,9 @@ flowchart TD
     SE["Moteur de script<br/>ScriptParser + ScriptRunner"]
     GL["Logique du jeu<br/>GameWorld, Player, GameSession"]
     LL["Chargement du niveau<br/>LevelLoader"]
+    SV["Sauvegarde<br/>SaveManager + PlayerProfile"]
     XML["Data : niveau, tuiles, schémas XSD"]
+    SAV["Data/Saves : profils, players.xml"]
 
     J -->|"écrit le script"| F
     J -->|"clique Run / Stop / Reset"| UI
@@ -73,6 +86,8 @@ flowchart TD
     LL -->|"LevelData"| GL
     GL -->|"état du niveau"| UI
     GC -->|"message, score"| UI
+    GC -->|"charge / enregistre le profil"| SV
+    SV -->|"XmlSerializer"| SAV
 ```
 
 ## Les programmes annexes
@@ -81,17 +96,19 @@ Ils sont dans `Tools` et n'utilisent pas MonoGame.
 
 ```mermaid
 flowchart LR
-    CT["ConsoleTests"] -->|"joue le niveau sans graphiques"| GC2["GameController, GameWorld, ScriptParser"]
+    CT["ConsoleTests"] -->|"joue le niveau et teste la sauvegarde"| GC2["GameController, GameWorld, ScriptParser, SaveManager"]
     XV["XmlValidator"] -->|"vérifie chaque fichier avec son XSD"| D["Data/*.xml"]
     RB["ReportBuilder"] -->|"XSLT"| R["games.xml + pages HTML"]
 ```
 
 | Programme | Rôle |
 |---|---|
-| `ConsoleTests` | 25 tests du jeu et du moteur de script, avec affichage OK / ERREUR |
+| `ConsoleTests` | 34 tests du jeu, du moteur de script et de la sauvegarde, avec affichage OK / ERREUR |
 | `XmlValidator` | trouve le bon schéma grâce au namespace de chaque fichier et le valide |
-| `ReportBuilder` | `players.xml` → `games.xml` → page des meilleurs scores, et une page par joueur |
+| `ReportBuilder` | `players.xml` → `games.xml` → page des meilleurs scores, et une page par joueur (liste lue avec DOM + XPath) |
 
 ## Ce qui n'existe pas encore
 
-La partie « gestion des données » prévue au départ n'est pas faite : pas de profils, pas de sauvegarde ni de chargement de partie, pas d'historique écrit par le jeu, pas de sérialisation C#. La méthode `GameSession.Restore` existe mais n'est appelée nulle part.
+- Pas de menu ni d'écran pour choisir son profil : le nom est donné au lancement.
+- Pas de reprise d'une partie en cours : l'élément `savedGame` des profils est lu, mais le jeu ne l'écrit pas, et la méthode `GameSession.Restore` n'est appelée nulle part.
+- Un seul niveau.

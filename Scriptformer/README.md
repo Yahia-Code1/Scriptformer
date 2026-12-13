@@ -4,7 +4,7 @@ Jeu de plateforme 2D en C# avec MonoGame, fait pour l'UE **Technologies XML** (L
 
 On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses actions dans un fichier **XML**, puis on lance le script et on regarde si le personnage arrive à la sortie sans mourir.
 
-**Équipe :** Wilkens Colin, Yahia Missouni, Doria
+**Équipe :** Wilkens Colin, Yahia Missouni, Dariya Baissaldina
 
 ## Prérequis
 
@@ -20,8 +20,10 @@ Toutes les commandes se lancent depuis le dossier `Scriptformer` (celui qui cont
 
 ```
 dotnet build
-dotnet run --project Platforms/DesktopVK
+dotnet run --project Platforms/DesktopVK -- Yahia
 ```
+
+`Yahia` est le nom du joueur (lettres, chiffres, `-` et `_`, 20 au maximum). Sans nom, le joueur s'appelle `Joueur`.
 
 ## Jouer
 
@@ -39,7 +41,15 @@ dotnet run --project Platforms/DesktopVK
 
 Une solution du niveau est donnée dans `Data/Scripts/solution.xml` (copier son contenu dans `example.xml`).
 
-Remarque : depuis Rider, le jeu lit la copie de `example.xml` qui se trouve dans `Platforms/DesktopVK/bin/Debug/net10.0/Data/Scripts/`.
+Remarque : depuis Rider, le jeu lit la copie de `example.xml` qui se trouve dans `Platforms/DesktopVK/bin/Debug/net10.0/Data/Scripts/` (et sauvegarde les profils dans ce dossier `bin`).
+
+## Profils et sauvegarde
+
+- Au lancement, le jeu charge le profil du joueur (`Data/Saves/Players/<nom>.xml`) ou en crée un nouveau.
+- À la fin d'une partie (sortie atteinte), la partie est ajoutée au profil et le profil est enregistré.
+- Si on ferme le jeu au milieu d'une partie déjà commencée, elle est enregistrée comme **abandonnée**.
+- Le joueur est ajouté dans `Data/Saves/players.xml`, donc l'outil de rapports XSLT le prend en compte.
+- L'écriture et la lecture se font avec la **sérialisation C#** (`XmlSerializer`), voir `Source/Saving`.
 
 ## Écrire un script
 
@@ -69,9 +79,9 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 
 | Outil | Commande | Rôle |
 |---|---|---|
-| Tests console | `dotnet run --project Tools/ConsoleTests` | fait jouer le jeu et le moteur de script sans MonoGame et affiche OK / ERREUR pour chaque test |
+| Tests console | `dotnet run --project Tools/ConsoleTests` | fait jouer le jeu, le moteur de script et la sauvegarde sans MonoGame et affiche OK / ERREUR pour chacun des 34 tests |
 | Validation XML | `dotnet run --project Tools/XmlValidator` | vérifie que tous les fichiers XML de `Data` respectent leur schéma XSD |
-| Rapports XSLT | `dotnet run --project Tools/ReportBuilder` | crée `Data/Saves/games.xml` et les pages HTML du dossier `Reports/` |
+| Rapports XSLT | `dotnet run --project Tools/ReportBuilder` | crée `Data/Saves/games.xml`, la page des meilleurs scores et une page HTML par joueur de `players.xml` (dossier `Reports/`) |
 
 ## Organisation des dossiers
 
@@ -79,24 +89,25 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 |---|---|
 | `Source/Game1.cs` | la fenêtre MonoGame : dessin du niveau, panneau, boutons |
 | `Source/UI` | la classe `Button` |
-| `Source/GameController.cs` | le lien entre l'interface et le jeu (Run, Stop, Reset, messages) |
+| `Source/GameController.cs` | le lien entre l'interface et le jeu (Run, Stop, Reset, messages, sauvegarde) |
 | `Source/Gameplay` | les règles du jeu : grille, personnage, créature, pièges, générateur, sortie, partie |
 | `Source/Scripting` | le moteur de script : lecture (XSD + DOM/XPath), commandes, exécution |
 | `Source/Loaders`, `Source/Models` | lecture du niveau avec `XmlReader` et classes de données |
+| `Source/Saving` | les profils des joueurs et leur sérialisation (`XmlSerializer`) |
 | `Source/Reporting` | application des feuilles XSLT |
 | `Data/Levels`, `Data/Tiles` | le niveau et le jeu de tuiles (XML) |
 | `Data/Schemas` | les schémas XSD |
 | `Data/Scripts` | le script joué (`example.xml`) et une solution |
-| `Data/Saves` | des fichiers joueurs d'exemple et la liste des parties |
+| `Data/Saves` | les profils des joueurs, la liste des joueurs et la liste des parties |
 | `Data/Xslt` | les trois feuilles XSLT |
 | `Content/Assets` | les images (pixel art 16x16) et les polices |
 | `Tools` | les programmes annexes |
 
 ## Ce qui marche / ce qui manque
 
-**Fait :** un niveau jouable du début à la fin, les 7 commandes, la vérification du script (XSD), les boutons Run / Stop / Reset, le score et les deux fins, les outils de test, de validation et de rapports.
+**Fait :** un niveau jouable du début à la fin, les 7 commandes, la vérification du script (XSD), les boutons Run / Stop / Reset, le score et les deux fins, les profils des joueurs et la sauvegarde des parties (sérialisation C#), les outils de test, de validation et de rapports.
 
-**Pas fait :** un seul niveau au lieu de trois, pas d'éditeur de script dans la fenêtre (on modifie un fichier), pas de menu ni d'écran de profil, pas de sauvegarde automatique des parties, pas de sérialisation C#. Les fichiers de `Data/Saves` sont des exemples écrits à la main.
+**Pas fait :** un seul niveau au lieu de trois, pas d'éditeur de script dans la fenêtre (on modifie un fichier), pas de menu ni d'écran pour choisir son profil (le nom est donné au lancement), pas de reprise d'une partie en cours (`savedGame` est lu mais jamais écrit). Les profils `Willy` et `Yahia` sont des exemples écrits à la main.
 
 ## Documentation
 
@@ -108,5 +119,6 @@ Dans le dossier `docs` à la racine du dépôt :
 - `Technologies_XML.md` : où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath et XSLT ;
 - `01_…`, `02_…`, `03_…` : les diagrammes de séquence ;
 - `04_Diagramme_Fonctionnel.md` : le déroulement d'une partie ;
+- `05_Sequence_Sauvegarde_Profil.md` : le chargement et la sauvegarde du profil ;
 - `ClassDiagram_Gameplay_Scripting.md` (et ses images) : le diagramme de classes ;
 - `Documentation_technique.md` : les classes et les méthodes.
