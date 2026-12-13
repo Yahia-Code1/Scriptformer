@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Scriptformer.Gameplay;
 using Scriptformer.Loaders;
 using Scriptformer.Models;
+using Scriptformer.Saving;
 using Scriptformer.Scripting;
 
 namespace Scriptformer;
@@ -21,6 +23,7 @@ public class GameController
     private readonly ScriptRunner _runner;
     private bool _resultHandled;      // pour ne traiter le résultat d'une tentative qu'une seule fois
     private bool _generatorWasDestroyed;  // pour annoncer une seule fois la destruction du générateur
+    private readonly string _savesDir;    // dossier Data/Saves (null : pas de sauvegarde)
 
     /// <summary>La partie en cours : niveau, score et fin obtenue.</summary>
     public GameSession Session { get; private set; }
@@ -44,8 +47,14 @@ public class GameController
     /// <summary>La commande en cours d'exécution (affichée dans le panneau), ou null.</summary>
     public ScriptCommand CurrentCommand => _runner.CurrentCommand;
 
-    /// <summary>Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu.</summary>
-    public GameController(string dataDir)
+    /// <summary>Le profil du joueur, sauvegardé à la fin de chaque partie (null si on ne sauvegarde pas).</summary>
+    public PlayerProfile Profile { get; }
+
+    /// <summary>
+    /// Crée la partie, charge le niveau (LevelLoader) et prépare le moteur de script. dataDir est le dossier Data du jeu.
+    /// Si savesDir et playerName sont donnés, le profil du joueur est chargé (ou créé) et les parties seront sauvegardées.
+    /// </summary>
+    public GameController(string dataDir, string savesDir = null, string playerName = null)
     {
         string schemas = Path.Combine(dataDir, "Schemas");
 
@@ -60,6 +69,13 @@ public class GameController
         // 3. Le moteur de script
         _parser = new ScriptParser(Path.Combine(schemas, "Script.xsd"));
         _runner = new ScriptRunner(World);
+
+        // 4. Le profil du joueur (XmlSerializer)
+        if (savesDir != null && playerName != null)
+        {
+            _savesDir = savesDir;
+            Profile = SaveManager.LoadOrCreate(savesDir, playerName);
+        }
 
         Message = "Bienvenue ! Écris ton script dans Data/Scripts/example.xml puis clique sur Run.";
     }
@@ -156,6 +172,8 @@ public class GameController
                 else
                     Message = "MAUVAISE FIN... Tu es sorti, mais le générateur fonctionne toujours : +" + points
                               + " points. Détruis-le avec <interact/> pour la bonne fin. Clique sur Reset pour rejouer.";
+                if (Session.IsFinished && Profile != null)
+                    Message += "\n" + SaveGame(GameResult.Completed);
                 break;
 
             case ScriptRunState.PlayerDied:
@@ -166,6 +184,47 @@ public class GameController
             case ScriptRunState.ScriptEndedWithoutExit:
                 Message = "Le script est fini, mais la sortie n'est pas atteinte. Ajoute des commandes puis clique sur Run.";
                 break;
+        }
+    }
+
+    /// <summary>
+    /// À appeler quand le joueur quitte le jeu : une partie commencée mais pas finie
+    /// est enregistrée comme abandonnée.
+    /// </summary>
+    public void SaveAbandonedGame()
+    {
+        if (Profile != null && !Session.IsFinished && Attempts > 0)
+            SaveGame(GameResult.Abandoned);
+    }
+
+    // Ajoute la partie au profil, puis écrit le profil (XmlSerializer). Renvoie un message pour le joueur.
+    private string SaveGame(GameResult result)
+    {
+        if (Profile == null) return "";
+
+        // la date sans les millisecondes : 2026-12-13T05:01:15
+        DateTime now = DateTime.Now;
+        var game = new GameRecord
+        {
+            Date = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second),
+            Score = Session.Score,
+            Result = result,
+            Ending = Session.Ending,
+            GeneratorDestroyed = Session.DestroyedGeneratorCount > 0,
+            Attempts = Attempts,
+            Deaths = Deaths
+        };
+        Profile.AddGame(game);
+
+        try
+        {
+            SaveManager.Save(_savesDir, Profile);
+            return "Partie enregistrée dans le profil de " + Profile.Name + ".";
+        }
+        catch (Exception e)
+        {
+            // une sauvegarde ratée ne doit pas faire planter le jeu
+            return "Sauvegarde impossible : " + e.Message;
         }
     }
 

@@ -15,6 +15,7 @@
     <Compile Include="..\..\Source\Loaders\*.cs" />
     <Compile Include="..\..\Source\Gameplay\*.cs" />
     <Compile Include="..\..\Source\Scripting\*.cs" />
+    <Compile Include="..\..\Source\Saving\*.cs" />
     <Compile Include="..\..\Source\GameController.cs" />
   </ItemGroup>
 </Project>

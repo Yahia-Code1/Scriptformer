@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Xml;
 using Scriptformer.Reporting;
 
 // Génère les 3 rapports XSLT.
@@ -17,8 +18,16 @@ Console.WriteLine("généré : Data/Saves/games.xml");
 ReportGenerator.Transform(xslt + "HighScores.xsl", saves + "games.xml", "Reports/HighScores.html");
 Console.WriteLine("généré : Reports/HighScores.html");
 
-// XSLT 1 : une page par joueur
-ReportGenerator.Transform(xslt + "PlayerPage.xsl", saves + "Players/Willy.xml", "Reports/Player_Willy.html");
-Console.WriteLine("généré : Reports/Player_Willy.html");
-ReportGenerator.Transform(xslt + "PlayerPage.xsl", saves + "Players/Yahia.xml", "Reports/Player_Yahia.html");
-Console.WriteLine("généré : Reports/Player_Yahia.html");
+// XSLT 1 : une page par joueur. La liste des joueurs est lue dans players.xml avec DOM + XPath.
+XmlDocument players = new XmlDocument();
+players.Load(saves + "players.xml");
+XmlNamespaceManager ns = new XmlNamespaceManager(players.NameTable);
+ns.AddNamespace("ps", "http://www.example.org/players");
+
+foreach (XmlElement player in players.SelectNodes("/ps:players/ps:player", ns))
+{
+    string name = player.GetAttribute("name");
+    string file = player.GetAttribute("file");          // par exemple Players/Willy.xml
+    ReportGenerator.Transform(xslt + "PlayerPage.xsl", saves + file, "Reports/Player_" + name + ".html");
+    Console.WriteLine("généré : Reports/Player_" + name + ".html");
+}

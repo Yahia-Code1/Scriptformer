@@ -1,15 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Xml.Serialization;
 
 namespace Scriptformer.Gameplay;
 
-/// <summary>La fin obtenue quand la partie est terminée (None tant qu'elle ne l'est pas).</summary>
+/// <summary>
+/// La fin obtenue quand la partie est terminée (None tant qu'elle ne l'est pas).
+/// XmlEnum : le nom écrit dans les profils sauvegardés (none, good, bad), comme dans Player.xsd.
+/// </summary>
 public enum GameEnding
 {
-    None,
-    Good,   // tous les générateurs ont été détruits
-    Bad     // au moins un générateur est resté intact
+    [XmlEnum("none")] None,
+    [XmlEnum("good")] Good,   // tous les générateurs ont été détruits
+    [XmlEnum("bad")] Bad      // au moins un générateur est resté intact
 }
 
 /// <summary>

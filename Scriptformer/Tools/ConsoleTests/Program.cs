@@ -4,7 +4,10 @@ using Scriptformer;
 using Scriptformer.Gameplay;
 using Scriptformer.Loaders;
 using Scriptformer.Models;
+using Scriptformer.Saving;
 using Scriptformer.Scripting;
+using System.Xml;
+using System.Xml.Schema;
 
 // ===================================================================================
 //  Programme console de test (sans graphiques).
@@ -147,6 +150,7 @@ Check("la solution atteint la sortie avec le générateur détruit (150 points)"
 Console.WriteLine("8. Le contrôleur : une partie complète");
 // copie du dossier Data avec un niveau facile : générateur en x = 3, sortie en x = 5
 string easyData = Path.Combine(Path.GetTempPath(), "scriptformer_tests");
+if (Directory.Exists(easyData)) Directory.Delete(easyData, true);     // repartir d'une copie propre
 CopyDirectory(dataDir, easyData);
 string levelFile = Path.Combine(easyData, "Levels", "Level_01.xml");
 string text = File.ReadAllText(levelFile);
@@ -163,6 +167,47 @@ Check("générateur détruit puis sortie : partie gagnée, 150 points", controll
 Console.WriteLine("           message affiché : " + controller.Message);
 
 
+// ---------------------------------------------------------------- 9. La sérialisation (XmlSerializer)
+Console.WriteLine("9. La sérialisation des profils (XmlSerializer)");
+string testSaves = Path.Combine(easyData, "Saves");      // copie de Data/Saves : on peut écrire dedans
+
+// lire un profil écrit à la main (désérialisation)
+PlayerProfile willy = SaveManager.LoadOrCreate(Path.Combine(dataDir, "Saves"), "Willy");
+Check("lire Willy.xml : 3 parties, record 150, partie en cours", willy.Games.Count == 3 && willy.Statistics.BestScore == 150 && willy.SavedGame != null,
+      willy.Games.Count + " parties");
+Check("les énumérations sont relues (ending=\"bad\", result=\"abandoned\")",
+      willy.Games[0].Ending == GameEnding.Bad && willy.Games[1].Result == GameResult.Abandoned, "");
+
+// créer, enregistrer puis relire un profil
+PlayerProfile tester = SaveManager.LoadOrCreate(testSaves, "Testeur");
+Check("un nouveau joueur a un profil vide", tester.Games.Count == 0 && tester.Statistics.GamesPlayed == 0, "");
+tester.AddGame(new GameRecord { Date = new DateTime(2026, 12, 13, 10, 0, 0), Score = 150, Result = GameResult.Completed,
+                                Ending = GameEnding.Good, GeneratorDestroyed = true, Attempts = 3, Deaths = 2 });
+SaveManager.Save(testSaves, tester);
+PlayerProfile reloaded = SaveManager.LoadOrCreate(testSaves, "Testeur");
+Check("enregistrer puis relire : mêmes données", reloaded.Games.Count == 1 && reloaded.Games[0].Ending == GameEnding.Good
+      && reloaded.Statistics.BestScore == 150 && reloaded.Statistics.TotalDeaths == 2 && reloaded.CompletedLevels.Contains(1), "");
+Check("le fichier écrit respecte Player.xsd", ValidateFile(SaveManager.ProfilePath(testSaves, "Testeur"), "Player.xsd") == 0, "");
+Check("le joueur est ajouté dans players.xml (qui respecte Players.xsd)",
+      File.ReadAllText(Path.Combine(testSaves, "players.xml")).Contains("Players/Testeur.xml")
+      && ValidateFile(Path.Combine(testSaves, "players.xml"), "Players.xsd") == 0, "");
+Check("un nom avec un espace est refusé", !SaveManager.IsValidName("Mon Nom") && SaveManager.IsValidName("Yahia_2"), "");
+
+// le contrôleur enregistre la partie finie, puis une partie abandonnée
+GameController saving = new GameController(easyData, testSaves, "Testeur2");
+saving.Run(Script("<right distance=\"1\"/><interact/><right distance=\"3\"/>"));
+for (int i = 0; i < 600; i++) saving.Update();
+PlayerProfile saved = SaveManager.LoadOrCreate(testSaves, "Testeur2");
+Check("partie gagnée : enregistrée dans Testeur2.xml (150 points, bonne fin)",
+      saved.Games.Count == 1 && saved.Games[0].Score == 150 && saved.Games[0].Ending == GameEnding.Good, saving.Message);
+saving.Reset();                                          // nouvelle partie
+saving.Run(Script("<wait frames=\"5\"/>"));
+saving.SaveAbandonedGame();                              // le joueur quitte le jeu
+saved = SaveManager.LoadOrCreate(testSaves, "Testeur2");
+Check("quitter en cours de partie : partie abandonnée enregistrée",
+      saved.Games.Count == 2 && saved.Games[1].Result == GameResult.Abandoned && saved.Statistics.GamesPlayed == 2, "");
+
+
 // ---------------------------------------------------------------- Bilan
 Console.WriteLine();
 Console.WriteLine("Bilan : " + ok + " test(s) réussi(s), " + failed + " en erreur.");
@@ -170,6 +215,19 @@ return failed == 0 ? 0 : 1;
 
 
 // =================================================================== petits outils
+
+// Valide un fichier avec un schéma de Data/Schemas ; renvoie le nombre d'erreurs
+int ValidateFile(string xmlPath, string schemaFile)
+{
+    int errors = 0;
+    XmlReaderSettings settings = new XmlReaderSettings { ValidationType = ValidationType.Schema };
+    settings.Schemas.Add(null, Path.Combine(schemas, schemaFile));
+    settings.ValidationFlags |= XmlSchemaValidationFlags.ReportValidationWarnings;
+    settings.ValidationEventHandler += (_, e) => { errors++; Console.WriteLine("           " + e.Message); };
+    using XmlReader reader = XmlReader.Create(xmlPath, settings);
+    while (reader.Read()) { }
+    return errors;
+}
 
 // Entoure des commandes avec la balise <script> et son namespace
 string Script(string commands)

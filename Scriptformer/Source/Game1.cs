@@ -6,6 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Scriptformer.Gameplay;
 using Scriptformer.Models;
+using Scriptformer.Saving;
 using Scriptformer.Scripting;
 using Scriptformer.UI;
 
@@ -60,7 +61,8 @@ public class Game1 : Game
     private bool _playerFacingLeft;
     private float _lastPlayerX;
 
-    public Game1()
+    /// <summary>playerName : le profil à utiliser (donné sur la ligne de commande, "Joueur" par défaut).</summary>
+    public Game1(string playerName = "Joueur")
     {
         _graphics = new GraphicsDeviceManager(this);
 
@@ -82,12 +84,19 @@ public class Game1 : Game
         if (!File.Exists(_scriptPath))
             _scriptPath = Path.Combine(dataPath, "Scripts", "example.xml");
 
-        // 3. The controller loads the level (LevelLoader) and creates the game world.
-        _gameController = new GameController(dataPath);
+        // 3. The player profiles are saved in Data/Saves (the project's folder with "dotnet run", like the script).
+        string savesPath = Path.Combine("Data", "Saves");
+        if (!Directory.Exists(savesPath))
+            savesPath = Path.Combine(dataPath, "Saves");
+        if (!SaveManager.IsValidName(playerName))
+            playerName = "Joueur";
+
+        // 4. The controller loads the level (LevelLoader), the profile, and creates the game world.
+        _gameController = new GameController(dataPath, savesPath, playerName);
         _world = _gameController.World;
         _lastPlayerX = _world.Player.X;
 
-        // 4. Window size: the level, plus the panel on the right (see also the fix in Update).
+        // 5. Window size: the level, plus the panel on the right (see also the fix in Update).
         _graphics.PreferredBackBufferWidth = _world.Grid.Width * _world.Grid.TileSize + PanelWidth;
         _graphics.PreferredBackBufferHeight = _world.Grid.Height * _world.Grid.TileSize;
     }
@@ -96,13 +105,13 @@ public class Game1 : Game
     {
         int levelWidth = _world.Grid.Width * _world.Grid.TileSize;
 
-        // 5. The three buttons, side by side in the panel.
+        // 6. The three buttons, side by side in the panel.
         int buttonY = 150;
         _runButton = new Button(new Rectangle(levelWidth + 16, buttonY, 84, 38), "Run", new Color(46, 160, 90));
         _stopButton = new Button(new Rectangle(levelWidth + 108, buttonY, 84, 38), "Stop", new Color(200, 80, 60));
         _resetButton = new Button(new Rectangle(levelWidth + 200, buttonY, 84, 38), "Reset", new Color(70, 110, 200));
 
-        // 6. Load the images and the fonts.
+        // 7. Load the images and the fonts.
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _font = Content.Load<SpriteFont>("Font");
         _bigFont = Content.Load<SpriteFont>("BigFont");
@@ -462,14 +471,25 @@ public class Game1 : Game
         }
 
         // current command
-        _spriteBatch.DrawString(_font, "Commande en cours", new Vector2(left, 392), _gold);
+        _spriteBatch.DrawString(_font, "Commande en cours", new Vector2(left, 388), _gold);
         ScriptCommand command = _gameController.CurrentCommand;
         string commandText = command == null ? "(aucune)" : "ligne " + command.LineNumber + " : " + command;
-        _spriteBatch.DrawString(_font, commandText, new Vector2(left, 414), Color.Cyan);
+        _spriteBatch.DrawString(_font, commandText, new Vector2(left, 408), Color.Cyan);
 
-        // which file is played
+        // the player profile and the file that is played
+        PlayerProfile profile = _gameController.Profile;
+        if (profile != null)
+            _spriteBatch.DrawString(_font, "Joueur : " + profile.Name + "   (record : " + profile.Statistics.BestScore + ")",
+                new Vector2(left, 434), Color.LightGray);
         _spriteBatch.DrawString(_font, "Fichier joué : " + Path.GetFileName(_scriptPath),
-            new Vector2(left, 450), Color.Gray);
+            new Vector2(left, 456), Color.Gray);
+    }
+
+    // When the window closes: a game started but not finished is saved as abandoned.
+    protected override void OnExiting(object sender, ExitingEventArgs args)
+    {
+        _gameController.SaveAbandonedGame();
+        base.OnExiting(sender, args);
     }
 
     private static string StateText(ScriptRunState state)
