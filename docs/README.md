@@ -141,7 +141,7 @@ Les autres documents de ce dossier `docs` :
 | Document | Contenu |
 |---|---|
 | [Description_et_exigences.pdf](Description_et_exigences.pdf) | la consigne du projet (document du professeur) |
-| [Rapport_Scriptformer.docx](Rapport_Scriptformer.docx) | le rapport du projet |
+| [Rapport_Scriptformer.pdf](Rapport_Scriptformer.pdf) | le rapport du projet |
 | [Video.mp4](Video.mp4) | la vidéo de présentation du jeu (1 min 48 s) |
 | [Fiche_signaletique.pdf](Fiche_signaletique.pdf) | la fiche signalétique du jeu, avec les auteurs |
 | [Cahier_des_charges.md](Cahier_des_charges.md) | ce que fait le jeu (cahier des charges mis à jour) |

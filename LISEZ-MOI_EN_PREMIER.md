@@ -27,7 +27,7 @@ git clone https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer.git
 | Vidéo de présentation (moins de 2 minutes) | [docs/Video.mp4](docs/Video.mp4) (1 min 48 s) |
 | Lien vers le dépôt | le dépôt GitLab de l'université, voir le lien en haut de ce fichier |
 
-En plus : le **rapport de projet** [docs/Rapport_Scriptformer.docx](docs/Rapport_Scriptformer.docx) explique le jeu, l'architecture, les choix faits et ce qui n'a pas été réalisé.
+En plus : le **rapport de projet** [docs/Rapport_Scriptformer.pdf](docs/Rapport_Scriptformer.pdf) explique le jeu, l'architecture, les choix faits et ce qui n'a pas été réalisé.
 La liste de tous les documents est dans [docs/README.md](docs/README.md).
 
 ## Lancer le jeu
@@ -48,5 +48,5 @@ Pour jouer : écrire son script dans `Scriptformer/Data/Scripts/example.xml`, pu
 | Dossier | Contenu |
 |---|---|
 | `Scriptformer` | le code, les données XML et les outils |
-| `docs` | toute la documentation, le rapport (`Rapport_Scriptformer.docx`) et la vidéo de présentation (`Video.mp4`) |
+| `docs` | toute la documentation, le rapport (`Rapport_Scriptformer.pdf`) et la vidéo de présentation (`Video.mp4`) |
 | `docs/Diagrammes` | les diagrammes UML (classes et séquences) et le diagramme fonctionnel |
