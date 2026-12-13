@@ -34,12 +34,12 @@ internal static class Program
         Console.WriteLine($"Schémas : {schemaDir}");
         Console.WriteLine();
 
-        // ---------- 1. Les schémas ----------
+        // 1. Les schémas
         Console.WriteLine("== Schémas XSD ==");
         Dictionary<string, string> schemaByNamespace = LoadSchemas(schemaDir, out int badSchemas);
         Console.WriteLine();
 
-        // ---------- 2. Les documents ----------
+        // 2. Les documents
         Console.WriteLine("== Documents XML ==");
         List<string> files = CollectXmlFiles(args.Length > 0 ? args : new[] { dataDir });
         int valid = 0, invalid = 0;
@@ -60,7 +60,7 @@ internal static class Program
             }
         }
 
-        // ---------- 3. Le bilan ----------
+        // 3. Le bilan
         Console.WriteLine();
         Console.WriteLine($"Bilan : {valid} document(s) valide(s), {invalid} invalide(s), {badSchemas} schéma(s) incorrect(s).");
         return invalid == 0 && badSchemas == 0 ? 0 : 1;
@@ -161,7 +161,7 @@ internal static class Program
         return errors;
     }
 
-    // ================= Petits outils =================
+    // Petits outils
 
     /// <summary>Réglages sûrs : pas de DTD, pas de téléchargement de fichiers externes.</summary>
     private static XmlReaderSettings SafeSettings() => new()

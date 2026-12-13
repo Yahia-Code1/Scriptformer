@@ -9,13 +9,11 @@ using Scriptformer.Scripting;
 using System.Xml;
 using System.Xml.Schema;
 
-// ===================================================================================
-//  Programme console de test (sans graphiques).
-//  Il fait jouer le cœur du jeu et le moteur de script sur le vrai niveau,
-//  et affiche OK ou ERREUR pour chaque test.
+// Programme console de test (sans graphiques).
+// Il fait jouer le cœur du jeu et le moteur de script sur le vrai niveau,
+// et affiche OK ou ERREUR pour chaque test.
 //
-//  À lancer depuis le dossier Scriptformer :  dotnet run --project Tools/ConsoleTests
-// ===================================================================================
+// À lancer depuis le dossier Scriptformer :  dotnet run --project Tools/ConsoleTests
 
 int ok = 0;
 int failed = 0;
@@ -46,7 +44,7 @@ LevelLoader loader = new LevelLoader(Path.Combine(schemas, "Level.xsd"), Path.Co
 ScriptParser parser = new ScriptParser(Path.Combine(schemas, "Script.xsd"));
 
 
-// ---------------------------------------------------------------- 1. Le niveau
+// 1. Le niveau
 Console.WriteLine("1. Chargement du niveau (XmlReader + XSD)");
 var (level, tileset) = loader.Load(Path.Combine(dataDir, "Levels", "Level_01.xml"));
 GameWorld world = new GameWorld(level, tileset);
@@ -55,7 +53,7 @@ Check("il contient 1 créature et 1 piège", world.Creatures.Count == 1 && world
 Check("le personnage démarre en x = 1, posé au sol", world.Player.X == 1 && world.Player.IsOnGround, "x = " + world.Player.X);
 
 
-// ---------------------------------------------------------------- 2. Le personnage
+// 2. Le personnage
 Console.WriteLine("2. Le personnage");
 for (int i = 0; i < 15; i++)          // 15 frames de marche = 1 case (4 cases par seconde)
 {
@@ -79,7 +77,7 @@ world.PlayerCrouch();
 Check("baissé, il ne fait plus qu'une case de haut", world.Player.Height == 1, "hauteur = " + world.Player.Height);
 
 
-// ---------------------------------------------------------------- 3. La créature
+// 3. La créature
 Console.WriteLine("3. La créature");
 world.Reset();
 Creature creature = world.Creatures[0];
@@ -90,14 +88,14 @@ for (int i = 0; i < 180; i++) world.Update();     // encore 3 secondes : un alle
 Check("elle revient à sa place après un aller-retour (4 s)", MathF.Abs(creature.X - startX) < 0.01f, "x = " + creature.X);
 
 
-// ---------------------------------------------------------------- 4. Générateur et piège
+// 4. Générateur et piège
 Console.WriteLine("4. Le générateur et le piège électronique");
 world.Reset();
 Check("le piège est actif au départ", world.Hazards[0].IsActive, "");
 Check("interact de loin ne fait rien", world.PlayerInteract() == false && !world.Generator.IsDestroyed, "");
 
 
-// ---------------------------------------------------------------- 5. Le moteur de script
+// 5. Le moteur de script
 Console.WriteLine("5. Le moteur de script (XSD + DOM/XPath)");
 ScriptParseResult good = parser.Parse(File.ReadAllText(Path.Combine(dataDir, "Scripts", "example.xml")));
 Check("l'exemple de la spécification est valide (5 commandes)", good.IsValid && good.Commands.Count == 5, "");
@@ -127,7 +125,7 @@ RunToTheEnd(runner);
 Check("le même script donne exactement le même résultat", world.Frame == firstFrame, firstFrame + " / " + world.Frame);
 
 
-// ---------------------------------------------------------------- 6. La partie
+// 6. La partie
 Console.WriteLine("6. La partie (score et fin)");
 GameSession session = new GameSession();
 session.CompleteCurrentLevel(true);
@@ -137,7 +135,7 @@ session.CompleteCurrentLevel(false);
 Check("sortie sans le générateur = 100 points, mauvaise fin", session.Score == 100 && session.Ending == GameEnding.Bad, "score = " + session.Score);
 
 
-// ---------------------------------------------------------------- 7. Le vrai niveau peut être terminé
+// 7. Le vrai niveau peut être terminé
 Console.WriteLine("7. Le niveau 1 peut être terminé (Data/Scripts/solution.xml)");
 GameController realGame = new GameController(dataDir);
 realGame.Run(File.ReadAllText(Path.Combine(dataDir, "Scripts", "solution.xml")));
@@ -146,7 +144,7 @@ Check("la solution atteint la sortie avec le générateur détruit (150 points)"
       realGame.State == ScriptRunState.LevelCompleted && realGame.Session.Score == 150, realGame.Message);
 
 
-// ---------------------------------------------------------------- 8. Le contrôleur (une partie complète)
+// 8. Le contrôleur (une partie complète)
 Console.WriteLine("8. Le contrôleur : une partie complète");
 // copie du dossier Data avec un niveau facile : générateur en x = 3, sortie en x = 5
 string easyData = Path.Combine(Path.GetTempPath(), "scriptformer_tests");
@@ -167,7 +165,7 @@ Check("générateur détruit puis sortie : partie gagnée, 150 points", controll
 Console.WriteLine("           message affiché : " + controller.Message);
 
 
-// ---------------------------------------------------------------- 9. La sérialisation (XmlSerializer)
+// 9. La sérialisation (XmlSerializer)
 Console.WriteLine("9. La sérialisation des profils (XmlSerializer)");
 string testSaves = Path.Combine(easyData, "Saves");      // copie de Data/Saves : on peut écrire dedans
 
@@ -212,13 +210,13 @@ Check("quitter en cours de partie : partie abandonnée enregistrée",
       saved.Games.Count == 2 && saved.Games[1].Result == GameResult.Abandoned && saved.Statistics.GamesPlayed == 2, "");
 
 
-// ---------------------------------------------------------------- Bilan
+// Bilan
 Console.WriteLine();
 Console.WriteLine("Bilan : " + ok + " test(s) réussi(s), " + failed + " en erreur.");
 return failed == 0 ? 0 : 1;
 
 
-// =================================================================== petits outils
+// Petits outils
 
 // Valide un fichier avec un schéma de Data/Schemas ; renvoie le nombre d'erreurs
 int ValidateFile(string xmlPath, string schemaFile)

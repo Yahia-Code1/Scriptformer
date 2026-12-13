@@ -1,4 +1,4 @@
-# Diagramme de séquence 1 — Lancer un script
+# Diagramme de séquence 1 : lancer un script
 
 Le joueur a écrit son script dans `Data/Scripts/example.xml` et clique sur **Run** (ou appuie sur Entrée).
 

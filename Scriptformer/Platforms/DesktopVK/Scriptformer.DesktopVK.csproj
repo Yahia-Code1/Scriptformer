@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- App name, identity and version come from ..\..\Resources\Identity.props. -->
+  <!-- Version Vulkan du jeu. Le nom et la version viennent de Resources/Identity.props. -->
   <Import Project="..\..\Resources\Identity.props" />
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -34,7 +34,7 @@
     <PackageReference Include="MonoGame.Runtime.Linux.Vulkan" Version="3.8.6.1" />
   </ItemGroup>
   <Import Project="..\..\Content\BuildContent.targets" />
-  <!-- Generates Info.plist for a hand-packaged macOS .app bundle, when building for macOS. -->
+  <!-- Pour macOS : crée le fichier Info.plist. -->
   <Import Project="..\..\Resources\macOS\MacBundle.targets" Condition="$(RuntimeIdentifier.StartsWith('osx'))" />
   <ItemGroup>
     <Content Include="..\..\Data\**\*">

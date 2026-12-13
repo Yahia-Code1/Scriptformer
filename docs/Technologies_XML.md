@@ -1,4 +1,4 @@
-# Scriptformer — Où et pourquoi nous utilisons les technologies XML
+# Scriptformer : où et pourquoi nous utilisons les technologies XML
 
 Ce document répond à la consigne : expliquer où et dans quel but chaque technologie demandée est utilisée.
 Les chemins sont donnés depuis le dossier `Scriptformer`.
@@ -21,7 +21,7 @@ Il y a un schéma par type de fichier, dans `Data/Schemas`. Chaque schéma a son
 
 | Schéma | Ce qu'il vérifie (exemples) |
 |---|---|
-| `Level.xsd` | tailles positives, coordonnées non négatives, direction `left` / `right`, type de piège. Les types d'objets s'étendent les uns les autres (`extension`) : position → position avec id → objet avec taille → créature. |
+| `Level.xsd` | tailles positives, coordonnées non négatives, direction `left` / `right`, type de piège. Les types d'objets s'étendent les uns les autres (`extension`) : une position, puis une position avec un id, puis un objet avec une taille, puis une créature. |
 | `tileset.xsd` | id et nom de chaque tuile, collision `none` / `solid` / `lethal`. |
 | `Script.xsd` | les 7 commandes autorisées, `distance` entre 1 et 100, `frames` entre 1 et 3600. `MoveCommand` et `WaitCommand` étendent le type `Command`. |
 | `Player.xsd` | nom du joueur (lettres, chiffres, `-`, `_`), dates, score entre 0 et 150, résultat et fin en énumérations. Les profils écrits par le jeu respectent ce schéma (c'est vérifié par un test). |
@@ -71,7 +71,7 @@ Les feuilles sont dans `Data/Xslt`. Elles sont appliquées par `Source/Reporting
 | Où | Pourquoi |
 |---|---|
 | `Source/Saving/PlayerProfile.cs` | les classes sérialisées : `PlayerProfile`, `PlayerStatistics`, `GameRecord`, `SavedGame`, `PlayerList`, `PlayerEntry`. Des attributs `[XmlRoot]`, `[XmlAttribute]`, `[XmlArray]`, `[XmlEnum]`... indiquent comment écrire chaque donnée pour que le fichier respecte `Player.xsd`. |
-| `Source/Saving/SaveManager.cs` | `LoadOrCreate` : fichier → objet (`Deserialize`) ; `Save` : objet → fichier (`Serialize`), puis mise à jour de `players.xml`. |
+| `Source/Saving/SaveManager.cs` | `LoadOrCreate` : du fichier vers l'objet (`Deserialize`) ; `Save` : de l'objet vers le fichier (`Serialize`), puis mise à jour de `players.xml`. |
 | `Source/GameController.cs` | charge le profil au démarrage ; à la fin d'une partie (ou quand on quitte au milieu), ajoute la partie et enregistre le profil. |
 
 Ce que contiennent les objets sérialisés (consigne du cours) :

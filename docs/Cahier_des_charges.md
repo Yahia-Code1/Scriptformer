@@ -1,4 +1,4 @@
-# Scriptformer — Spécification du jeu
+# Scriptformer : cahier des charges
 
 **Version :** 1.1 (mise à jour pour décrire le jeu tel qu'il est réalisé)
 **Date :** 13 décembre 2026
@@ -111,7 +111,7 @@ Le jeu affiche un message dans le panneau et un grand titre au-dessus du niveau 
 | Situation | Titre | Message (résumé) |
 |---|---|---|
 | démarrage du script | C'EST PARTI ! | numéro de la tentative et nombre de commandes |
-| générateur détruit | — | les pièges électriques sont coupés |
+| générateur détruit | (pas de titre) | les pièges électriques sont coupés |
 | mort | WASTED | la cause : pics, créature ou piège électrique |
 | sortie avec générateur détruit | BONNE FIN | +150 points, partie enregistrée dans le profil |
 | sortie sans générateur détruit | MAUVAISE FIN | +100 points, conseil pour la bonne fin, partie enregistrée |

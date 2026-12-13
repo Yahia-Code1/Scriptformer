@@ -82,7 +82,7 @@ public class GameWorld
         Reset();
     }
 
-    // ================= Actions du joueur (appelées par le moteur de script) =================
+    // Actions du joueur (appelées par le moteur de script)
     // Elles ne font rien si la tentative est terminée (mort ou sortie atteinte).
 
     /// <summary>Déplacement horizontal ; renvoie la distance réellement parcourue.</summary>
@@ -100,7 +100,7 @@ public class GameWorld
     /// <summary>Commande interact : renvoie true si le générateur vient d'être détruit.</summary>
     public bool PlayerInteract() => State == LevelState.Playing && Generator.TryDestroy(Player);
 
-    // ================= Une frame de jeu =================
+    // Une frame de jeu
 
     /// <summary>
     /// Fait avancer le monde d'une frame : physique du personnage, créatures,

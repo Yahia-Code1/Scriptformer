@@ -15,19 +15,19 @@
     <ItemGroup>
       <GeneratedAsset Include="$(ContentOutput)\Content\**\*" />
 
-      <!-- Post Process Android Assets -->
+      <!-- Android : ajoute le contenu compilé -->
       <AndroidAsset Include="@(GeneratedAsset)"
         Condition="'$(MonoGamePlatform)' == 'Android'">
         <Link>Content\%(GeneratedAsset.RecursiveDir)%(GeneratedAsset.Filename)%(GeneratedAsset.Extension)</Link>
       </AndroidAsset>
 
-      <!-- Post Process iOS Bundle Resources -->
+      <!-- iOS : ajoute le contenu compilé -->
       <BundleResource Include="@(GeneratedAsset)"
         Condition="'$(MonoGamePlatform)' == 'iOS'">
         <Link>Content\%(GeneratedAsset.RecursiveDir)%(GeneratedAsset.Filename)%(GeneratedAsset.Extension)</Link>
       </BundleResource>
 
-      <!-- Copy content for `dotnet publish` builds -->
+      <!-- copie le contenu compilé pour `dotnet publish` -->
       <ContentWithTargetPath Include="@(GeneratedAsset)"
         Condition="'$(MonoGamePlatform)' != 'Android' And '$(MonoGamePlatform)' != 'iOS'">
         <TargetPath>Content\%(GeneratedAsset.RecursiveDir)%(GeneratedAsset.Filename)%(GeneratedAsset.Extension)</TargetPath>

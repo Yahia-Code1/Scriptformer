@@ -1,12 +1,12 @@
-# Documentation technique — classes et méthodes
+# Documentation technique : classes et méthodes
 
 Partie réalisée par Wilkens Colin : contrôleur, logique du jeu, moteur de script et rapports.
 Ce document reprend les commentaires `///` du code source : il décrit chaque classe
 publique et ses membres publics (propriétés, constructeurs, méthodes).
 
 Le chargement des niveaux et les classes de données (`Source/Loaders`, `Source/Models`) sont décrits à la fin,
-avec les programmes annexes (`Tools`). Leur diagramme est dans `docs/ClassDiagram_DataModels.md`.
-Les liens entre les classes sont dessinés dans `docs/ClassDiagram_Gameplay_Scripting.md`.
+avec les programmes annexes (`Tools`). Leur diagramme est dans `docs/Diagramme_de_classes_donnees.md`.
+Les liens entre les classes sont dessinés dans `docs/Diagramme_de_classes.md`.
 
 ## Interface (MonoGame)
 

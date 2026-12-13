@@ -11,7 +11,7 @@ namespace Scriptformer.Gameplay;
 /// </summary>
 public class Player
 {
-    // ---------- Réglages  ----------
+    // Réglages
     /// <summary>Largeur du personnage, en cases.</summary>
     public const float Width = 1f;
     public const float StandingHeight = 2f;           // debout : 2 cases, comme la sortie et le générateur
@@ -31,7 +31,7 @@ public class Player
     private const float Epsilon = 0.001f;
     private const float MaxStep = 0.5f;               // plus grand pas horizontal sans risque de traverser un mur
 
-    // ---------- État ----------
+    // État
     private readonly float _startX;
     private readonly float _startBottom;              // le bas des pieds au départ
 
@@ -76,7 +76,7 @@ public class Player
         IsDead = false;
     }
 
-    // ================= Actions (appelées par les commandes) =================
+    // Actions (appelées par les commandes)
 
     /// <summary>
     /// Essaie de se déplacer horizontalement de dx cases (négatif = gauche).
@@ -158,7 +158,7 @@ public class Player
     /// <summary>Le personnage meurt : il ne bouge plus jusqu'au prochain Reset.</summary>
     public void Die() => IsDead = true;
 
-    // ================= Physique (appelée une fois par frame) =================
+    // Physique (appelée une fois par frame)
     /// <summary>
     /// Regarde s'il y a un sol solide juste sous les pieds, sans bouger le personnage.
     /// Sert au départ du niveau : sans ça, il se croirait en l'air à la première frame

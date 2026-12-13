@@ -1,8 +1,8 @@
-﻿# Diagramme de classes — données des niveaux
+﻿# Diagramme de classes : données des niveaux
 
 Ces classes contiennent ce qui est lu dans les fichiers XML du niveau (`Data/Levels`) et du jeu de tuiles (`Data/Tiles`).
 C'est le `LevelLoader` qui les remplit avec un `XmlReader`, après la validation XSD. Ensuite, `GameWorld` s'en sert pour construire le niveau.
-Elles ne contiennent que des données (pas de règles du jeu). Le même diagramme existe en image : `ClassDiagram_5_DataModels.png`.
+Elles ne contiennent que des données (pas de règles du jeu). Le même diagramme existe en image : `Diagramme_classes_5_donnees_niveau.png`.
 
 ```mermaid
 

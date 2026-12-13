@@ -1,4 +1,4 @@
-# Scriptformer — Architecture du logiciel
+# Scriptformer : architecture du logiciel
 
 **Version :** 1.2 (mise à jour pour décrire le code actuel)
 
@@ -106,7 +106,7 @@ flowchart LR
 |---|---|
 | `ConsoleTests` | 35 tests du jeu, du moteur de script et de la sauvegarde, avec affichage OK / ERREUR |
 | `XmlValidator` | trouve le bon schéma grâce au namespace de chaque fichier et le valide |
-| `ReportBuilder` | `players.xml` → `games.xml` → page des meilleurs scores, et une page par joueur (liste lue avec DOM + XPath) |
+| `ReportBuilder` | `players.xml` donne `games.xml`, puis la page des meilleurs scores, et une page par joueur (liste lue avec DOM + XPath) |
 
 ## Compatibilité et vérification automatique
 

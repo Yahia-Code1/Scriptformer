@@ -1,4 +1,4 @@
-# Diagramme de séquence 2 — Collisions et fin d'une tentative
+# Diagramme de séquence 2 : collisions et fin d'une tentative
 
 À chaque image, le monde avance puis vérifie si le personnage est mort ou s'il a atteint la sortie.
 

@@ -1,4 +1,4 @@
-# Diagramme de classes — Scriptformer
+# Scriptformer : diagramme de classes
 
 Ce document présente les classes du jeu en quatre vues :
 
@@ -8,9 +8,9 @@ Ce document présente les classes du jeu en quatre vues :
 4. **Sauvegarde** : les profils des joueurs et leur sérialisation (`Source/Saving`).
 
 Les modèles de données lus dans les fichiers XML (`LevelData`, `TileSetData`...) sont détaillés dans
-[`ClassDiagram_DataModels.md`](ClassDiagram_DataModels.md).
+[`Diagramme_de_classes_donnees.md`](Diagramme_de_classes_donnees.md).
 
-Les mêmes diagrammes existent en image : `ClassDiagram_1_Overview.png`, `ClassDiagram_2_Gameplay.png`, `ClassDiagram_3_Scripting.png`, `ClassDiagram_4_Saving.png`.
+Les mêmes diagrammes existent en image : `Diagramme_classes_1_vue_ensemble.png`, `Diagramme_classes_2_logique_jeu.png`, `Diagramme_classes_3_moteur_script.png`, `Diagramme_classes_4_sauvegarde.png`.
 
 **Héritage et composition dans le jeu :**
 
@@ -37,7 +37,7 @@ chacun a sa propre propriété `Bounds` (composition avec la structure `Bounds`)
 
 ```mermaid
 classDiagram
-    direction LR
+    direction TB
 
     namespace Interface {
         class Game1

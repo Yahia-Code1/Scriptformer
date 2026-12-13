@@ -1,4 +1,4 @@
-# Diagramme fonctionnel — Déroulement d'une partie
+# Diagramme fonctionnel : déroulement d'une partie
 
 Ce diagramme montre le déroulement d'une partie, du lancement du jeu à la fin.
 Les étapes en pointillés étaient prévues dans le cahier des charges mais **ne sont pas réalisées**.
@@ -14,17 +14,17 @@ flowchart TD
     F -- non --> G["SCRIPT REFUSÉ<br/>erreur + numéro de ligne"]
     G --> D
     F -- oui --> H["Retour au départ du niveau<br/>C'EST PARTI !"]
-    H --> I["Exécution image par image :<br/>commande en cours, gravité, créature"]
+    H --> I["Exécution image par image<br/>(commande en cours,<br/>gravité, créature)"]
     I --> J{"Que se passe-t-il ?"}
-    J -- "générateur détruit" --> K["Message : pièges électriques coupés"]
+    J -- "générateur<br/>détruit" --> K["Message : pièges électriques coupés"]
     K --> I
     J -- "pics, créature<br/>ou piège" --> L["WASTED + cause"]
     L --> D
-    J -- "plus de commandes" --> M["SCRIPT TERMINÉ<br/>sortie non atteinte"]
+    J -- "plus de<br/>commandes" --> M["SCRIPT TERMINÉ<br/>sortie non atteinte"]
     M --> D
-    J -- "Stop (bouton ou S)" --> N["ARRÊTÉ<br/>niveau figé"]
+    J -- "Stop<br/>(bouton ou S)" --> N["ARRÊTÉ<br/>niveau figé"]
     N --> D
-    J -- "sortie atteinte" --> O["+100 points<br/>+50 si générateur détruit"]
+    J -- "sortie<br/>atteinte" --> O["+100 points<br/>+50 si générateur détruit"]
     O --> P2{"Générateur détruit ?"}
     P2 -- oui --> Q["BONNE FIN"]
     P2 -- non --> R["MAUVAISE FIN"]

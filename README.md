@@ -5,6 +5,12 @@ On ne dirige pas le personnage au clavier : on écrit ses actions dans un script
 
 **Équipe :** Wilkens Colin, Yahia Missouni, Dariya Baissaldina
 
+**Dépôt GitLab :** https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer
+
+```
+git clone https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer.git
+```
+
 ## Lancer le jeu
 
 Depuis le dossier `Scriptformer` (SDK .NET 10 nécessaire), sur Windows, Linux ou macOS :

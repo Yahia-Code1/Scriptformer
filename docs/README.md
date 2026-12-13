@@ -6,6 +6,8 @@ On ne dirige pas le personnage au clavier. On écrit à l'avance la liste de ses
 
 **Équipe :** Wilkens Colin, Yahia Missouni, Dariya Baissaldina
 
+**Dépôt GitLab :** https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer
+
 Le dépôt contient deux dossiers : `Scriptformer` (le code, les données et les outils) et `docs` (toute la documentation, dont ce fichier). Le `README.md` à la racine du dépôt est un court résumé qui renvoie ici.
 
 ## Prérequis
@@ -141,13 +143,13 @@ Les autres documents de ce dossier `docs` :
 | [Description_et_exigences.pdf](Description_et_exigences.pdf) | la consigne du projet (document du professeur) |
 | [Rapport_Scriptformer.docx](Rapport_Scriptformer.docx) | le rapport du projet |
 | [Video.mp4](Video.mp4) | la vidéo de présentation du jeu (1 min 48 s) |
-| [Fiche_signalétique.pdf](Fiche_signalétique.pdf) | la fiche signalétique du jeu, avec les auteurs |
-| [Scriptformer_Specification_v1.0.md](Scriptformer_Specification_v1.0.md) | ce que fait le jeu (cahier des charges mis à jour) |
-| [Software_Architecture_Overview_v1.0.md](Software_Architecture_Overview_v1.0.md) | l'architecture du logiciel |
+| [Fiche_signaletique.pdf](Fiche_signaletique.pdf) | la fiche signalétique du jeu, avec les auteurs |
+| [Cahier_des_charges.md](Cahier_des_charges.md) | ce que fait le jeu (cahier des charges mis à jour) |
+| [Architecture.md](Architecture.md) | l'architecture du logiciel |
 | [Technologies_XML.md](Technologies_XML.md) | où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath, sérialisation et XSLT |
 | [Documentation_technique.md](Documentation_technique.md) | les classes et les méthodes |
-| [ClassDiagram_Gameplay_Scripting.md](ClassDiagram_Gameplay_Scripting.md) | le diagramme de classes (images `ClassDiagram_1` à `ClassDiagram_4`) |
-| [ClassDiagram_DataModels.md](ClassDiagram_DataModels.md) | le diagramme des classes de données du niveau (image `ClassDiagram_5_DataModels.png`) |
+| [Diagramme_de_classes.md](Diagramme_de_classes.md) | le diagramme de classes (images `Diagramme_classes_1` à `Diagramme_classes_4`) |
+| [Diagramme_de_classes_donnees.md](Diagramme_de_classes_donnees.md) | le diagramme des classes de données du niveau (image `Diagramme_classes_5_donnees_niveau.png`) |
 | [01_Sequence_Execution_Script.md](01_Sequence_Execution_Script.md) | séquence : lancer un script |
 | [02_Sequence_Collision_Progression.md](02_Sequence_Collision_Progression.md) | séquence : collisions et fin d'une tentative |
 | [03_Sequence_Rapports_XSLT.md](03_Sequence_Rapports_XSLT.md) | séquence : créer les rapports XSLT |

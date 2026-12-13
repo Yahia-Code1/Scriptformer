@@ -13,11 +13,11 @@ public class Creature
 {
     private const int FramesPerSecond = 60;
 
-    // ---------- Données de départ (lues dans le niveau, ne changent jamais) ----------
+    // Données de départ (lues dans le niveau, ne changent jamais)
     private readonly float _speedCellsPerSecond;
     private readonly float _startDistance;        // où en est la créature dans son aller-retour au départ
 
-    // ---------- Horloge ----------
+    // Horloge
     private int _frame;                           // nombre de frames depuis le départ
 
     /// <summary>Identifiant de la créature (attribut id du fichier XML).</summary>
@@ -31,7 +31,7 @@ public class Creature
     public float MinX { get; }                    // position la plus à gauche du bord gauche
     public float MaxX { get; }                    // position la plus à droite du bord gauche
 
-    // ---------- État (change à chaque frame) ----------
+    // État (change à chaque frame)
     /// <summary>Position horizontale actuelle du bord gauche, en cases.</summary>
     public float X { get; private set; }
     /// <summary>Sens de marche actuel (gauche ou droite).</summary>

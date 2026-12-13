@@ -207,7 +207,7 @@ public class Game1 : Game
         return keyboard.IsKeyDown(key) && _previousKeyboard.IsKeyUp(key);
     }
 
-    // ======================================================================== drawing
+    // Drawing
 
     protected override void Draw(GameTime gameTime)
     {

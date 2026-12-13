@@ -1,4 +1,4 @@
-# Diagramme de séquence 3 — Créer les rapports avec XSLT
+# Diagramme de séquence 3 : créer les rapports avec XSLT
 
 L'outil `ReportBuilder` (dans `Tools`) crée les rapports à partir des fichiers de `Data/Saves`.
 Commande : `dotnet run --project Tools/ReportBuilder`.

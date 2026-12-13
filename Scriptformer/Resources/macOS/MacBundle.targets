@@ -1,8 +1,6 @@
 <Project>
 
-  <!--
-    Fills in the $(...) tokens in Info.plist next to this file from Identity.props, and writes the result to the build and publish output.
-  -->
+  <!-- Remplit le fichier Info.plist (macOS) avec le nom et la version du jeu (Resources/Identity.props). -->
 
   <PropertyGroup>
     <MacBundleManifestTemplate>$(MSBuildThisFileDirectory)Info.plist</MacBundleManifestTemplate>

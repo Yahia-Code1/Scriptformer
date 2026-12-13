@@ -33,13 +33,13 @@ public sealed class ScriptParser
     /// <summary>Vérifie le texte du joueur avec le XSD puis le lit avec DOM et XPath. Renvoie les commandes, ou la liste des erreurs avec leur ligne.</summary>
     public ScriptParseResult Parse(string scriptText)
     {
-        // ---------- Passe 1 : validation (et lignes des commandes) ----------
+        // Passe 1 : validation (et lignes des commandes)
         var errors = new List<ScriptError>();
         List<int> commandLines = Validate(scriptText, errors);
         if (errors.Count > 0)
             return ScriptParseResult.Failure(errors);
 
-        // ---------- Passe 2 : DOM + XPath ----------
+        // Passe 2 : DOM + XPath
         var doc = new XmlDocument { XmlResolver = null };
         doc.LoadXml(scriptText);
 
