@@ -1,4 +1,4 @@
-    <?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!-- Fichier d'un joueur : son profil, ses statistiques, la liste de ses parties
      et, s'il y en a une, la partie en cours (sauvegarde). Un fichier par joueur : Saves/Players/<nom>.xml -->
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
