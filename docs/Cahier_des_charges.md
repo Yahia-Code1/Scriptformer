@@ -158,4 +158,6 @@ Le détail (où et pourquoi) est dans `Technologies_XML.md`.
 - un menu principal, un écran pour choisir son profil et un écran de résultats séparé (le nom du joueur est donné au lancement) ;
 - la reprise d'une partie en cours au même endroit.
 
+Le jeu n'a pas de sons : ils n'étaient pas prévus au départ.
+
 Les profils `Willy` et `Yahia` de `Data/Saves` sont des **exemples écrits à la main** (pour tester les schémas et les XSLT). Les autres profils sont écrits par le jeu.

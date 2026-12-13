@@ -118,3 +118,4 @@ flowchart LR
 - Pas de menu ni d'écran pour choisir son profil : le nom est donné au lancement.
 - Pas de reprise d'une partie en cours : l'élément `savedGame` des profils est lu, mais le jeu ne l'écrit pas, et la méthode `GameSession.Restore` n'est appelée nulle part.
 - Un seul niveau.
+- Pas de sons.

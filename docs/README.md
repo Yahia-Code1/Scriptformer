@@ -124,7 +124,7 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 | `Data/Scripts` | le script joué (`example.xml`) et une solution |
 | `Data/Saves` | les profils des joueurs, la liste des joueurs et la liste des parties |
 | `Data/Xslt` | les trois feuilles XSLT |
-| `Content/Assets` | les images (pixel art 16x16), les polices et la police Roboto (avec sa licence) |
+| `Content/Assets` | les images (pixel art 16x16), les deux polices du jeu (`.spritefont`) et la police Roboto (avec sa licence) |
 | `Platforms/DesktopGL`, `Platforms/DesktopVK` | les deux projets qui lancent le jeu (OpenGL et Vulkan) |
 | `Tools` | les programmes annexes |
 
@@ -132,7 +132,7 @@ Le namespace `xmlns="http://www.example.org/script"` est obligatoire. Un script 
 
 **Fait :** un niveau jouable du début à la fin, les 7 commandes, la vérification du script (XSD), les boutons Run / Stop / Reset, le score et les deux fins, les profils des joueurs et la sauvegarde des parties (sérialisation C#), les outils de test, de validation et de rapports.
 
-**Pas fait :** un seul niveau au lieu de trois, pas d'éditeur de script dans la fenêtre (on modifie un fichier), pas de menu ni d'écran pour choisir son profil (le nom est donné au lancement), pas de reprise d'une partie en cours (`savedGame` est lu mais jamais écrit). Les profils `Willy` et `Yahia` sont des exemples écrits à la main.
+**Pas fait :** un seul niveau au lieu de trois, pas d'éditeur de script dans la fenêtre (on modifie un fichier), pas de menu ni d'écran pour choisir son profil (le nom est donné au lancement), pas de reprise d'une partie en cours (`savedGame` est lu mais jamais écrit), pas de sons. Les profils `Willy` et `Yahia` sont des exemples écrits à la main.
 
 ## Documentation
 
@@ -148,10 +148,10 @@ Les autres documents de ce dossier `docs` :
 | [Architecture.md](Architecture.md) | l'architecture du logiciel |
 | [Technologies_XML.md](Technologies_XML.md) | où et pourquoi on utilise XML, XSD, XmlReader, DOM/XPath, sérialisation et XSLT |
 | [Documentation_technique.md](Documentation_technique.md) | les classes et les méthodes |
-| [Diagramme_de_classes.md](Diagramme_de_classes.md) | le diagramme de classes (images `Diagramme_classes_1` à `Diagramme_classes_4`) |
-| [Diagramme_de_classes_donnees.md](Diagramme_de_classes_donnees.md) | le diagramme des classes de données du niveau (image `Diagramme_classes_5_donnees_niveau.png`) |
-| [01_Sequence_Execution_Script.md](01_Sequence_Execution_Script.md) | séquence : lancer un script |
-| [02_Sequence_Collision_Progression.md](02_Sequence_Collision_Progression.md) | séquence : collisions et fin d'une tentative |
-| [03_Sequence_Rapports_XSLT.md](03_Sequence_Rapports_XSLT.md) | séquence : créer les rapports XSLT |
-| [04_Diagramme_Fonctionnel.md](04_Diagramme_Fonctionnel.md) | diagramme fonctionnel : le déroulement d'une partie |
-| [05_Sequence_Sauvegarde_Profil.md](05_Sequence_Sauvegarde_Profil.md) | séquence : charger et enregistrer le profil |
+| [Diagrammes/Diagramme_de_classes.md](Diagrammes/Diagramme_de_classes.md) | le diagramme de classes (images `Diagramme_classes_1` à `Diagramme_classes_4`) |
+| [Diagrammes/Diagramme_de_classes_donnees.md](Diagrammes/Diagramme_de_classes_donnees.md) | le diagramme des classes de données du niveau (image `Diagramme_classes_5_donnees_niveau.png`) |
+| [Diagrammes/01_Sequence_Execution_Script.md](Diagrammes/01_Sequence_Execution_Script.md) | séquence : lancer un script |
+| [Diagrammes/02_Sequence_Collision_Progression.md](Diagrammes/02_Sequence_Collision_Progression.md) | séquence : collisions et fin d'une tentative |
+| [Diagrammes/03_Sequence_Rapports_XSLT.md](Diagrammes/03_Sequence_Rapports_XSLT.md) | séquence : créer les rapports XSLT |
+| [Diagrammes/04_Diagramme_Fonctionnel.md](Diagrammes/04_Diagramme_Fonctionnel.md) | diagramme fonctionnel : le déroulement d'une partie |
+| [Diagrammes/05_Sequence_Sauvegarde_Profil.md](Diagrammes/05_Sequence_Sauvegarde_Profil.md) | séquence : charger et enregistrer le profil |

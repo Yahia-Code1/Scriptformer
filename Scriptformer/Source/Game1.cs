@@ -13,14 +13,14 @@ using Scriptformer.UI;
 namespace Scriptformer;
 
 /// <summary>
-/// The MonoGame window: the level on the left, the control panel on the right.
-/// It only talks to the GameController (Run, Stop, Reset, Update, Message).
+/// La fenêtre MonoGame : le niveau à gauche, le panneau de contrôle à droite.
+/// Elle ne parle qu'au GameController (Run, Stop, Reset, Update, Message).
 /// </summary>
 public class Game1 : Game
 {
     private const int PanelWidth = 300;
 
-    // colors of the interface
+    // couleurs de l'interface
     private readonly Color _backgroundColor = new Color(20, 18, 32);
     private readonly Color _panelColor = new Color(27, 24, 48);
     private readonly Color _gold = new Color(255, 210, 90);
@@ -31,7 +31,7 @@ public class Game1 : Game
     private SpriteFont _font = null!;
     private SpriteFont _bigFont = null!;
 
-    // sprites (pixel art 16x16, drawn twice bigger)
+    // images (pixel art 16x16, dessinées deux fois plus grandes)
     private Texture2D _playerTexture = null!;
     private Texture2D _playerCrouchTexture = null!;
     private Texture2D _creatureTexture = null!;
@@ -56,7 +56,7 @@ public class Game1 : Game
 
     private KeyboardState _previousKeyboard;
     private MouseState _previousMouse;
-    private float _time;                 // seconds since the start, for the small animations
+    private float _time;                 // secondes depuis le début, pour les petites animations
     private int _updateCount;
     private bool _playerFacingLeft;
     private float _lastPlayerX;
@@ -70,33 +70,33 @@ public class Game1 : Game
         IsMouseVisible = true;
         Window.Title = "Scriptformer";
 
-        // The gameplay classes use a 60-frame-per-second system.
+        // Les classes du jeu comptent en frames : 60 frames par seconde.
         IsFixedTimeStep = true;
         TargetElapsedTime = TimeSpan.FromSeconds(1.0 / 60.0);
 
-        // 1. Locate the Data directory (copied next to the executable).
+        // 1. Le dossier Data (copié à côté de l'exécutable).
         string dataPath = Path.Combine(AppContext.BaseDirectory, "Data");
 
-        // 2. The script played by the character.
-        // With "dotnet run" from the Scriptformer folder we use the project's file,
-        // so the player can edit it and press Run without rebuilding.
+        // 2. Le script joué par le personnage.
+        // Avec "dotnet run" depuis le dossier Scriptformer, on prend le fichier du projet :
+        // le joueur peut le modifier et cliquer sur Run sans recompiler.
         _scriptPath = Path.Combine("Data", "Scripts", "example.xml");
         if (!File.Exists(_scriptPath))
             _scriptPath = Path.Combine(dataPath, "Scripts", "example.xml");
 
-        // 3. The player profiles are saved in Data/Saves (the project's folder with "dotnet run", like the script).
+        // 3. Les profils sont enregistrés dans Data/Saves (celui du projet avec "dotnet run", comme le script).
         string savesPath = Path.Combine("Data", "Saves");
         if (!Directory.Exists(savesPath))
             savesPath = Path.Combine(dataPath, "Saves");
         if (!SaveManager.IsValidName(playerName))
             playerName = "Joueur";
 
-        // 4. The controller loads the level (LevelLoader), the profile, and creates the game world.
+        // 4. Le contrôleur charge le niveau (LevelLoader) et le profil, et crée le monde du jeu.
         _gameController = new GameController(dataPath, savesPath, playerName);
         _world = _gameController.World;
         _lastPlayerX = _world.Player.X;
 
-        // 5. Window size: the level, plus the panel on the right (see also the fix in Update).
+        // 5. Taille de la fenêtre : le niveau, plus le panneau à droite (voir aussi la correction dans Update).
         _graphics.PreferredBackBufferWidth = _world.Grid.Width * _world.Grid.TileSize + PanelWidth;
         _graphics.PreferredBackBufferHeight = _world.Grid.Height * _world.Grid.TileSize;
     }
@@ -105,16 +105,16 @@ public class Game1 : Game
     {
         int levelWidth = _world.Grid.Width * _world.Grid.TileSize;
 
-        // 6. The three buttons, side by side in the panel.
+        // 6. Les trois boutons, côte à côte dans le panneau.
         int buttonY = 150;
         _runButton = new Button(new Rectangle(levelWidth + 16, buttonY, 84, 38), "Run", new Color(46, 160, 90));
         _stopButton = new Button(new Rectangle(levelWidth + 108, buttonY, 84, 38), "Stop", new Color(200, 80, 60));
         _resetButton = new Button(new Rectangle(levelWidth + 200, buttonY, 84, 38), "Reset", new Color(70, 110, 200));
 
-        // 7. Load the images and the fonts.
+        // 7. Chargement des images et des polices.
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _font = Content.Load<SpriteFont>("Font");
-        _font.LineSpacing = 21;   // like Arial before: the message box keeps its 6 lines (Roboto's default is a bit taller)
+        _font.LineSpacing = 21;   // comme avant avec Arial : la zone de message garde ses 6 lignes (Roboto est un peu plus haute par défaut)
         _bigFont = Content.Load<SpriteFont>("BigFont");
         _playerTexture = Content.Load<Texture2D>("Player");
         _playerCrouchTexture = Content.Load<Texture2D>("PlayerCrouch");
@@ -130,7 +130,7 @@ public class Game1 : Game
         _exitTexture = Content.Load<Texture2D>("Exit");
         _backgroundTexture = Content.Load<Texture2D>("Background");
 
-        // A 1x1 white pixel: we stretch it to draw rectangles of any size and color.
+        // Un pixel blanc 1x1 : on l'étire pour dessiner des rectangles de toute taille et toute couleur.
         _pixel = new Texture2D(GraphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
     }
@@ -139,9 +139,9 @@ public class Game1 : Game
     {
         _time = (float)gameTime.TotalGameTime.TotalSeconds;
 
-        // Fix for the Vulkan version of MonoGame: the image keeps the default size (800 x 480)
-        // and is stretched in our window. Changing the size once (+1 pixel, then back)
-        // during the first frames forces MonoGame to rebuild the image at the right size.
+        // Correction pour la version Vulkan de MonoGame : l'image garde la taille par défaut (800 x 480)
+        // et elle est étirée dans notre fenêtre. Changer la taille une fois (+1 pixel, puis retour)
+        // pendant les premières frames oblige MonoGame à refaire l'image à la bonne taille.
         _updateCount++;
         if (_updateCount == 2 || _updateCount == 3)
         {
@@ -151,16 +151,16 @@ public class Game1 : Game
         KeyboardState keyboard = Keyboard.GetState();
         MouseState mouse = Mouse.GetState();
 
-        // Exit with Escape or the GamePad Back button.
+        // Quitter avec Échap ou le bouton Back de la manette.
         if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed ||
             keyboard.IsKeyDown(Keys.Escape))
         {
             Exit();
         }
 
-        // Buttons and keys do the same thing: Enter = Run, S = Stop, R = Reset.
-        // Keys only count when the window is active. Clicks always count: the click that
-        // brings the window to the front must also press the button (no double click needed).
+        // Les boutons et les touches font la même chose : Entrée = Run, S = Stop, R = Reset.
+        // Les touches ne comptent que si la fenêtre est active. Les clics comptent toujours : le clic
+        // qui met la fenêtre au premier plan doit aussi appuyer sur le bouton (pas besoin de double clic).
         bool keys = IsActive;
         if ((keys && IsNewKeyPress(keyboard, Keys.Enter)) || _runButton.IsClicked(mouse, _previousMouse))
             RunScript();
@@ -171,13 +171,13 @@ public class Game1 : Game
         _previousKeyboard = keyboard;
         _previousMouse = mouse;
 
-        // The controller runs the script, which updates the game world once per frame.
+        // Le contrôleur exécute le script, qui fait avancer le monde du jeu une fois par frame.
         _gameController.Update();
 
-        // Stop is only useful while the script runs.
+        // Stop ne sert que pendant l'exécution du script.
         _stopButton.IsEnabled = _gameController.State == ScriptRunState.Running;
 
-        // The player looks in the direction of its last move (a big jump back means a Reset).
+        // Le personnage regarde dans le sens de son dernier mouvement (un grand saut en arrière veut dire un Reset).
         float dx = _world.Player.X - _lastPlayerX;
         if (dx < -0.001f && dx > -1f) _playerFacingLeft = true;
         if (dx > 0.001f && dx < 1f) _playerFacingLeft = false;
@@ -187,8 +187,8 @@ public class Game1 : Game
         base.Update(gameTime);
     }
 
-    // Reads the script file again and runs it (so changes in the file are taken into account).
-    // If the file is missing or cannot be read, an empty text is sent: the controller shows the error.
+    // Relit le fichier du script et le lance (pour prendre en compte les changements du fichier).
+    // Si le fichier manque ou ne peut pas être lu, on envoie un texte vide : le contrôleur affiche l'erreur.
     private void RunScript()
     {
         string text = "";
@@ -201,19 +201,19 @@ public class Game1 : Game
         _gameController.Run(text);
     }
 
-    // True only on the frame where the key goes down (not while it is held).
+    // Vrai seulement à la frame où la touche est enfoncée (pas tant qu'elle reste appuyée).
     private bool IsNewKeyPress(KeyboardState keyboard, Keys key)
     {
         return keyboard.IsKeyDown(key) && _previousKeyboard.IsKeyUp(key);
     }
 
-    // Drawing
+    // Dessin
 
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(_backgroundColor);
 
-        // 1. The level, with PointClamp so the pixel art stays sharp.
+        // 1. Le niveau, avec PointClamp pour que le pixel art reste net.
         _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
         DrawBackground();
         DrawTileMap();
@@ -224,7 +224,7 @@ public class Game1 : Game
         DrawPlayer();
         _spriteBatch.End();
 
-        // 2. The texts and the panel, with LinearClamp so the letters stay smooth.
+        // 2. Les textes et le panneau, avec LinearClamp pour que les lettres restent lisses.
         _spriteBatch.Begin(samplerState: SamplerState.LinearClamp);
         DrawBanner();
         DrawPanel();
@@ -233,7 +233,7 @@ public class Game1 : Game
         base.Draw(gameTime);
     }
 
-    // Dark bricks behind the level.
+    // Briques sombres derrière le niveau.
     private void DrawBackground()
     {
         int tileSize = _world.Grid.TileSize;
@@ -242,8 +242,8 @@ public class Game1 : Game
                 _spriteBatch.Draw(_backgroundTexture, new Rectangle(x * tileSize, y * tileSize, tileSize, tileSize), Color.White);
     }
 
-    // Solid and lethal tiles. The grid only knows the collision type, so we choose
-    // the picture from the neighbours: nothing below = platform, nothing above = ground with moss.
+    // Cases solides et mortelles. La grille ne connaît que le type de collision, donc on choisit
+    // l'image d'après les voisines : rien en dessous = plateforme, rien au-dessus = sol avec de la mousse.
     private void DrawTileMap()
     {
         TileGrid grid = _world.Grid;
@@ -276,7 +276,7 @@ public class Game1 : Game
         }
     }
 
-    // The exit door, with a green light that pulses.
+    // La porte de sortie, avec une lumière verte qui pulse.
     private void DrawExit()
     {
         Rectangle rectangle = ToScreenRectangle(_world.Exit.Bounds);
@@ -287,7 +287,7 @@ public class Game1 : Game
         _spriteBatch.Draw(_exitTexture, rectangle, Color.White);
     }
 
-    // The generator: working, or broken with a bit of smoke.
+    // Le générateur : en marche, ou cassé avec un peu de fumée.
     private void DrawGenerator()
     {
         Generator generator = _world.Generator;
@@ -302,7 +302,7 @@ public class Game1 : Game
         _spriteBatch.Draw(_generatorOffTexture, rectangle, Color.White);
         for (int i = 0; i < 3; i++)
         {
-            float phase = (_time * 0.7f + i / 3f) % 1f;       // 0 -> 1, then starts again
+            float phase = (_time * 0.7f + i / 3f) % 1f;       // de 0 à 1, puis recommence
             int size = 4 + (int)(phase * 8);
             int smokeX = rectangle.Center.X - size / 2 + (int)(MathF.Sin(_time * 2f + i) * 4);
             int smokeY = rectangle.Y - (int)(phase * 30);
@@ -310,7 +310,7 @@ public class Game1 : Game
         }
     }
 
-    // The electric traps: sparks that flicker when they are on.
+    // Les pièges électriques : des étincelles qui clignotent quand ils sont allumés.
     private void DrawHazards()
     {
         foreach (Hazard hazard in _world.Hazards)
@@ -331,7 +331,7 @@ public class Game1 : Game
         }
     }
 
-    // The creatures bounce a little and look where they walk.
+    // Les créatures rebondissent un peu et regardent où elles vont.
     private void DrawCreatures()
     {
         for (int i = 0; i < _world.Creatures.Count; i++)
@@ -343,7 +343,7 @@ public class Game1 : Game
         }
     }
 
-    // The player: standing or crouching, red when dead.
+    // Le personnage : debout ou baissé, rouge quand il est mort.
     private void DrawPlayer()
     {
         Player player = _world.Player;
@@ -353,7 +353,7 @@ public class Game1 : Game
         DrawSprite(texture, rectangle, color, _playerFacingLeft);
     }
 
-    // A big message over the level when something important happens.
+    // Un grand titre sur le niveau quand il se passe quelque chose d'important.
     private void DrawBanner()
     {
         string title = null;
@@ -363,7 +363,7 @@ public class Game1 : Game
         switch (_gameController.State)
         {
             case ScriptRunState.Running:
-                if (_world.Frame < 45)       // during the first 3/4 of a second
+                if (_world.Frame < 45)       // pendant les 3/4 de la première seconde
                 {
                     title = "C'EST PARTI !";
                     color = _gold * (1f - _world.Frame / 45f);
@@ -418,7 +418,7 @@ public class Game1 : Game
         int centerY = _world.Grid.Height * _world.Grid.TileSize / 2 - 40;
         bool fading = _gameController.State == ScriptRunState.Running;
 
-        // dark band behind the text (not for the short "go" message)
+        // bande sombre derrière le texte (pas pour le court « C'EST PARTI ! »)
         if (!fading)
             _spriteBatch.Draw(_pixel, new Rectangle(0, centerY - 40, levelWidth, 105), Color.Black * 0.65f);
 
@@ -431,7 +431,7 @@ public class Game1 : Game
         _spriteBatch.DrawString(_font, subtitle, new Vector2((levelWidth - subtitleSize.X) / 2, centerY + 32), Color.White);
     }
 
-    // The panel on the right: score, state, buttons, message and current command.
+    // Le panneau de droite : score, état, boutons, message et commande en cours.
     private void DrawPanel()
     {
         int x0 = _world.Grid.Width * _world.Grid.TileSize;
@@ -443,7 +443,7 @@ public class Game1 : Game
         _spriteBatch.Draw(_pixel, new Rectangle(x0, 0, PanelWidth, height), _panelColor);
         _spriteBatch.Draw(_pixel, new Rectangle(x0, 0, 3, height), new Color(70, 62, 110));
 
-        // title and game information
+        // titre et informations de la partie
         _spriteBatch.DrawString(_bigFont, "SCRIPTFORMER", new Vector2(left, 10), _gold, 0f, Vector2.Zero, 0.6f, SpriteEffects.None, 0f);
         _spriteBatch.DrawString(_font, "Niveau : " + _world.LevelName, new Vector2(left, 50), Color.LightGray);
         _spriteBatch.DrawString(_font, "Score : " + _gameController.Session.Score + " / " + GameSession.MaxScore,
@@ -451,36 +451,36 @@ public class Game1 : Game
         _spriteBatch.DrawString(_font, "Tentatives : " + _gameController.Attempts + "    Morts : " + _gameController.Deaths,
             new Vector2(left, 94), Color.LightGray);
 
-        // state of the script, with a colored square
+        // état du script, avec un carré de couleur
         Color stateColor = StateColor(_gameController.State);
         _spriteBatch.Draw(_pixel, new Rectangle(left, 122, 12, 12), stateColor);
         _spriteBatch.DrawString(_font, StateText(_gameController.State), new Vector2(left + 20, 117), stateColor);
 
-        // buttons and keyboard shortcuts
+        // boutons et raccourcis clavier
         _runButton.Draw(_spriteBatch, _pixel, _font, mouse);
         _stopButton.Draw(_spriteBatch, _pixel, _font, mouse);
         _resetButton.Draw(_spriteBatch, _pixel, _font, mouse);
         _spriteBatch.DrawString(_font, "Clavier : Entrée / S / R", new Vector2(left, 196), Color.Gray);
 
-        // message box
+        // zone de message
         _spriteBatch.DrawString(_font, "Message", new Vector2(left, 224), _gold);
         Rectangle box = new Rectangle(left - 6, 246, textWidth + 12, 136);
         _spriteBatch.Draw(_pixel, box, new Color(15, 13, 26));
         float y = box.Y + 6;
         foreach (string line in WrapText(_gameController.Message, textWidth))
         {
-            if (y + _font.LineSpacing > box.Bottom) break;       // the box is full
+            if (y + _font.LineSpacing > box.Bottom) break;       // la zone est pleine
             _spriteBatch.DrawString(_font, line, new Vector2(left, y), Color.White);
             y += _font.LineSpacing;
         }
 
-        // current command
+        // commande en cours
         _spriteBatch.DrawString(_font, "Commande en cours", new Vector2(left, 388), _gold);
         ScriptCommand command = _gameController.CurrentCommand;
         string commandText = command == null ? "(aucune)" : "ligne " + command.LineNumber + " : " + command;
         _spriteBatch.DrawString(_font, commandText, new Vector2(left, 408), Color.Cyan);
 
-        // the player profile and the file that is played
+        // le profil du joueur et le fichier joué
         PlayerProfile profile = _gameController.Profile;
         if (profile != null)
             _spriteBatch.DrawString(_font, "Joueur : " + profile.Name + "   (record : " + profile.Statistics.BestScore + ")",
@@ -489,7 +489,7 @@ public class Game1 : Game
             new Vector2(left, 456), Color.Gray);
     }
 
-    // When the window closes: a game started but not finished is saved as abandoned.
+    // À la fermeture de la fenêtre : une partie commencée mais pas finie est enregistrée comme abandonnée.
     protected override void OnExiting(object sender, ExitingEventArgs args)
     {
         _gameController.SaveAbandonedGame();
@@ -522,7 +522,7 @@ public class Game1 : Game
         }
     }
 
-    // Cuts a text into lines that fit in maxWidth pixels ("\n" forces a new line).
+    // Coupe un texte en lignes de maxWidth pixels au plus ("\n" force un retour à la ligne).
     private List<string> WrapText(string text, float maxWidth)
     {
         var lines = new List<string>();
@@ -547,14 +547,14 @@ public class Game1 : Game
         return lines;
     }
 
-    // Draws a texture in a rectangle, mirrored if flip is true.
+    // Dessine une image dans un rectangle, retournée si flip est vrai.
     private void DrawSprite(Texture2D texture, Rectangle rectangle, Color color, bool flip)
     {
         SpriteEffects effects = flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         _spriteBatch.Draw(texture, rectangle, null, color, 0f, Vector2.Zero, effects, 0f);
     }
 
-    // Converts coordinates from grid cells to screen pixels.
+    // Convertit des coordonnées en cases en pixels à l'écran.
     private Rectangle ToScreenRectangle(Bounds bounds)
     {
         int tileSize = _world.Grid.TileSize;

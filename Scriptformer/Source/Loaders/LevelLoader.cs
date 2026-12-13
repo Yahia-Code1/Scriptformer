@@ -9,8 +9,8 @@ using Scriptformer.Models;
 namespace Scriptformer.Loaders;
 
 /// <summary>
-/// Loads a level and its tileset from XML files.
-/// Both XML documents are validated against their XSD schemas before being read.
+/// Charge un niveau et son jeu de tuiles depuis les fichiers XML.
+/// Les deux documents sont validés avec leur schéma XSD avant d'être lus.
 /// </summary>
 public sealed class LevelLoader
 {
@@ -27,8 +27,8 @@ public sealed class LevelLoader
     }
 
     /// <summary>
-    /// Loads a level XML file and the tileset referenced by that level.
-    /// Returns both data models after validation and consistency checks.
+    /// Charge le fichier XML d'un niveau et le jeu de tuiles indiqué par ce niveau.
+    /// Renvoie les deux modèles de données après la validation et les vérifications de cohérence.
     /// </summary>
     public (LevelData Level, TileSetData Tileset) Load(string levelPath)
     {
@@ -72,7 +72,7 @@ public sealed class LevelLoader
         using XmlReader reader = XmlReader.Create(xmlPath, settings);
         while (reader.Read())
         {
-            // Reading the whole document triggers schema validation.
+            // Lire tout le document déclenche la validation avec le schéma.
         }
 
         if (errors.Count > 0)

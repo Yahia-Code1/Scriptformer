@@ -22,8 +22,8 @@ git clone https://gricad-gitlab.univ-grenoble-alpes.fr/missouny/scriptformer.git
 | Projet C# : ressources graphiques et polices | [Scriptformer/Content/Assets](Scriptformer/Content/Assets) : images en pixel art (`.png`) et police Roboto (`.ttf`, avec sa licence) |
 | Projet C# : ressources textuelles | [Scriptformer/Data](Scriptformer/Data) : niveau, tuiles, scripts, sauvegardes (XML), schémas (XSD) et feuilles XSLT |
 | Projet C# : ressources sonores | pas de sons dans le jeu (non réalisé) |
-| Diagrammes UML de classes | [docs/Diagramme_de_classes.md](docs/Diagramme_de_classes.md) et [docs/Diagramme_de_classes_donnees.md](docs/Diagramme_de_classes_donnees.md) (aussi en images : `docs/Diagramme_classes_1` à `5`) |
-| Diagrammes UML de séquence | [docs/01_Sequence_Execution_Script.md](docs/01_Sequence_Execution_Script.md), [02](docs/02_Sequence_Collision_Progression.md), [03](docs/03_Sequence_Rapports_XSLT.md) et [05](docs/05_Sequence_Sauvegarde_Profil.md) (le 04 est le [diagramme fonctionnel](docs/04_Diagramme_Fonctionnel.md)) |
+| Diagrammes UML de classes | [docs/Diagrammes/Diagramme_de_classes.md](docs/Diagrammes/Diagramme_de_classes.md) et [docs/Diagrammes/Diagramme_de_classes_donnees.md](docs/Diagrammes/Diagramme_de_classes_donnees.md) (aussi en images : `docs/Diagrammes/Diagramme_classes_1` à `5`) |
+| Diagrammes UML de séquence | [docs/Diagrammes/01_Sequence_Execution_Script.md](docs/Diagrammes/01_Sequence_Execution_Script.md), [02](docs/Diagrammes/02_Sequence_Collision_Progression.md), [03](docs/Diagrammes/03_Sequence_Rapports_XSLT.md) et [05](docs/Diagrammes/05_Sequence_Sauvegarde_Profil.md) (le 04 est le [diagramme fonctionnel](docs/Diagrammes/04_Diagramme_Fonctionnel.md)) |
 | Vidéo de présentation (moins de 2 minutes) | [docs/Video.mp4](docs/Video.mp4) (1 min 48 s) |
 | Lien vers le dépôt | le dépôt GitLab de l'université, voir le lien en haut de ce fichier |
 
@@ -49,3 +49,4 @@ Pour jouer : écrire son script dans `Scriptformer/Data/Scripts/example.xml`, pu
 |---|---|
 | `Scriptformer` | le code, les données XML et les outils |
 | `docs` | toute la documentation, le rapport (`Rapport_Scriptformer.docx`) et la vidéo de présentation (`Video.mp4`) |
+| `docs/Diagrammes` | les diagrammes UML (classes et séquences) et le diagramme fonctionnel |
